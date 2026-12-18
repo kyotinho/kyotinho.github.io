@@ -3,14 +3,10 @@ import { SITE } from '../config';
 import { idiomaDe, textos, url } from '../i18n';
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
-const ano = new Date().getFullYear();
 ---
 
 <footer class="rodape">
   <div class="recipiente rodape-linha">
-    <p class="assinatura">
-      <span class="prompt" aria-hidden="true">$</span> echo "© {ano} {SITE.autor}"
-    </p>
     <p class="links">
       <a href={url(lang, '/acompanhar/')}>{t.nav.acompanhar}</a>
       <a href="/rss.xml">rss</a>
@@ -32,18 +28,13 @@ const ano = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 0.75rem 2rem;
     padding-block: 1.5rem 2.25rem;
   }
 
-  .assinatura,
   .links {
     margin: 0;
-  }
-
-  .prompt {
-    color: var(--ambar);
   }
 
   .links {
