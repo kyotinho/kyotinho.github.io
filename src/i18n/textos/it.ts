@@ -78,7 +78,7 @@ export const it: Textos = {
   },
   assuntos: {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'ricerca sistematica, backtest, rischio' },
-    Finanças: { nome: 'Finanza', pasta: 'finanza/', resumo: 'FP&A, valutazione, portafoglio' },
+    Finanças: { nome: 'Finanza', pasta: 'finanza/', resumo: "contabilità, finanza personale e aziendale, gestione del rischio, mercati e investimenti" },
     Economia: { nome: 'Economia', pasta: 'economia/', resumo: 'econometria, serie storiche, ottimizzazione' },
     Computação: { nome: 'Informatica', pasta: 'informatica/', resumo: 'Python, C++, dati, Linux, homelab' },
     Hobbies: { nome: 'Hobby', pasta: 'hobby & altro/', resumo: 'scacchi, poker, musica, libri, LEGO' },
@@ -250,6 +250,10 @@ export const it: Textos = {
           itens: [
             { texto: 'FP&A: pianificazione, budget, previsioni e analisi degli scostamenti.' },
             { texto: 'Contabilità: bilanci e reporting.' },
+            { texto: "Finanza personale: budget, risparmio, debiti e investimenti." },
+            { texto: "Gestione del rischio: rischio di mercato, di credito, di liquidità e operativo." },
+            { texto: "Mercati finanziari e investimenti: azioni, reddito fisso, derivati e fondi." },
+            { texto: "Finanza aziendale: capital budgeting, costo del capitale, struttura del capitale e valutazione." },
             { texto: 'Imprenditorialità, marketing e vendite.' },
             { texto: 'Leadership e gestione dei progetti.' },
           ],

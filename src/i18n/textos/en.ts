@@ -78,7 +78,7 @@ export const en: Textos = {
   },
   assuntos: {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'systematic research, backtests, risk' },
-    Finanças: { nome: 'Finance', pasta: 'finance/', resumo: 'FP&A, valuation, portfolios' },
+    Finanças: { nome: 'Finance', pasta: 'finance/', resumo: "accounting, personal and corporate finance, risk management, markets and investments" },
     Economia: { nome: 'Economics', pasta: 'economics/', resumo: 'econometrics, time series, optimization' },
     Computação: { nome: 'Computing', pasta: 'computing/', resumo: 'Python, C++, data, Linux, homelab' },
     Hobbies: { nome: 'Hobbies', pasta: 'hobbies & more/', resumo: 'chess, poker, music, books, LEGO' },
@@ -250,6 +250,10 @@ export const en: Textos = {
           itens: [
             { texto: 'FP&A: planning, budgeting, forecasting and variance analysis.' },
             { texto: 'Accounting: financial statements and reporting.' },
+            { texto: "Personal finance: budgeting, saving, debt and investing." },
+            { texto: "Risk management: market, credit, liquidity and operational risk." },
+            { texto: "Financial markets and investments: equities, fixed income, derivatives and funds." },
+            { texto: "Corporate finance: capital budgeting, cost of capital, capital structure and valuation." },
             { texto: 'Entrepreneurship, marketing and sales.' },
             { texto: 'Leadership and project management.' },
           ],

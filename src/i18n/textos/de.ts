@@ -78,7 +78,7 @@ export const de: Textos = {
   },
   assuntos: {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'systematische Forschung, Backtests, Risiko' },
-    Finanças: { nome: 'Finanzen', pasta: 'finanzen/', resumo: 'FP&A, Bewertung, Portfolio' },
+    Finanças: { nome: 'Finanzen', pasta: 'finanzen/', resumo: "Rechnungswesen, private und Unternehmensfinanzen, Risikomanagement, Märkte und Investments" },
     Economia: { nome: 'Wirtschaft', pasta: 'wirtschaft/', resumo: 'Ökonometrie, Zeitreihen, Optimierung' },
     Computação: { nome: 'Informatik', pasta: 'informatik/', resumo: 'Python, C++, Daten, Linux, Homelab' },
     Hobbies: { nome: 'Hobbys', pasta: 'hobbys & mehr/', resumo: 'Schach, Poker, Musik, Bücher, LEGO' },
@@ -250,6 +250,10 @@ export const de: Textos = {
           itens: [
             { texto: 'FP&A: Planung, Budgetierung, Forecasting und Abweichungsanalyse.' },
             { texto: 'Rechnungswesen: Abschlüsse und Reporting.' },
+            { texto: "Private Finanzen: Budget, Sparen, Schulden und Geldanlage." },
+            { texto: "Risikomanagement: Markt-, Kredit-, Liquiditäts- und operationelles Risiko." },
+            { texto: "Finanzmärkte und Investments: Aktien, Anleihen, Derivate und Fonds." },
+            { texto: "Unternehmensfinanzierung: Investitionsrechnung, Kapitalkosten, Kapitalstruktur und Bewertung." },
             { texto: 'Unternehmertum, Marketing und Vertrieb.' },
             { texto: 'Führung und Projektmanagement.' },
           ],

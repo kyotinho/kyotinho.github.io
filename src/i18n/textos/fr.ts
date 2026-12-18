@@ -78,7 +78,7 @@ export const fr: Textos = {
   },
   assuntos: {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'recherche systématique, backtests, risque' },
-    Finanças: { nome: 'Finance', pasta: 'finance/', resumo: 'FP&A, valorisation, portefeuille' },
+    Finanças: { nome: 'Finance', pasta: 'finance/', resumo: "comptabilité, finances personnelles et d’entreprise, gestion des risques, marchés et investissements" },
     Economia: { nome: 'Économie', pasta: 'economie/', resumo: 'économétrie, séries temporelles, optimisation' },
     Computação: { nome: 'Informatique', pasta: 'informatique/', resumo: 'Python, C++, données, Linux, homelab' },
     Hobbies: { nome: 'Loisirs', pasta: 'loisirs & autres/', resumo: 'échecs, poker, musique, livres, LEGO' },
@@ -250,6 +250,10 @@ export const fr: Textos = {
           itens: [
             { texto: 'FP&A : planification, budget, prévisions et analyse des écarts.' },
             { texto: 'Comptabilité : états financiers et reporting.' },
+            { texto: "Finances personnelles : budget, épargne, dettes et investissements." },
+            { texto: "Gestion des risques : risque de marché, de crédit, de liquidité et opérationnel." },
+            { texto: "Marchés financiers et investissements : actions, obligations, dérivés et fonds." },
+            { texto: "Finance d’entreprise : choix d’investissement, coût du capital, structure du capital et valorisation." },
             { texto: 'Entrepreneuriat, marketing et vente.' },
             { texto: 'Leadership et gestion de projet.' },
           ],

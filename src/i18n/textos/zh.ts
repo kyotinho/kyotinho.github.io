@@ -78,7 +78,7 @@ export const zh: Textos = {
   },
   assuntos: {
     Quant: { nome: '量化', pasta: 'quant/', resumo: '系统化研究、回测、风险' },
-    Finanças: { nome: '金融', pasta: 'finance/', resumo: 'FP&A、估值、投资组合' },
+    Finanças: { nome: '金融', pasta: 'finance/', resumo: "会计、个人与公司金融、风险管理、金融市场与投资" },
     Economia: { nome: '经济', pasta: 'economics/', resumo: '计量经济学、时间序列、优化' },
     Computação: { nome: '计算机', pasta: 'computing/', resumo: 'Python、C++、数据、Linux、家庭实验室' },
     Hobbies: { nome: '爱好', pasta: 'hobbies & more/', resumo: '国际象棋、扑克、音乐、读书、乐高' },
@@ -250,6 +250,10 @@ export const zh: Textos = {
           itens: [
             { texto: 'FP&A：规划、预算、预测与差异分析。' },
             { texto: '会计：财务报表与报告。' },
+            { texto: "个人理财：预算、储蓄、债务与投资。" },
+            { texto: "风险管理：市场、信用、流动性与操作风险。" },
+            { texto: "金融市场与投资：股票、固定收益、衍生品与基金。" },
+            { texto: "公司金融：资本预算、资本成本、资本结构与估值。" },
             { texto: '创业、市场营销与销售。' },
             { texto: '领导力与项目管理。' },
           ],
