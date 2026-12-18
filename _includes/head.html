@@ -1,0 +1,21 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Aplica o tema salvo antes de pintar a página, para não piscar.
+  (function () {
+    try {
+      var t = localStorage.getItem('tema');
+      if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="{{ '/assets/fonts/literata-opsz.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<meta name="theme-color" content="#e8efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18231d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ '/assets/img/favicons/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicons/favicon-96x96.png' | relative_url }}" type="image/png" sizes="96x96">
+<link rel="shortcut icon" href="{{ '/assets/img/favicons/favicon.ico' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}">
+{% seo %}
+{% feed_meta %}

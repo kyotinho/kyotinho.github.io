@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'pt-BR' }}">
+<head>
+  {%- include head.html -%}
+</head>
+<body class="layout-{{ page.layout }}">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="folha">
+    {%- include header.html -%}
+    <main id="conteudo">
+      {{ content }}
+    </main>
+    {%- include footer.html -%}
+  </div>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {%- include math.html -%}
+</body>
+</html>

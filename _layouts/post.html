@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+{%- assign m = page.date | date: "%-m" | minus: 1 -%}
+{%- assign total = site.posts | size -%}
+{%- for p in site.posts -%}
+  {%- if p.url == page.url -%}{%- assign n = total | minus: forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign assunto = page.categories | first -%}
+{%- assign palavras = content | strip_html | number_of_words -%}
+{%- assign minutos = palavras | divided_by: 200 | at_least: 1 -%}
+
+<article class="nota">
+  <header class="nota-cabeca">
+    <dl class="ficha">
+      <div><dt class="sr">Número</dt><dd>Nota {{ n }}</dd></div>
+      <div><dt class="sr">Data</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {{ meses[m] }} de {{ page.date | date: "%Y" }}</time></dd></div>
+      {%- if assunto %}
+      <div><dt class="sr">Assunto</dt><dd><a href="{{ '/' | relative_url }}?assunto={{ assunto | slugify: 'latin' }}">{{ assunto }}</a></dd></div>
+      {%- endif %}
+      <div><dt class="sr">Tempo de leitura</dt><dd>{{ minutos }} min de leitura</dd></div>
+    </dl>
+    <h1 class="nota-titulo">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="nota-resumo">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if page.toc %}
+  <nav class="sumario" aria-labelledby="sumario-titulo" data-sumario hidden>
+    <h2 id="sumario-titulo" class="sumario-titulo">Nesta nota</h2>
+    <ol></ol>
+  </nav>
+  {%- endif %}
+
+  <div class="texto" data-corpo-nota>
+    {{ content }}
+  </div>
+
+  <footer class="nota-pe">
+    {%- if page.tags.size > 0 %}
+    <p class="tags">Tags:
+      {% for t in page.tags -%}
+      <a href="{{ '/' | relative_url }}?tag={{ t | slugify: 'latin' }}">{{ t }}</a>{% unless forloop.last %}, {% endunless %}
+      {%- endfor %}
+    </p>
+    {%- endif %}
+    {%- if page.last_modified_at %}
+    {%- assign mm = page.last_modified_at | date: "%-m" | minus: 1 %}
+    <p class="atualizada">Atualizada em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d" }} de {{ meses[mm] }} de {{ page.last_modified_at | date: "%Y" }}</time>.</p>
+    {%- endif %}
+
+    {%- if page.previous or page.next %}
+    <nav class="vizinhas" aria-label="Outras notas">
+      {%- if page.previous %}
+      <a class="anterior" href="{{ page.previous.url | relative_url }}"><span class="rotulo">Nota anterior</span><span class="vizinha-titulo">{{ page.previous.title }}</span></a>
+      {%- else %}<span></span>{%- endif %}
+      {%- if page.next %}
+      <a class="proxima" href="{{ page.next.url | relative_url }}"><span class="rotulo">Próxima nota</span><span class="vizinha-titulo">{{ page.next.title }}</span></a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </footer>
+</article>

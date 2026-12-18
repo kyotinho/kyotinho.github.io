@@ -1,0 +1,17 @@
+<header class="topo">
+  <div class="topo-linha">
+    {%- if page.layout == 'home' -%}
+      <h1 class="marca"><a href="{{ '/' | relative_url }}" aria-current="page">{{ site.title }}</a></h1>
+    {%- else -%}
+      <a class="marca" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    {%- endif -%}
+    <nav class="menu" aria-label="Principal">
+      <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' or page.layout == 'post' %} aria-current="page"{% endif %}>Notas</a>
+      <a href="{{ '/sobre/' | relative_url }}"{% if page.url == '/sobre/' %} aria-current="page"{% endif %}>Sobre</a>
+      <button type="button" class="botao-tema" data-tema-botao>Tema: automático</button>
+    </nav>
+  </div>
+  {%- if page.layout == 'home' %}
+  <p class="lema">{{ site.tagline }}</p>
+  {%- endif %}
+</header>

@@ -1,0 +1,9 @@
+<footer class="rodape">
+  <ul class="rodape-links">
+    {%- for link in site.data.links %}
+    <li><a href="{{ link.url }}" rel="me noopener">{{ link.nome }}</a></li>
+    {%- endfor %}
+    <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+  </ul>
+  <p>© {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+</footer>
