@@ -146,16 +146,56 @@ export const pt = {
     },
   },
   sobre: {
-    titulo: 'Sobre',
-    descricao: 'Quem é o William e o que tem neste blog.',
-    paragrafos: [
-      'Oi! Eu sou o William, tenho 21 anos e estudo Economia e Ciência da Computação. Boa parte do que sei aprendi sozinho.',
-      'Este blog reúne os meus estudos e anotações: o que estou aprendendo sobre quant, finanças, economia e computação, e um pouco dos meus hobbies. São anotações de quem está estudando, não recomendações de investimento.',
-      'Quero seguir carreira como Quantitative Developer e Portfolio Manager, e estou ajudando a construir uma comunidade maior de finanças quantitativas no Brasil.',
-    ],
-    encontrarTitulo: 'O que você vai encontrar aqui',
-    secoesTitulo: 'Mais sobre mim',
-    contatoTitulo: 'Onde me encontrar',
+    titulo: "Sobre",
+    descricao: "O que eu faço, o que me interessa e os projetos que quero tocar.",
+    intro: "Este blog reúne meus estudos e anotações. Aqui fica o que eu faço, o que me interessa e os projetos que quero tocar.",
+    secoesTitulo: "Mais sobre mim",
+    blocos: [
+      {
+        titulo: "O que eu faço",
+        itens: [
+          { texto: "Estudo Economia e Ciência da Computação, em dupla graduação." },
+          { texto: "Testo e estudo estratégias quantitativas: dados de mercado, backtests em Python e modelos em C++." },
+          { texto: "Lidero um projeto de replicação de um hedge fund quantitativo (\"Omnicron\")." },
+          { texto: "Lidero a comunidade Selfmade Brazilian Developers and Development Students." },
+          { texto: "Mantenho uma biblioteca de estudos gratuita no Discord, com material em português." },
+          { texto: "Cuido de um homelab: servidores, virtualização e serviços self-hosted." },
+          { texto: "Anoto aqui tudo o que estou estudando." },
+        ],
+      },
+      {
+        titulo: "Interesses",
+        itens: [
+          { texto: "Pesquisa quantitativa e alpha research." },
+          { texto: "Gestão de portfólio e de risco." },
+          { texto: "Econometria, séries temporais e economia matemática." },
+          { texto: "Machine learning aplicado a finanças." },
+          { texto: "Computação de alto desempenho e sistemas de baixa latência." },
+          { texto: "Engenharia de dados financeiros." },
+          { texto: "Microestrutura de mercado e execução." },
+          { texto: "Linux, redes, virtualização e segurança." },
+          { texto: "Psicologia, filosofia e neurociência." },
+        ],
+      },
+      {
+        titulo: "Projetos que quero tocar",
+        itens: [
+          { titulo: "Biblioteca pública de conhecimento", texto: "Um acervo aberto a quem quiser aprender, com o arquivo organizado dos meus estudos e anotações." },
+          { titulo: "Comunidade quant no Brasil", texto: "Ajudar a construir uma comunidade maior de finanças quantitativas no país." },
+          { titulo: "Notebooks e pesquisas", texto: "Publicar notebooks Jupyter, experimentos e pesquisas." },
+          { titulo: "Livro e ensaios", texto: "Um livro sobre os assuntos que amo e minha filosofia de vida, além de ensaios." },
+          { titulo: "Dotfiles", texto: "Compartilhar minhas configurações de Linux." },
+          { titulo: "Empreender e investir", texto: "Criar negócios do zero e investir pensando em valor de longo prazo." },
+        ],
+      },
+      {
+        titulo: "Onde quero chegar",
+        itens: [
+          { texto: "Trabalhar como Quantitative Developer e Portfolio Manager." },
+          { texto: "No longo prazo: pós-graduação em Economia, Computação ou Matemática, um MBA e talvez um doutorado." },
+        ],
+      },
+    ] as Grupo[],
   },
   perfil: [
     {

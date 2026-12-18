@@ -1,0 +1,106 @@
+---
+// Lista de grupos com itens (usada na página Sobre e nas seções do perfil).
+import type { Grupo } from '../i18n/textos/pt';
+
+interface Props {
+  grupos: Grupo[];
+}
+
+const { grupos } = Astro.props;
+---
+
+<div class="secao">
+  {
+    grupos.map((g) => (
+      <section class="grupo" data-revelar>
+        {g.titulo && <h2 class="grupo-titulo">{g.titulo}</h2>}
+        <ul class="itens">
+          {g.itens.map((i) => (
+            <li class={i.titulo ? 'com-titulo' : ''}>
+              {i.titulo && <span class="item-titulo">{i.titulo}</span>}
+              <span class="item-texto">
+                {i.link ? (
+                  <a href={i.link} rel="noopener">
+                    {i.texto}
+                  </a>
+                ) : (
+                  i.texto
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .secao {
+    max-width: 52rem;
+  }
+
+  .grupo + .grupo {
+    margin-top: 2.5rem;
+  }
+
+  .grupo-titulo {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ambar);
+  }
+
+  .grupo-titulo::before {
+    content: '## ';
+  }
+
+  .itens {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linha);
+  }
+
+  .itens li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--linha);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .itens li::before {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--ambar);
+  }
+
+  .itens li.com-titulo {
+    grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+  }
+
+  .itens li.com-titulo::before {
+    content: none;
+  }
+
+  .item-titulo {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .item-texto a {
+    text-decoration-color: var(--ambar);
+  }
+
+  @media (max-width: 40rem) {
+    .itens li.com-titulo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

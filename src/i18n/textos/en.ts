@@ -141,16 +141,56 @@ export const en: Textos = {
     },
   },
   sobre: {
-    titulo: 'About',
-    descricao: 'Who William is and what this blog is about.',
-    paragrafos: [
-      "Hi! I'm William, I'm 21 and I study Economics and Computer Science. Most of what I know I taught myself.",
-      "This blog collects my studies and notes: what I'm learning about quant, finance, economics and computing, plus a bit about my hobbies. These are a student's notes, not investment advice.",
-      "I want to work as a Quantitative Developer and Portfolio Manager, and I'm helping build a bigger quantitative finance community in Brazil.",
+    titulo: "About",
+    descricao: "What I do, what I'm interested in and the projects I want to work on.",
+    intro: "This blog collects my studies and notes. Here is what I do, what I'm interested in and the projects I want to work on.",
+    secoesTitulo: "More about me",
+    blocos: [
+      {
+        titulo: "What I do",
+        itens: [
+          { texto: "I study Economics and Computer Science, in a double degree." },
+          { texto: "I test and study quantitative strategies: market data, backtests in Python and models in C++." },
+          { texto: "I lead a project replicating a quantitative hedge fund (\"Omnicron\")." },
+          { texto: "I lead the Selfmade Brazilian Developers and Development Students community." },
+          { texto: "I run a free study library on Discord with Portuguese-language material." },
+          { texto: "I run a homelab: servers, virtualization and self-hosted services." },
+          { texto: "I write down everything I'm studying here." },
+        ],
+      },
+      {
+        titulo: "Interests",
+        itens: [
+          { texto: "Quantitative research and alpha research." },
+          { texto: "Portfolio and risk management." },
+          { texto: "Econometrics, time series and mathematical economics." },
+          { texto: "Machine learning applied to finance." },
+          { texto: "High-performance computing and low-latency systems." },
+          { texto: "Financial data engineering." },
+          { texto: "Market microstructure and execution." },
+          { texto: "Linux, networking, virtualization and security." },
+          { texto: "Psychology, philosophy and neuroscience." },
+        ],
+      },
+      {
+        titulo: "Projects I want to work on",
+        itens: [
+          { titulo: "A public library of knowledge", texto: "An open collection for anyone who wants to learn, with an organized archive of my studies and notes." },
+          { titulo: "A quant community in Brazil", texto: "Help build a bigger quantitative finance community in the country." },
+          { titulo: "Notebooks and research", texto: "Publish Jupyter notebooks, experiments and research." },
+          { titulo: "A book and essays", texto: "A book about the subjects I love and my philosophy of life, plus essays." },
+          { titulo: "Dotfiles", texto: "Share my Linux configuration." },
+          { titulo: "Build and invest", texto: "Build businesses from scratch and invest with long-term value in mind." },
+        ],
+      },
+      {
+        titulo: "Where I want to get",
+        itens: [
+          { texto: "Work as a Quantitative Developer and Portfolio Manager." },
+          { texto: "Longer term: graduate study in Economics, Computer Science or Maths, an MBA and maybe a PhD." },
+        ],
+      },
     ],
-    encontrarTitulo: "What you'll find here",
-    secoesTitulo: 'More about me',
-    contatoTitulo: 'Where to find me',
   },
   perfil: [
     {

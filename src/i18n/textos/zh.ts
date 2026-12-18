@@ -141,16 +141,56 @@ export const zh: Textos = {
     },
   },
   sobre: {
-    titulo: '关于',
-    descricao: 'William 是谁，这个博客写些什么。',
-    paragrafos: [
-      '你好！我是 William，21 岁，在读经济学和计算机科学。我懂的大部分东西都是自学的。',
-      '这个博客收录我的学习和笔记：我在量化、金融、经济和计算机方面学到的东西，也聊一点我的爱好。这些是学习者的笔记，不构成投资建议。',
-      '我想成为量化开发和投资组合经理，也在帮助巴西建设更大的量化金融社区。',
+    titulo: "关于",
+    descricao: "我在做什么、对什么感兴趣、想做哪些项目。",
+    intro: "这个博客收录我的学习和笔记。这里写的是我在做什么、对什么感兴趣，以及想做的项目。",
+    secoesTitulo: "更多关于我",
+    blocos: [
+      {
+        titulo: "我在做什么",
+        itens: [
+          { texto: "在读经济学与计算机科学双学位。" },
+          { texto: "测试和研究量化策略：行情数据、Python 回测和 C++ 模型。" },
+          { texto: "主导一个量化对冲基金复刻项目（“Omnicron”）。" },
+          { texto: "负责 Selfmade Brazilian Developers and Development Students 社区。" },
+          { texto: "在 Discord 上维护一个免费学习图书馆，提供葡萄牙语资料。" },
+          { texto: "打理家庭实验室：服务器、虚拟化和自托管服务。" },
+          { texto: "把正在学的东西都记在这里。" },
+        ],
+      },
+      {
+        titulo: "兴趣",
+        itens: [
+          { texto: "量化研究与 alpha 研究。" },
+          { texto: "投资组合与风险管理。" },
+          { texto: "计量经济学、时间序列与数理经济学。" },
+          { texto: "机器学习在金融中的应用。" },
+          { texto: "高性能计算与低延迟系统。" },
+          { texto: "金融数据工程。" },
+          { texto: "市场微观结构与交易执行。" },
+          { texto: "Linux、网络、虚拟化与安全。" },
+          { texto: "心理学、哲学与神经科学。" },
+        ],
+      },
+      {
+        titulo: "想做的项目",
+        itens: [
+          { titulo: "公共知识图书馆", texto: "一个向所有想学习的人开放的资料库，收录我整理好的学习与笔记。" },
+          { titulo: "巴西量化社区", texto: "帮助在巴西建设更大的量化金融社区。" },
+          { titulo: "Notebook 与研究", texto: "公开 Jupyter notebook、实验和研究。" },
+          { titulo: "书与随笔", texto: "写一本关于我热爱的学科和人生哲学的书，再加上随笔。" },
+          { titulo: "Dotfiles", texto: "分享我的 Linux 配置。" },
+          { titulo: "创业与投资", texto: "从零开始做事业，并以长期价值为导向投资。" },
+        ],
+      },
+      {
+        titulo: "想去的地方",
+        itens: [
+          { texto: "成为量化开发和投资组合经理。" },
+          { texto: "长期来看：读经济学、计算机或数学的研究生，读 MBA，也许再读博士。" },
+        ],
+      },
     ],
-    encontrarTitulo: '这里有什么',
-    secoesTitulo: '更多关于我',
-    contatoTitulo: '在哪里找到我',
   },
   perfil: [
     {

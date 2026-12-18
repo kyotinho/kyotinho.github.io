@@ -141,16 +141,56 @@ export const fr: Textos = {
     },
   },
   sobre: {
-    titulo: 'À propos',
-    descricao: 'Qui est William et ce que contient ce blog.',
-    paragrafos: [
-      'Salut ! Je m’appelle William, j’ai 21 ans et j’étudie l’économie et l’informatique. J’ai appris l’essentiel de ce que je sais en autodidacte.',
-      'Ce blog rassemble mes études et mes notes : ce que j’apprends en finance quantitative, en finance, en économie et en informatique, plus un peu de mes loisirs. Ce sont les notes de quelqu’un qui étudie, pas des conseils d’investissement.',
-      'Je veux devenir Quantitative Developer et Portfolio Manager, et j’aide à bâtir une communauté plus grande de finance quantitative au Brésil.',
+    titulo: "À propos",
+    descricao: "Ce que je fais, ce qui m’intéresse et les projets que je veux mener.",
+    intro: "Ce blog rassemble mes études et mes notes. Voici ce que je fais, ce qui m’intéresse et les projets que je veux mener.",
+    secoesTitulo: "Plus sur moi",
+    blocos: [
+      {
+        titulo: "Ce que je fais",
+        itens: [
+          { texto: "J’étudie l’économie et l’informatique, en double cursus." },
+          { texto: "Je teste et j’étudie des stratégies quantitatives : données de marché, backtests en Python et modèles en C++." },
+          { texto: "Je dirige un projet de réplication d’un hedge fund quantitatif (« Omnicron »)." },
+          { texto: "J’anime la communauté Selfmade Brazilian Developers and Development Students." },
+          { texto: "Je tiens une bibliothèque d’étude gratuite sur Discord, avec des ressources en portugais." },
+          { texto: "Je m’occupe d’un homelab : serveurs, virtualisation et services auto-hébergés." },
+          { texto: "Je note ici tout ce que j’étudie." },
+        ],
+      },
+      {
+        titulo: "Centres d’intérêt",
+        itens: [
+          { texto: "Recherche quantitative et alpha research." },
+          { texto: "Gestion de portefeuille et du risque." },
+          { texto: "Économétrie, séries temporelles et économie mathématique." },
+          { texto: "Machine learning appliqué à la finance." },
+          { texto: "Calcul haute performance et systèmes à faible latence." },
+          { texto: "Ingénierie des données financières." },
+          { texto: "Microstructure de marché et exécution." },
+          { texto: "Linux, réseaux, virtualisation et sécurité." },
+          { texto: "Psychologie, philosophie et neurosciences." },
+        ],
+      },
+      {
+        titulo: "Projets que je veux mener",
+        itens: [
+          { titulo: "Une bibliothèque publique du savoir", texto: "Un fonds ouvert à tous ceux qui veulent apprendre, avec l’archive organisée de mes études et notes." },
+          { titulo: "Une communauté quant au Brésil", texto: "Aider à bâtir une communauté plus grande de finance quantitative dans le pays." },
+          { titulo: "Notebooks et recherche", texto: "Publier des notebooks Jupyter, des expériences et des travaux de recherche." },
+          { titulo: "Un livre et des essais", texto: "Un livre sur les sujets que j’aime et ma philosophie de vie, plus des essais." },
+          { titulo: "Dotfiles", texto: "Partager ma configuration Linux." },
+          { titulo: "Entreprendre et investir", texto: "Créer des entreprises de zéro et investir avec une vision de long terme." },
+        ],
+      },
+      {
+        titulo: "Où je veux aller",
+        itens: [
+          { texto: "Travailler comme Quantitative Developer et Portfolio Manager." },
+          { texto: "À long terme : un master en économie, en informatique ou en mathématiques, un MBA et peut-être un doctorat." },
+        ],
+      },
     ],
-    encontrarTitulo: 'Ce que vous trouverez ici',
-    secoesTitulo: 'Plus sur moi',
-    contatoTitulo: 'Où me trouver',
   },
   perfil: [
     {
