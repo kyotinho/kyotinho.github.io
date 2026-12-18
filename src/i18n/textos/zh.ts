@@ -31,7 +31,7 @@ export const zh: Textos = {
       { t: '金融', a: 'financas' },
       { t: '方面的学习笔记，也聊一点我的' },
       { t: '爱好', a: 'hobbies' },
-      { t: '：国际象棋、扑克、音乐和乐高。' },
+      { t: '。' },
     ],
     frases: [
       '测试和研究交易策略',

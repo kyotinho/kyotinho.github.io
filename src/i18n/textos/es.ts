@@ -31,7 +31,7 @@ export const es: Textos = {
       { t: 'finanzas', a: 'financas' },
       { t: ', y un poco de mis ' },
       { t: 'hobbies', a: 'hobbies' },
-      { t: ': ajedrez, póker, música y LEGO.' },
+      { t: '.' },
     ],
     frases: [
       'probando y estudiando estrategias',

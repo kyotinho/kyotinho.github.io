@@ -31,7 +31,7 @@ export const en: Textos = {
       { t: 'finance', a: 'financas' },
       { t: ', plus a bit about my ' },
       { t: 'hobbies', a: 'hobbies' },
-      { t: ': chess, poker, music and LEGO.' },
+      { t: '.' },
     ],
     frases: [
       'testing and studying strategies',

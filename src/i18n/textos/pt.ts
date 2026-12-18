@@ -36,7 +36,7 @@ export const pt = {
       { t: 'finanças', a: 'financas' },
       { t: ', e um pouco dos meus ' },
       { t: 'hobbies', a: 'hobbies' },
-      { t: ': xadrez, poker, música e LEGO.' },
+      { t: '.' },
     ] as Trecho[],
     frases: [
       'testando e estudando estratégias',
