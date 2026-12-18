@@ -42,7 +42,7 @@
   --link: #22409c;
   --codigo-fundo: #dde7d8;
 
-  --sx-comentario: #5b6b62;
+  --sx-comentario: #536258;
   --sx-palavra: #22409c;
   --sx-texto: #2d6a38;
   --sx-numero: #a3392e;
@@ -541,6 +541,29 @@ main {
 
 .ficha dd {
   margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .ficha {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ficha > div {
+    padding: 0.3rem 0.75rem;
+  }
+
+  .ficha > div:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .ficha > div:nth-child(even) {
+    border-right: 0;
+  }
+
+  .ficha > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--pauta);
+  }
 }
 
 .nota-titulo,

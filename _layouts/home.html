@@ -29,6 +29,8 @@ layout: default
     </nav>
   </div>
 
+  <script type="application/json" data-nomes-tags>{ {%- for t in site.tags -%}{{ t[0] | slugify: 'latin' | jsonify }}: {{ t[0] | jsonify }}{% unless forloop.last %}, {% endunless %}{%- endfor -%} }</script>
+
   <p class="filtro-ativo" data-filtro-ativo hidden>
     <span data-filtro-texto></span>
     <button type="button" class="botao-texto" data-limpar>Mostrar todas</button>
@@ -71,7 +73,7 @@ layout: default
     <li class="lancamento">
       <span class="num" aria-hidden="true"></span>
       <span class="data" aria-hidden="true"></span>
-      <span class="corpo"><span class="vazio">Ainda não há notas. Quando houver, cada uma entra numa linha deste livro.</span></span>
+      <span class="corpo"><span class="vazio">Nenhuma nota ainda. A primeira entra nesta linha.</span></span>
     </li>
     {%- for i in (1..7) %}
     <li class="lancamento" aria-hidden="true"><span class="num"></span><span class="data"></span><span class="corpo">&nbsp;</span></li>

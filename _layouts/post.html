@@ -46,7 +46,9 @@ layout: default
       {%- endfor %}
     </p>
     {%- endif %}
-    {%- if page.last_modified_at %}
+    {%- assign dia_pub = page.date | date: '%Y-%m-%d' -%}
+    {%- assign dia_mod = page.last_modified_at | date: '%Y-%m-%d' -%}
+    {%- if page.last_modified_at and dia_mod != dia_pub %}
     {%- assign mm = page.last_modified_at | date: "%-m" | minus: 1 %}
     <p class="atualizada">Atualizada em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d" }} de {{ meses[mm] }} de {{ page.last_modified_at | date: "%Y" }}</time>.</p>
     {%- endif %}

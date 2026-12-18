@@ -67,6 +67,12 @@
       q: params.get('q') || ''
     };
 
+    var nomesTags = {};
+    try {
+      var blocoTags = document.querySelector('[data-nomes-tags]');
+      if (blocoTags) nomesTags = JSON.parse(blocoTags.textContent);
+    } catch (e) {}
+
     var textos = linhas.map(function (li) {
       return normalizar(li.getAttribute('data-texto'));
     });
@@ -103,7 +109,7 @@
 
       if (ativo) {
         if (estado.tag) {
-          ativoTexto.textContent = 'Notas com a tag “' + estado.tag.replace(/-/g, ' ') + '”.';
+          ativoTexto.textContent = 'Notas com a tag “' + (nomesTags[estado.tag] || estado.tag.replace(/-/g, ' ')) + '”.';
           ativo.hidden = false;
         } else {
           ativo.hidden = true;
