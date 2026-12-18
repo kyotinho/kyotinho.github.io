@@ -59,38 +59,25 @@ const itens = [
         </ul>
       </details>
 
-      <div class="tema" role="group" aria-label={t.nav.tema}>
-        <button type="button" data-tema="claro">{t.nav.temas.claro}</button>
-        <button type="button" data-tema="escuro">{t.nav.temas.escuro}</button>
-        <button type="button" data-tema="auto">{t.nav.temas.auto}</button>
-      </div>
+      <!-- Mostra o tema para o qual o clique leva: no escuro aparece "claro", no claro aparece "escuro". -->
+      <button type="button" class="tema" data-botao-tema>
+        <span class="no-escuro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.claro}</span>
+        <span class="no-claro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.escuro}</span>
+      </button>
     </div>
   </div>
 </header>
 
 <script>
-  // Tema: claro, escuro ou automático (segue o sistema).
-  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-tema]');
-  const atual = () => {
+  // Tema: um clique alterna entre claro e escuro (até o primeiro clique, segue o sistema).
+  document.querySelector<HTMLButtonElement>('[data-botao-tema]')?.addEventListener('click', () => {
+    const escuro = document.documentElement.getAttribute('data-theme') !== 'light';
     try {
-      return localStorage.getItem('tema') || 'auto';
-    } catch {
-      return 'auto';
-    }
-  };
-  const marcar = () => botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === atual())));
-  botoes.forEach((b) =>
-    b.addEventListener('click', () => {
-      try {
-        if (b.dataset.tema === 'auto') localStorage.removeItem('tema');
-        else localStorage.setItem('tema', b.dataset.tema!);
-      } catch {}
-      (window as any).__aplicarTema?.();
-      marcar();
-      window.dispatchEvent(new CustomEvent('tema-mudou'));
-    }),
-  );
-  marcar();
+      localStorage.setItem('tema', escuro ? 'claro' : 'escuro');
+    } catch {}
+    (window as any).__aplicarTema?.();
+    window.dispatchEvent(new CustomEvent('tema-mudou'));
+  });
 
   // Idioma escolhido à mão vale para as próximas visitas.
   document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
@@ -270,32 +257,25 @@ const itens = [
 
   /* Tema */
   .tema {
-    display: flex;
+    padding: 0.25rem 0.6rem;
+    font: inherit;
+    color: var(--texto);
+    background: none;
     border: 1px solid var(--linha);
     border-radius: var(--raio);
-    overflow: hidden;
-  }
-
-  .tema button {
-    padding: 0.25rem 0.55rem;
-    font: inherit;
-    color: var(--texto-suave);
-    background: none;
-    border: 0;
     cursor: pointer;
+    white-space: nowrap;
   }
 
-  .tema button + button {
-    border-left: 1px solid var(--linha);
-  }
-
-  .tema button:hover {
-    color: var(--texto);
-  }
-
-  .tema button[aria-pressed='true'] {
+  .tema:hover {
     color: var(--sobre-ambar);
     background: var(--ambar);
+    border-color: var(--ambar);
+  }
+
+  :global(html[data-theme='light']) .no-escuro,
+  :global(html[data-theme='dark']) .no-claro {
+    display: none;
   }
 
   @media (max-width: 64rem) {
