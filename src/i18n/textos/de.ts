@@ -392,7 +392,7 @@ export const de: Textos = {
   acompanhar: {
     titulo: 'Folgen',
     descricao: 'So bekommst du neue Notizen.',
-    intro: 'Um neue Notizen zu bekommen, füge die Adresse unten in einen RSS-Reader ein (Feedly, Inoreader, NetNewsWire, Thunderbird oder einen anderen).',
+    intro: 'Um neue Notizen zu bekommen, füge die Adresse unten in einen RSS-Reader ein (Feedly, Inoreader, NetNewsWire, Thunderbird oder einen anderen). Manche Browser, etwa Vivaldi, haben schon einen eingebauten RSS-Reader.',
     copiar: 'kopieren',
     copiado: 'kopiert',
     redes: 'Oder folge mir hier:',

@@ -392,7 +392,7 @@ export const zh: Textos = {
   acompanhar: {
     titulo: '订阅',
     descricao: '如何收到新笔记。',
-    intro: '想收到新笔记，把下面的地址添加到 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Thunderbird 等）即可。',
+    intro: '想收到新笔记，把下面的地址添加到 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Thunderbird 等）即可。有些浏览器（比如 Vivaldi）自带 RSS 阅读器。',
     copiar: '复制',
     copiado: '已复制',
     redes: '也可以在这些地方关注我：',

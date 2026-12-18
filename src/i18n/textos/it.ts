@@ -392,7 +392,7 @@ export const it: Textos = {
   acompanhar: {
     titulo: 'Seguire',
     descricao: 'Come ricevere i nuovi appunti.',
-    intro: 'Per ricevere i nuovi appunti, aggiungi l’indirizzo qui sotto a un lettore RSS (Feedly, Inoreader, NetNewsWire, Thunderbird o un altro).',
+    intro: 'Per ricevere i nuovi appunti, aggiungi l’indirizzo qui sotto a un lettore RSS (Feedly, Inoreader, NetNewsWire, Thunderbird o un altro). Alcuni browser, come Vivaldi, hanno già un lettore RSS integrato.',
     copiar: 'copia',
     copiado: 'copiato',
     redes: 'Oppure seguimi qui:',

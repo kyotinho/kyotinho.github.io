@@ -397,7 +397,7 @@ export const pt = {
   acompanhar: {
     titulo: 'Acompanhar',
     descricao: 'Como receber as notas novas.',
-    intro: 'Para receber as notas novas, adicione o endereço abaixo num leitor de RSS (Feedly, Inoreader, NetNewsWire, Thunderbird ou outro).',
+    intro: 'Para receber as notas novas, adicione o endereço abaixo num leitor de RSS (Feedly, Inoreader, NetNewsWire, Thunderbird ou outro). Alguns navegadores, como o Vivaldi, já vêm com um leitor de RSS embutido.',
     copiar: 'copiar',
     copiado: 'copiado',
     redes: 'Ou me acompanhe por aqui:',
