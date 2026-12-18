@@ -16,7 +16,7 @@ Quero seguir carreira como **Quantitative Developer** e **Portfolio Manager**. T
 - **Computação**: Python, C++, dados, Linux, homelab e self-hosting (Proxmox, Docker, ZFS, redes).
 - **Vida**: o resto. Xadrez, poker, guitarra e bateria, LEGO, origami, botânica, livros e o que mais me prender a atenção.
 
-São anotações de estudo, não recomendações de investimento.
+> São anotações de estudo, não recomendações de investimento.
 {: .prompt-info }
 
 ## Alguns marcos

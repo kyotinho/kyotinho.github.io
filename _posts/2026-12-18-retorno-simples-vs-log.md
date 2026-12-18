@@ -78,5 +78,5 @@ print(np.expm1(log.sum()))       # 0.05, de volta ao retorno simples
 | Alta e queda de mesmo tamanho se anulam | Não         | Sim  |
 | Limite inferior                    | −100%            | −∞   |
 
-Para comunicar desempenho a alguém, use retorno simples: é o número que corresponde a "quanto eu ganhei".
+> Para comunicar desempenho a alguém, use retorno simples: é o número que corresponde a "quanto eu ganhei".
 {: .prompt-info }
