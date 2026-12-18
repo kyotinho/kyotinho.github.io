@@ -1,96 +1,93 @@
 # kyotinho.github.io
 
-Blog pessoal do William: notas sobre quant, finanças, economia, computação e o resto.
-Feito com [Jekyll](https://jekyllrb.com) e um tema próprio, "livro-razão".
-Publicado automaticamente em <https://kyotinho.github.io> a cada push na `main`.
+Blog do William: notas sobre quant, finanças, economia, computação e o resto.
+Feito com [Astro](https://astro.build) e publicado no GitHub Pages pelo GitHub Actions
+a cada push na `main` (e nos dias úteis à noite, para atualizar a faixa do Banco Central).
 
 ## Escrever uma nota
 
-Crie um arquivo em `_posts/` com o nome `AAAA-MM-DD-titulo-da-nota.md`:
+Crie um arquivo `.mdx` em `src/content/notas/`. O nome do arquivo vira o endereço:
+`retorno-log.mdx` → `/notas/retorno-log/`.
 
-```markdown
+```mdx
 ---
 title: "Título da nota"
-date: 2026-12-20 14:00:00 -0300
-categories: [Quant]            # uma de: Quant, Finanças, Economia, Computação, Vida
-tags: [python, backtest]       # livres
-description: Resumo de uma linha que aparece no índice e embaixo do título.
+description: Resumo de uma linha (aparece na lista, no topo da nota e no link compartilhado).
+date: 2026-12-20
+assunto: Quant          # Quant, Finanças, Economia, Computação ou Vida
+tags: [python, backtest]
 ---
 
 Texto em Markdown...
 ```
 
-Faça commit e push. Em uns 2 minutos a nota está no ar
-(acompanhe na aba **Actions** do repositório).
+Faça commit e push na `main`. Em uns 2 minutos a nota está no ar (acompanhe na aba **Actions**).
 
-Dá para fazer tudo pelo próprio GitHub: botão **Add file → Create new file** dentro de `_posts/`.
+O arquivo `src/content/notas/modelo.mdx` é um rascunho com **todos os recursos** e não é publicado.
+Copie dele o que precisar. Qualquer nota com `draft: true` também fica de fora.
 
-- A data não pode estar no futuro, senão a nota só aparece quando chegar o dia.
-- O número da nota (Nota 1, Nota 2...) é a ordem cronológica e é calculado sozinho.
-- Com 3 ou mais seções (`##`), a nota ganha um sumário no topo.
+## Recursos dentro da nota
 
-## Fórmulas
+**Fórmulas (KaTeX).** Inline, no meio da frase: `$$\sigma^2$$`. Em bloco: `$$` sozinho numa linha,
+a fórmula, e `$$` de novo. Um `$` sozinho não abre fórmula, então `R$ 10` e `US$ 5` ficam como texto.
 
-Já vêm ligadas. O MathJax só é carregado nas notas que têm fórmula.
+**Caixas de destaque.** Não precisa importar nada:
 
-- Inline, no meio da frase: `$$\sigma^2$$`
-- Em bloco: `$$` sozinho numa linha, a fórmula, e `$$` de novo, com uma linha em branco antes e depois.
-
-`R$` e `US$` no texto não viram fórmula.
-
-## Caixas de destaque
-
-```markdown
-> Texto da caixa.
-{: .destaque }
+```mdx
+<Nota>Observação.</Nota>
+<Dica titulo="Opcional">Atalho ou sugestão.</Dica>
+<Aviso>Atenção.</Aviso>
+<Perigo>Algo que pode dar errado.</Perigo>
 ```
 
-Use `.destaque` (verde) para observações e `.alerta` (vermelho) para avisos.
+**Gráficos (Plotly).** O Plotly só é baixado nas notas que têm gráfico.
 
-## Imagens
-
-Coloque em `assets/img/notas/` e use:
-
-```markdown
-![Descrição da imagem](/assets/img/notas/arquivo.png)
-_Legenda opcional_
+```mdx
+<Grafico
+  dados={[{ x: [1, 2, 3], y: [2, 1, 3], type: 'scatter', name: 'série' }]}
+  layout={{ yaxis: { title: { text: 'retorno (%)' } } }}
+  legenda="Fonte: ..."
+  descricao="Texto para leitores de tela"
+/>
 ```
 
-## Notas de rodapé
+**Sumário.** Notas com 2 ou mais seções `##` ganham sumário fixo ao lado, que marca a seção atual.
 
-```markdown
-Uma frase com nota[^1].
+**Notas de rodapé, tabelas e código** funcionam como em Markdown comum.
 
-[^1]: O texto da nota.
-```
+## Comentários (Giscus)
 
-## Rascunhos
+Os comentários ficam escondidos até serem configurados:
 
-Arquivos em `_drafts/` (sem data no nome) não são publicados.
+1. Em **Settings → General → Features**, ligue **Discussions**.
+2. Instale o app em <https://github.com/apps/giscus> e dê acesso a este repositório.
+3. Em <https://giscus.app>, preencha `kyotinho/kyotinho.github.io`, escolha a categoria **Announcements**
+   e copie o valor de `data-category-id`.
+4. Cole esse valor em `categoriaId` no arquivo `src/config.ts`.
 
 ## Onde mudar o resto
 
 | O quê | Arquivo |
 | --- | --- |
-| Título, frase de abertura, descrição | `_config.yml` |
-| Ordem dos assuntos no filtro | `_data/assuntos.yml` |
-| Links do rodapé | `_data/links.yml` |
-| Página "Sobre" | `sobre.md` |
-| Cores, fontes e layout | `assets/css/site.css` |
-| Busca, filtros, tema claro/escuro | `assets/js/site.js` |
-| Estrutura das páginas | `_layouts/` e `_includes/` |
-| Ícone e imagem de compartilhamento | `assets/img/` |
+| Título, descrição, links, assuntos, frases da digitação, Giscus | `src/config.ts` |
+| Página "Sobre" | `src/pages/sobre.mdx` |
+| Cores e fontes | `src/styles/global.css` |
+| Estilo do texto das notas | `src/styles/prosa.css` |
+| Página inicial (hero, faixa, blocos) | `src/components/Hero.astro`, `Faixa.astro`, `Bento.astro` |
+| Página da nota | `src/layouts/Post.astro` |
+| Indicadores da faixa (séries do Banco Central) | `src/lib/bcb.ts` |
+| Imagem de compartilhamento | `src/lib/og.ts` |
 
-Fontes: Literata e JetBrains Mono, hospedadas no próprio site (licença OFL, em `assets/fonts/`).
+## Rodar no computador (opcional)
 
-## Rodar localmente (opcional)
-
-Precisa de Ruby 3.1 ou mais novo.
+Precisa de Node 22.23 ou mais novo.
 
 ```bash
-bundle install
-bash tools/run.sh      # abre em http://127.0.0.1:4000
-bash tools/test.sh     # compila e checa links quebrados
+npm install
+npm run dev               # abre em http://localhost:4321
+npm run build             # compila em dist/
+npm run build:rascunhos   # compila incluindo rascunhos (para ver o modelo)
+npm test                  # testes da faixa do Banco Central
 ```
 
-Qualquer branch que não seja a `main` também é compilado e testado no GitHub, mas não é publicado.
+Fontes: Newsreader e JetBrains Mono (licença OFL), servidas pelo próprio site.

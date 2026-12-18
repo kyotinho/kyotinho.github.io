@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Faixa from '../components/Faixa.astro';
+import Bento from '../components/Bento.astro';
+import { getNotas } from '../lib/notas';
+
+const notas = await getNotas();
+const manchetes = notas.slice(0, 8).map((n) => ({ titulo: n.data.title, url: `/notas/${n.id}/`, assunto: n.data.assunto }));
+---
+
+<Base>
+  <Hero />
+  <Faixa manchetes={manchetes} />
+  <Bento notas={notas} />
+</Base>

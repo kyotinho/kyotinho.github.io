@@ -1,8 +1,0 @@
-# Ordem em que os assuntos aparecem no filtro da página inicial.
-# Use exatamente estes nomes em `categories:` nos posts.
-# Um assunto só aparece no filtro depois que tem pelo menos uma nota.
-- Quant
-- Finanças
-- Economia
-- Computação
-- Vida

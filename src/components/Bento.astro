@@ -1,0 +1,393 @@
+---
+import { ASSUNTOS } from '../config';
+import { type Nota, dataCurta, minutosLeitura, slugAssunto } from '../lib/notas';
+
+interface Props {
+  notas: Nota[];
+}
+
+const { notas } = Astro.props;
+const [destaque, ...resto] = notas;
+const recentes = resto.slice(0, 4);
+const contagem = (nome: string) => notas.filter((n) => n.data.assunto === nome).length;
+
+const estudando = [
+  'Machine learning aplicado a quant, com Qlib e scikit-learn',
+  'Motores de backtest e pipelines de dados de mercado em Python',
+  'Desempenho em C++ para modelos pesados',
+  'Econometria financeira e séries temporais',
+  'Cálculo estocástico e arbitragem estatística',
+];
+---
+
+<section class="bento recipiente" aria-label="Destaques">
+  {
+    destaque ? (
+      <article class="bloco destaque" data-revelar>
+        <p class="caminho">notas/mais-recente</p>
+        <p class="meta">
+          <time datetime={destaque.data.date.toISOString()}>{dataCurta(destaque.data.date)}</time>
+          <a href={`/assuntos/${slugAssunto(destaque.data.assunto)}/`}>{destaque.data.assunto.toLowerCase()}</a>
+          <span>{minutosLeitura(destaque.body)} min</span>
+        </p>
+        <h2 class="destaque-titulo">
+          <a class="esticado" href={`/notas/${destaque.id}/`}>{destaque.data.title}</a>
+        </h2>
+        <p class="destaque-resumo">{destaque.data.description}</p>
+      </article>
+    ) : (
+      <div class="bloco destaque vazio" data-revelar>
+        <p class="caminho">notas/</p>
+        <pre class="terminal"><span class="cifrao">$</span> ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario"># ainda não há notas publicadas. a primeira aparece aqui.</span></pre>
+      </div>
+    )
+  }
+
+  {
+    destaque && (
+      <section class="bloco recentes" data-revelar style="--atraso: 80ms" aria-labelledby="t-recentes">
+        <h2 id="t-recentes" class="caminho">notas/recentes</h2>
+        {recentes.length ? (
+          <ol class="lista-recentes">
+            {recentes.map((n) => (
+              <li>
+                <time class="data" datetime={n.data.date.toISOString()}>{dataCurta(n.data.date)}</time>
+                <a href={`/notas/${n.id}/`}>{n.data.title}</a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="nada">As próximas notas aparecem aqui.</p>
+        )}
+        <a class="ver-todas" href="/notas/">todas as notas</a>
+      </section>
+    )
+  }
+
+  <section class="bloco assuntos" data-revelar style="--atraso: 120ms" aria-labelledby="t-assuntos">
+    <h2 id="t-assuntos" class="caminho">assuntos/</h2>
+    <ul class="lista-assuntos">
+      {
+        ASSUNTOS.map((a) => (
+          <li>
+            <span class="qtd">{contagem(a.nome)}</span>
+            <a href={`/assuntos/${a.slug}/`}>{a.slug}/</a>
+            <span class="resumo">{a.resumo}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bloco estudando" data-revelar style="--atraso: 180ms" aria-labelledby="t-estudando">
+    <h2 id="t-estudando" class="caminho">estudando-agora.md</h2>
+    <ul class="lista-estudando">
+      {estudando.map((e) => <li>{e}</li>)}
+    </ul>
+  </section>
+
+  <section class="bloco sobre" data-revelar style="--atraso: 240ms" aria-labelledby="t-sobre">
+    <h2 id="t-sobre" class="caminho">sobre.txt</h2>
+    <p class="sobre-texto">
+      William, 21 anos, estuda Economia e Ciência da Computação e quer trabalhar como quant developer. Aqui ele anota o
+      que está estudando.
+    </p>
+    <a class="ver-todas" href="/sobre/">mais sobre ele</a>
+  </section>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .bloco {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.25rem 1.4rem 1.4rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    transition: border-color 0.2s;
+  }
+
+  .bloco:hover {
+    border-color: var(--linha-forte);
+  }
+
+  .caminho {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+  }
+
+  .caminho::before {
+    content: '▍';
+    margin-right: 0.4em;
+    color: var(--ambar);
+  }
+
+  /* Áreas */
+  .destaque {
+    grid-column: span 4;
+    grid-row: span 2;
+    min-height: 20rem;
+    justify-content: flex-start;
+  }
+
+  .destaque.vazio {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+  }
+
+  .recentes {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .assuntos,
+  .estudando,
+  .sobre {
+    grid-column: span 2;
+  }
+
+  /* Destaque */
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: auto 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  .meta a {
+    position: relative;
+    z-index: 1;
+    color: var(--ambar);
+    text-decoration: none;
+  }
+
+  .destaque-titulo {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .destaque-titulo a {
+    text-decoration: none;
+  }
+
+  .esticado::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .destaque:hover .destaque-titulo a {
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+    text-decoration-thickness: 2px;
+  }
+
+  .destaque-resumo {
+    max-width: 34rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.1875rem;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  /* Terminal vazio */
+  .terminal {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: var(--texto);
+  }
+
+  .cifrao {
+    color: var(--ambar);
+  }
+
+  .comentario {
+    color: var(--texto-suave);
+  }
+
+  /* Recentes */
+  .lista-recentes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista-recentes li {
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--linha);
+    line-height: 1.3;
+  }
+
+  .lista-recentes li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .data {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .lista-recentes a {
+    text-decoration: none;
+  }
+
+  .lista-recentes a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+  }
+
+  .nada {
+    margin: 0;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  .ver-todas {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ambar);
+    text-decoration: none;
+  }
+
+  .ver-todas:hover {
+    text-decoration: underline;
+  }
+
+  /* Assuntos (estilo ls -l) */
+  .lista-assuntos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .lista-assuntos li {
+    display: grid;
+    grid-template-columns: 1.75rem auto;
+    column-gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-top: 1px dashed var(--linha);
+  }
+
+  .lista-assuntos li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .qtd {
+    text-align: right;
+    color: var(--texto-suave);
+  }
+
+  .lista-assuntos a {
+    color: var(--texto);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lista-assuntos a:hover {
+    color: var(--ambar);
+  }
+
+  .resumo {
+    grid-column: 2;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+  }
+
+  /* Estudando */
+  .lista-estudando {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .lista-estudando li {
+    position: relative;
+    padding: 0.35rem 0 0.35rem 1.2rem;
+  }
+
+  .lista-estudando li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    font-family: var(--mono);
+    color: var(--ambar);
+  }
+
+  .sobre-texto {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 62rem) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destaque {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      min-height: 16rem;
+    }
+
+    .recentes {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .assuntos,
+    .estudando {
+      grid-column: span 1;
+    }
+
+    .sobre {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .assuntos,
+    .estudando,
+    .sobre {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

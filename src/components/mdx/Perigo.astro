@@ -1,0 +1,6 @@
+---
+import Callout from './Callout.astro';
+const { titulo } = Astro.props as { titulo?: string };
+---
+
+<Callout tipo="perigo" titulo={titulo}><slot /></Callout>

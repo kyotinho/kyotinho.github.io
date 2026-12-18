@@ -1,0 +1,69 @@
+---
+interface Props {
+  tipo: 'nota' | 'dica' | 'aviso' | 'perigo';
+  titulo?: string;
+}
+
+const { tipo, titulo } = Astro.props;
+const papel = tipo === 'aviso' || tipo === 'perigo' ? 'note' : undefined;
+---
+
+<aside class={`callout ${tipo}`} role={papel}>
+  <p class="cabeca">
+    <span class="rotulo">[{tipo}]</span>
+    {titulo && <span class="titulo">{titulo}</span>}
+  </p>
+  <div class="corpo"><slot /></div>
+</aside>
+
+<style>
+  .callout {
+    --cor: var(--info);
+    margin: 1.75rem 0;
+    padding: 0.9rem 1.15rem 1rem;
+    background: color-mix(in srgb, var(--cor) 7%, var(--superficie));
+    border: 1px solid color-mix(in srgb, var(--cor) 28%, var(--linha));
+    border-left: 3px solid var(--cor);
+    border-radius: var(--raio);
+  }
+
+  .dica {
+    --cor: var(--dica);
+  }
+
+  .aviso {
+    --cor: var(--aviso);
+  }
+
+  .perigo {
+    --cor: var(--perigo);
+  }
+
+  .cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .rotulo {
+    color: var(--cor);
+    font-weight: 600;
+  }
+
+  .titulo {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  .corpo :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .corpo :global(> :last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,219 @@
+/* Texto corrido de notas e páginas (conteúdo vindo do MDX). */
+
+.prosa {
+  max-width: var(--medida);
+  font-size: 1.1875rem;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+
+.prosa > :first-child {
+  margin-top: 0;
+}
+
+.prosa :where(p, ul, ol, dl, blockquote, table, figure, pre, .katex-display) {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+}
+
+.prosa :where(h2, h3, h4) {
+  scroll-margin-top: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.prosa h2 {
+  margin: 2.6em 0 0.7em;
+  font-size: 1.75rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.prosa h2::before {
+  content: '## ';
+  font-family: var(--mono);
+  font-size: 0.6em;
+  font-weight: 400;
+  vertical-align: 0.18em;
+  color: var(--ambar);
+}
+
+.prosa h3 {
+  margin: 2em 0 0.5em;
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.prosa h4 {
+  margin: 1.75em 0 0.4em;
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.prosa a {
+  text-decoration-color: var(--ambar);
+}
+
+.prosa a:hover {
+  color: var(--ambar);
+}
+
+.prosa :where(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.prosa li + li {
+  margin-top: 0.3em;
+}
+
+.prosa li::marker {
+  color: var(--texto-suave);
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.prosa strong {
+  font-weight: 650;
+}
+
+.prosa hr {
+  height: 0;
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px dashed var(--linha-forte);
+}
+
+.prosa blockquote {
+  margin-inline: 0;
+  padding: 0.1em 0 0.1em 1.2em;
+  border-left: 2px solid var(--linha-forte);
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+.prosa blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prosa img {
+  display: block;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.prosa img + em,
+.prosa figcaption {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--texto-suave);
+}
+
+/* Código */
+
+.prosa :where(code, kbd, samp) {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  font-variant-ligatures: none;
+}
+
+.prosa :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--superficie-2);
+  border-radius: var(--raio);
+}
+
+.prosa pre {
+  position: relative;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  tab-size: 4;
+}
+
+.prosa pre code {
+  font-size: inherit;
+}
+
+.prosa pre[data-language]::before {
+  content: attr(data-language);
+  position: absolute;
+  top: 0.35rem;
+  right: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--texto-suave);
+  opacity: 0.8;
+}
+
+/* Tabelas */
+
+.prosa table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prosa :where(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+
+.prosa th {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--texto-suave);
+  border-bottom-color: var(--linha-forte);
+}
+
+/* Fórmulas (KaTeX) */
+
+.prosa .katex {
+  font-size: 1.08em;
+}
+
+.prosa .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Notas de rodapé */
+
+.prosa .footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--linha-forte);
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+.prosa .footnotes h2 {
+  margin-top: 0;
+  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.prosa .footnotes h2::before {
+  content: none;
+}
+
+.prosa [data-footnote-ref] {
+  font-family: var(--mono);
+  font-size: 0.75em;
+  text-decoration: none;
+  color: var(--ambar);
+}

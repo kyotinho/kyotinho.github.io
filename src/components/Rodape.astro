@@ -1,0 +1,61 @@
+---
+import { LINKS, SITE } from '../config';
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="recipiente rodape-linha">
+    <p class="assinatura">
+      <span class="prompt" aria-hidden="true">$</span> echo "© {ano} {SITE.autor}"
+    </p>
+    <ul class="links">
+      {LINKS.map((l) => <li><a href={l.url} rel="me noopener">{l.nome.toLowerCase()}</a></li>)}
+      <li><a href="/rss.xml">rss</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    margin-top: 6rem;
+    border-top: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  .rodape-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .assinatura {
+    margin: 0;
+  }
+
+  .prompt {
+    color: var(--ambar);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--ambar);
+  }
+</style>

@@ -1,32 +1,16 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# build
+dist/
+.astro/
 
-# Jekyll cache
-.jekyll-cache
-.jekyll-metadata
-_site
+# dependências
+node_modules/
 
-# RubyGems
-*.gem
+# ambiente
+.env
+.env.*
+!.env.example
 
-# NPM dependencies
-node_modules
-package-lock.json
-
-# IDE configurations
-.idea
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/tasks.json
-
-# Misc
-_sass/vendors
-assets/js/dist
-
-# Hidden system files
-*~
+# sistema
 .DS_Store
 Thumbs.db
+*~

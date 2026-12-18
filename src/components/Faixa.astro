@@ -1,0 +1,153 @@
+---
+// Faixa de cotações: indicadores do Banco Central; se a API falhar no build,
+// mostra as manchetes do próprio blog; sem nada para mostrar, não aparece.
+import { getIndicadores } from '../lib/bcb';
+
+interface Props {
+  manchetes: { titulo: string; url: string; assunto: string }[];
+}
+
+const { manchetes } = Astro.props;
+const ind = await getIndicadores();
+const setas = { sobe: '▲', desce: '▼', igual: '' } as const;
+const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
+---
+
+{
+  modo && (
+    <section class="faixa" aria-label={modo === 'bcb' ? 'Indicadores do Banco Central' : 'Últimas notas'}>
+      <div class="janela">
+        <div class="trilho" style={`--duracao: ${modo === 'bcb' ? 45 : Math.max(30, manchetes.length * 9)}s`}>
+          {[false, true].map((copia) => (
+            <ul class="itens" aria-hidden={copia ? 'true' : undefined}>
+              {modo === 'bcb' &&
+                ind!.itens.map((i) => (
+                  <li>
+                    <span class="codigo">{i.rotulo}</span>
+                    <span class="valor">{i.texto}</span>
+                    {i.textoVariacao && (
+                      <span class={`var ${i.direcao}`}>
+                        <span aria-hidden="true">{setas[i.direcao]}</span>
+                        <span class="sr">{i.direcao === 'sobe' ? 'subiu' : 'caiu'}</span> {i.textoVariacao}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              {modo === 'bcb' && (
+                <li class="fonte">
+                  Banco Central do Brasil, {ind!.dataTexto}
+                </li>
+              )}
+              {modo === 'blog' &&
+                manchetes.map((m) => (
+                  <li>
+                    <span class="codigo">{m.assunto.toUpperCase()}</span>
+                    <a href={m.url} tabindex={copia ? -1 : undefined}>
+                      {m.titulo}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .faixa {
+    border-block: 1px solid var(--linha);
+    background: var(--superficie);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .janela {
+    position: relative; /* contém os textos .sr, que são absolutos */
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .trilho {
+    display: flex;
+    width: max-content;
+    animation: rolar var(--duracao, 45s) linear infinite;
+  }
+
+  .faixa:hover .trilho,
+  .faixa:focus-within .trilho {
+    animation-play-state: paused;
+  }
+
+  @keyframes rolar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .itens {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .itens li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.7rem 2rem;
+    border-right: 1px solid var(--linha);
+    white-space: nowrap;
+  }
+
+  .codigo {
+    color: var(--texto-suave);
+    letter-spacing: 0.04em;
+  }
+
+  .valor {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  .var.sobe {
+    color: var(--sobe);
+  }
+
+  .var.desce {
+    color: var(--desce);
+  }
+
+  .fonte {
+    color: var(--texto-suave);
+  }
+
+  .itens a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+
+  .itens a:hover {
+    color: var(--ambar);
+  }
+
+  /* Sem movimento: a faixa vira uma linha que se rola com o dedo/mouse. */
+  @media (prefers-reduced-motion: reduce) {
+    .janela {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    .trilho {
+      animation: none;
+    }
+
+    .itens[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

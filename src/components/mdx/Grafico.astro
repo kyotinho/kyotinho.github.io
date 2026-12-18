@@ -1,0 +1,132 @@
+---
+// Gráfico Plotly dentro de um post MDX.
+// O Plotly (~3 MB) só é baixado quando o gráfico chega perto da tela,
+// e só em páginas que usam este componente.
+//
+// <Grafico
+//   dados={[{ x: [1, 2, 3], y: [2, 1, 3], type: 'scatter', name: 'série' }]}
+//   layout={{ yaxis: { title: { text: 'retorno (%)' } } }}
+//   legenda="Fonte: ..."
+// />
+interface Props {
+  dados: unknown[];
+  layout?: Record<string, unknown>;
+  altura?: number;
+  legenda?: string;
+  descricao?: string;
+}
+
+const { dados, layout = {}, altura = 380, legenda, descricao } = Astro.props;
+---
+
+<figure class="grafico">
+  <div
+    class="area"
+    data-plotly
+    data-dados={JSON.stringify(dados)}
+    data-layout={JSON.stringify(layout)}
+    style={`height: ${altura}px`}
+    role="img"
+    aria-label={descricao ?? legenda ?? 'Gráfico'}
+  >
+    <p class="carregando">carregando gráfico…</p>
+  </div>
+  {legenda && <figcaption>{legenda}</figcaption>}
+</figure>
+
+<script>
+  type Plotly = typeof import('plotly.js-dist-min');
+  let plotly: Promise<Plotly> | null = null;
+  const carregar = () => (plotly ??= import('plotly.js-dist-min').then((m) => (m.default ?? m) as Plotly));
+
+  const css = (nome: string) => getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+
+  function tema() {
+    const escuro = document.documentElement.getAttribute('data-theme') !== 'light';
+    return {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { family: css('--mono'), color: css('--texto-suave'), size: 12 },
+      colorway: escuro
+        ? ['#ffb000', '#8ab4ff', '#73d08f', '#ff7a6b', '#d0a8ff', '#e6e1d6']
+        : ['#8f5200', '#2a55b8', '#1d7a3d', '#b3261e', '#6b3fa0', '#15130f'],
+      xaxis: { gridcolor: css('--linha'), zerolinecolor: css('--linha-forte'), linecolor: css('--linha-forte') },
+      yaxis: { gridcolor: css('--linha'), zerolinecolor: css('--linha-forte'), linecolor: css('--linha-forte') },
+      legend: { orientation: 'h', y: -0.18 },
+      margin: { t: 24, r: 16, b: 56, l: 56 },
+      hoverlabel: { font: { family: css('--mono') }, bgcolor: css('--superficie-2'), bordercolor: css('--linha-forte') },
+    };
+  }
+
+  function mesclar(base: Record<string, any>, extra: Record<string, any>) {
+    const r: Record<string, any> = { ...base };
+    for (const [k, v] of Object.entries(extra)) {
+      r[k] = v && typeof v === 'object' && !Array.isArray(v) && typeof base[k] === 'object' ? { ...base[k], ...v } : v;
+    }
+    return r;
+  }
+
+  async function desenhar(el: HTMLElement) {
+    const P = await carregar();
+    const dados = JSON.parse(el.dataset.dados || '[]');
+    const layout = mesclar(tema(), JSON.parse(el.dataset.layout || '{}'));
+    el.querySelector('.carregando')?.remove();
+    await P.newPlot(el, dados, layout, { displayModeBar: false, responsive: true, locale: 'pt-BR' });
+    el.dataset.desenhado = '1';
+  }
+
+  const areas = document.querySelectorAll<HTMLElement>('[data-plotly]');
+  const obs = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) {
+          obs.unobserve(e.target);
+          desenhar(e.target as HTMLElement);
+        }
+      }
+    },
+    { rootMargin: '300px 0px' },
+  );
+  areas.forEach((a) => obs.observe(a));
+
+  window.addEventListener('tema-mudou', async () => {
+    if (!plotly) return;
+    const P = await plotly;
+    areas.forEach((el) => {
+      if (el.dataset.desenhado) {
+        P.relayout(el, mesclar(tema(), JSON.parse(el.dataset.layout || '{}')));
+      }
+    });
+  });
+</script>
+
+<style>
+  .grafico {
+    margin: 2rem 0;
+    padding: 0.75rem 0.5rem 0.5rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+  }
+
+  .area {
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .carregando {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    padding: 0 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+</style>

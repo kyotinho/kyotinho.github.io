@@ -1,0 +1,25 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import ListaNotas from '../../components/ListaNotas.astro';
+import { getNotas, slugify, type Nota } from '../../lib/notas';
+
+export async function getStaticPaths() {
+  const notas = await getNotas();
+  const tags = new Map<string, { nome: string; notas: Nota[] }>();
+  for (const n of notas) {
+    for (const t of n.data.tags) {
+      const slug = slugify(t);
+      const atual = tags.get(slug) ?? { nome: t, notas: [] };
+      atual.notas.push(n);
+      tags.set(slug, atual);
+    }
+  }
+  return [...tags].map(([slug, v]) => ({ params: { tag: slug }, props: v }));
+}
+
+const { nome, notas } = Astro.props as { nome: string; notas: Nota[] };
+---
+
+<Pagina titulo={`#${nome}`} caminho="~/tags" descricao={`Notas com a tag ${nome}.`}>
+  <ListaNotas notas={notas} />
+</Pagina>

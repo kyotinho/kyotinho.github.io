@@ -1,0 +1,154 @@
+---
+import { type Nota, slugAssunto } from '../lib/notas';
+
+interface Props {
+  notas: Nota[];
+  mostrarAssunto?: boolean;
+}
+
+const { notas, mostrarAssunto = true } = Astro.props;
+const porAno = new Map<number, Nota[]>();
+for (const n of notas) {
+  const ano = n.data.date.getUTCFullYear();
+  porAno.set(ano, [...(porAno.get(ano) ?? []), n]);
+}
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+{
+  notas.length === 0 ? (
+    <pre class="vazio"><span class="cifrao">$</span> ls{'\n'}total 0{'\n'}<span class="comentario"># nenhuma nota aqui ainda.</span></pre>
+  ) : (
+    [...porAno].map(([ano, lista]) => (
+      <section class="ano" data-revelar>
+        <h2 class="ano-titulo">
+          {ano} <span class="qtd">({lista.length})</span>
+        </h2>
+        <ol class="lista">
+          {lista.map((n) => (
+            <li class="linha">
+              <time class="data" datetime={n.data.date.toISOString()}>
+                {iso(n.data.date)}
+              </time>
+              <div class="texto">
+                <a class="titulo" href={`/notas/${n.id}/`}>
+                  {n.data.title}
+                </a>
+                <p class="resumo">{n.data.description}</p>
+              </div>
+              {mostrarAssunto && (
+                <a class="assunto" href={`/assuntos/${slugAssunto(n.data.assunto)}/`}>
+                  {n.data.assunto.toLowerCase()}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  )
+}
+
+<style>
+  .vazio {
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+
+  .cifrao {
+    color: var(--ambar);
+  }
+
+  .comentario {
+    color: var(--texto-suave);
+  }
+
+  .ano + .ano {
+    margin-top: 3rem;
+  }
+
+  .ano-titulo {
+    margin: 0 0 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ambar);
+  }
+
+  .qtd {
+    color: var(--texto-suave);
+    font-weight: 400;
+  }
+
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linha);
+  }
+
+  .linha {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .data,
+  .assunto {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  .assunto {
+    text-decoration: none;
+  }
+
+  .assunto:hover {
+    color: var(--ambar);
+  }
+
+  .titulo {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .titulo:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+  }
+
+  .resumo {
+    margin: 0.3rem 0 0;
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 40rem) {
+    .linha {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .texto {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .data {
+      grid-row: 2;
+    }
+  }
+</style>

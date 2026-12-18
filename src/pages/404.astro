@@ -1,0 +1,42 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+---
+
+<Pagina titulo="Página não encontrada" caminho="~/404">
+  <pre class="erro"><span class="cifrao">$</span> cd <span data-caminho>~/404</span>{'\n'}<span class="msg">cd: no such file or directory</span></pre>
+  <p class="texto">
+    Este endereço não existe aqui. Talvez a nota tenha mudado de nome ou o link esteja incompleto. Veja <a href="/notas/">todas as notas</a> ou
+    volte para o <a href="/">início</a>.
+  </p>
+</Pagina>
+
+<script>
+  const alvo = document.querySelector('[data-caminho]');
+  if (alvo) alvo.textContent = decodeURIComponent(location.pathname);
+</script>
+
+<style>
+  .erro {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+
+  .cifrao {
+    color: var(--ambar);
+  }
+
+  .msg {
+    color: var(--desce);
+  }
+
+  .texto {
+    max-width: var(--medida);
+  }
+</style>

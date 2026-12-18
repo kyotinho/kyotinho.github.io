@@ -1,0 +1,395 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/prosa.css';
+import Base from './Base.astro';
+import Comentarios from '../components/Comentarios.astro';
+import { type Nota, dataLonga, minutosLeitura, slugAssunto, slugify } from '../lib/notas';
+
+interface Props {
+  nota: Nota;
+  headings: { depth: number; slug: string; text: string }[];
+  anterior?: Nota;
+  proxima?: Nota;
+}
+
+const { nota, headings, anterior, proxima } = Astro.props;
+const { title, description, date, updated, assunto, tags } = nota.data;
+const sumario = headings.filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label');
+const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
+---
+
+<Base titulo={title} descricao={description} imagem={`/og/${nota.id}.png`} tipo="article" publicado={date} atualizado={updated}>
+  <article class={`recipiente nota ${temSumario ? 'com-sumario' : ''}`}>
+    <header class="cabeca">
+      <p class="trilha"><a href="/notas/">~/notas</a>/{nota.id}</p>
+      <h1 class="titulo">{title}</h1>
+      <p class="resumo">{description}</p>
+      <dl class="meta">
+        <div><dt class="sr">Publicada em</dt><dd><time datetime={date.toISOString()}>{dataLonga(date)}</time></dd></div>
+        <div><dt class="sr">Assunto</dt><dd><a href={`/assuntos/${slugAssunto(assunto)}/`}>{assunto.toLowerCase()}</a></dd></div>
+        <div><dt class="sr">Leitura</dt><dd>{minutosLeitura(nota.body)} min de leitura</dd></div>
+        {
+          updated && (
+            <div>
+              <dt class="sr">Atualizada em</dt>
+              <dd>
+                atualizada em <time datetime={updated.toISOString()}>{dataLonga(updated)}</time>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    {
+      temSumario && (
+        <nav class="sumario" aria-labelledby="t-sumario" data-sumario>
+          <details open>
+            <summary id="t-sumario">sumário</summary>
+            <ol>
+              {sumario.map((h) => (
+                <li class={`n${h.depth}`}>
+                  <a href={`#${h.slug}`} data-alvo={h.slug}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+      )
+    }
+
+    <div class="prosa corpo">
+      <slot />
+    </div>
+
+    <footer class="pe">
+      {
+        tags.length > 0 && (
+          <ul class="tags" aria-label="Tags">
+            {tags.map((t) => (
+              <li>
+                <a href={`/tags/${slugify(t)}/`}>#{t}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        (anterior || proxima) && (
+          <nav class="vizinhas" aria-label="Outras notas">
+            {anterior ? (
+              <a class="anterior" href={`/notas/${anterior.id}/`}>
+                <span class="rotulo">← anterior</span>
+                <span class="vizinha">{anterior.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {proxima && (
+              <a class="proxima" href={`/notas/${proxima.id}/`}>
+                <span class="rotulo">próxima →</span>
+                <span class="vizinha">{proxima.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+
+      <Comentarios />
+    </footer>
+  </article>
+</Base>
+
+<script>
+  // Sumário: aberto no computador, recolhido no celular; marca a seção visível (scrollspy).
+  const sumario = document.querySelector<HTMLElement>('[data-sumario]');
+  if (sumario) {
+    const det = sumario.querySelector('details');
+    const largo = window.matchMedia('(min-width: 64rem)');
+    const ajustar = () => det && (det.open = largo.matches);
+    ajustar();
+    largo.addEventListener('change', ajustar);
+
+    const links = new Map<string, HTMLAnchorElement>();
+    sumario.querySelectorAll<HTMLAnchorElement>('a[data-alvo]').forEach((a) => links.set(a.dataset.alvo!, a));
+    const titulos = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let atual = '';
+    const marcar = (id: string) => {
+      if (id === atual) return;
+      if (atual) links.get(atual)?.removeAttribute('aria-current');
+      if (id) links.get(id)?.setAttribute('aria-current', 'true');
+      atual = id;
+    };
+
+    // Seção atual = último título que já passou de 30% da altura da tela.
+    let agendado = false;
+    const atualizar = () => {
+      agendado = false;
+      const limite = window.innerHeight * 0.3;
+      let id = '';
+      for (const t of titulos) {
+        if (t.getBoundingClientRect().top <= limite) id = t.id;
+        else break;
+      }
+      marcar(id);
+    };
+    const agendar = () => {
+      if (!agendado) {
+        agendado = true;
+        requestAnimationFrame(atualizar);
+      }
+    };
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    atualizar();
+
+    // No celular, fecha o sumário ao escolher uma seção.
+    sumario.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('a') && !largo.matches && det) det.open = false;
+    });
+  }
+</script>
+
+<style>
+  .nota {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .cabeca {
+    max-width: 52rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .trilha {
+    margin: 0 0 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+  }
+
+  .trilha a {
+    color: var(--ambar);
+    text-decoration: none;
+  }
+
+  .titulo {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    font-weight: 450;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .resumo {
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.1875rem, 2vw, 1.4375rem);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  .meta dd {
+    margin: 0;
+  }
+
+  .meta a {
+    color: var(--ambar);
+    text-decoration: none;
+  }
+
+  /* Sumário */
+  .sumario {
+    margin-bottom: 2.25rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .sumario details {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    padding: 0.6rem 0.9rem;
+  }
+
+  .sumario summary {
+    cursor: pointer;
+    color: var(--texto-suave);
+  }
+
+  .sumario summary::marker {
+    color: var(--ambar);
+  }
+
+  .sumario ol {
+    margin: 0.6rem 0 0.2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sumario li {
+    margin: 0;
+  }
+
+  .sumario .n3 {
+    padding-left: 1rem;
+  }
+
+  .sumario a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border-left: 1px solid var(--linha);
+    color: var(--texto-suave);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .sumario a:hover {
+    color: var(--texto);
+  }
+
+  .sumario a[aria-current='true'] {
+    color: var(--ambar);
+    border-left: 2px solid var(--ambar);
+    padding-left: calc(0.75rem - 1px);
+  }
+
+  @media (min-width: 64rem) {
+    .nota.com-sumario {
+      grid-template-columns: minmax(0, var(--medida)) minmax(12rem, 15rem);
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .com-sumario .cabeca {
+      grid-column: 1 / -1;
+    }
+
+    .com-sumario .sumario {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 3rem);
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .com-sumario .sumario details {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+
+    .com-sumario .sumario summary {
+      list-style: none;
+      cursor: default;
+      pointer-events: none;
+      margin-bottom: 0.25rem;
+    }
+
+    .com-sumario .sumario summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .com-sumario .corpo,
+    .com-sumario .pe {
+      grid-column: 1;
+    }
+  }
+
+  /* Pé */
+  .pe {
+    max-width: var(--medida);
+    margin-top: 3.5rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .tags a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    color: var(--ambar);
+  }
+
+  .vizinhas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .vizinhas a {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    text-decoration: none;
+  }
+
+  .vizinhas a:hover {
+    border-color: var(--ambar);
+  }
+
+  .vizinhas .proxima {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .rotulo {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .vizinha {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 40rem) {
+    .vizinhas {
+      grid-template-columns: 1fr;
+    }
+
+    .vizinhas .proxima {
+      grid-column: 1;
+    }
+  }
+</style>

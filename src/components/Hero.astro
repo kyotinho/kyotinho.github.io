@@ -1,0 +1,109 @@
+---
+import { FRASES_DIGITACAO } from '../config';
+---
+
+<section class="hero recipiente">
+  <p class="prompt">
+    <span class="usuario">william@kyotinho</span><span class="sep">:</span><span class="dir">~</span><span class="cifrao">$</span>{' '}
+    <span class="sr">{FRASES_DIGITACAO.join('; ')}</span>
+    <span class="digitando" aria-hidden="true" data-digitando data-frases={JSON.stringify(FRASES_DIGITACAO)}>{FRASES_DIGITACAO[0]}</span><span class="cursor" aria-hidden="true"></span>
+  </p>
+  <h1 class="manchete">Notas sobre mercados, código e o resto.</h1>
+  <p class="linha-fina">
+    Por William, estudante de Economia e Ciência da Computação. Quant, finanças, economia, computação e o que mais
+    aparecer pelo caminho.
+  </p>
+</section>
+
+<script>
+  const alvo = document.querySelector<HTMLElement>('[data-digitando]');
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (alvo && !semMovimento) {
+    const frases: string[] = JSON.parse(alvo.dataset.frases || '[]');
+    const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const visivel = () =>
+      document.visibilityState === 'visible'
+        ? Promise.resolve()
+        : new Promise<void>((r) =>
+            document.addEventListener('visibilitychange', function f() {
+              if (document.visibilityState === 'visible') {
+                document.removeEventListener('visibilitychange', f);
+                r();
+              }
+            }),
+          );
+
+    (async () => {
+      let i = 0;
+      await espera(2200);
+      for (;;) {
+        const atual = frases[i];
+        for (let n = atual.length; n >= 0; n--) {
+          alvo.textContent = atual.slice(0, n);
+          await espera(22);
+        }
+        await espera(300);
+        i = (i + 1) % frases.length;
+        const prox = frases[i];
+        for (let n = 1; n <= prox.length; n++) {
+          await visivel();
+          alvo.textContent = prox.slice(0, n);
+          await espera(45 + Math.random() * 50);
+        }
+        await espera(2400);
+      }
+    })();
+  }
+</script>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 9vw, 6.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .prompt {
+    margin: 0 0 1.75rem;
+    min-height: 1.6em;
+    font-family: var(--mono);
+    font-size: clamp(0.875rem, 1.6vw, 1rem);
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+  }
+
+  .usuario {
+    color: var(--ambar);
+  }
+
+  .dir {
+    color: var(--info);
+  }
+
+  .cifrao {
+    color: var(--texto);
+  }
+
+  .digitando {
+    color: var(--texto);
+  }
+
+  .manchete {
+    max-width: 15ch;
+    margin: 0;
+    font-size: clamp(2.9rem, 8.2vw, 6.25rem);
+    font-weight: 450;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .linha-fina {
+    max-width: 34rem;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+</style>

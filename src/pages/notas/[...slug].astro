@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { getNotas, type Nota } from '../../lib/notas';
+import Nota_ from '../../components/mdx/Nota.astro';
+import Dica from '../../components/mdx/Dica.astro';
+import Aviso from '../../components/mdx/Aviso.astro';
+import Perigo from '../../components/mdx/Perigo.astro';
+import Grafico from '../../components/mdx/Grafico.astro';
+
+export async function getStaticPaths() {
+  const notas = await getNotas();
+  return notas.map((nota, i) => ({
+    params: { slug: nota.id },
+    props: { nota, anterior: notas[i + 1], proxima: notas[i - 1] },
+  }));
+}
+
+interface Props {
+  nota: Nota;
+  anterior?: Nota;
+  proxima?: Nota;
+}
+
+const { nota, anterior, proxima } = Astro.props;
+const { Content, headings } = await render(nota);
+---
+
+<Post nota={nota} headings={headings} anterior={anterior} proxima={proxima}>
+  <Content components={{ Nota: Nota_, Dica, Aviso, Perigo, Grafico }} />
+</Post>

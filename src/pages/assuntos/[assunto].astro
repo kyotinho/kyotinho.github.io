@@ -1,0 +1,27 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import ListaNotas from '../../components/ListaNotas.astro';
+import { ASSUNTOS } from '../../config';
+import { getNotas } from '../../lib/notas';
+
+export function getStaticPaths() {
+  return ASSUNTOS.map((a) => ({ params: { assunto: a.slug }, props: { assunto: a } }));
+}
+
+const { assunto } = Astro.props as { assunto: (typeof ASSUNTOS)[number] };
+const notas = (await getNotas()).filter((n) => n.data.assunto === assunto.nome);
+---
+
+<Pagina titulo={assunto.nome} caminho={`~/assuntos/${assunto.slug}`} descricao={`Notas sobre ${assunto.nome.toLowerCase()}: ${assunto.resumo}.`}>
+  <p class="resumo" slot="subtitulo">{assunto.resumo}.</p>
+  <ListaNotas notas={notas} mostrarAssunto={false} />
+</Pagina>
+
+<style>
+  .resumo {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+
+type Props = import('../components/BaseHead.astro').Props;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <BaseHead {...props} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+
+    <script>
+      // Revelação sutil ao rolar. Sem movimento para quem pediu menos movimento.
+      const alvos = document.querySelectorAll<HTMLElement>('[data-revelar]');
+      const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (semMovimento || !('IntersectionObserver' in window)) {
+        alvos.forEach((el) => el.classList.add('visivel'));
+      } else {
+        const obs = new IntersectionObserver(
+          (entradas) => {
+            for (const e of entradas) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visivel');
+                obs.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        alvos.forEach((el) => obs.observe(el));
+      }
+
+      // Limpa o cache offline deixado pelo tema antigo (Chirpy), se existir.
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+      }
+    </script>
+
+    <style>
+      .pular {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 20;
+        padding: 0.5rem 0.9rem;
+        font-family: var(--mono);
+        font-size: 0.875rem;
+        background: var(--ambar);
+        color: var(--sobre-ambar);
+      }
+
+      .pular:focus {
+        top: 1rem;
+      }
+    </style>
+  </body>
+</html>

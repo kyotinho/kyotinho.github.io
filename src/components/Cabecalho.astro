@@ -1,0 +1,111 @@
+---
+const caminho = Astro.url.pathname;
+const ativo = (prefixo: string) => (prefixo === '/' ? caminho === '/' : caminho.startsWith(prefixo));
+---
+
+<header class="topo">
+  <div class="recipiente topo-linha">
+    <a class="marca" href="/" aria-current={caminho === '/' ? 'page' : undefined}>
+      <span class="til" aria-hidden="true">~/</span>kyotinho
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/notas/" aria-current={ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') ? 'page' : undefined}>notas</a>
+      <a href="/sobre/" aria-current={ativo('/sobre/') ? 'page' : undefined}>sobre</a>
+      <a href="/rss.xml">rss</a>
+      <button type="button" class="tema" data-botao-tema aria-pressed="true">
+        <span class="sr">Modo escuro</span><span aria-hidden="true" data-rotulo-tema>[ escuro ]</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-botao-tema]');
+  const rotulo = botao?.querySelector('[data-rotulo-tema]');
+  const raiz = document.documentElement;
+
+  function atualizar() {
+    const escuro = raiz.getAttribute('data-theme') !== 'light';
+    botao?.setAttribute('aria-pressed', String(escuro));
+    if (rotulo) rotulo.textContent = escuro ? '[ escuro ]' : '[ claro ]';
+  }
+
+  botao?.addEventListener('click', () => {
+    const escuro = raiz.getAttribute('data-theme') !== 'light';
+    const novo = escuro ? 'claro' : 'escuro';
+    raiz.setAttribute('data-theme', escuro ? 'light' : 'dark');
+    try {
+      localStorage.setItem('tema', novo);
+    } catch {}
+    atualizar();
+    window.dispatchEvent(new CustomEvent('tema-mudou'));
+  });
+
+  window.addEventListener('tema-mudou', atualizar);
+  atualizar();
+</script>
+
+<style>
+  .topo {
+    border-bottom: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+  }
+
+  .topo-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    min-height: 3.5rem;
+    padding-block: 0.6rem;
+  }
+
+  .marca {
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .til {
+    color: var(--ambar);
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.4rem;
+  }
+
+  .menu a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    color: var(--texto);
+  }
+
+  .menu a[aria-current='page']::before {
+    content: '>';
+    margin-right: 0.35em;
+    color: var(--ambar);
+  }
+
+  .tema {
+    font: inherit;
+    color: var(--texto-suave);
+    background: none;
+    border: 0;
+    padding: 0.2rem 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tema:hover {
+    color: var(--ambar);
+  }
+</style>

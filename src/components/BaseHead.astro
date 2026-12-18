@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  imagem?: string;
+  tipo?: 'website' | 'article';
+  publicado?: Date;
+  atualizado?: Date;
+}
+
+const { titulo, descricao = SITE.descricao, imagem = '/og/site.png', tipo = 'website', publicado, atualizado } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${SITE.titulo}` : `${SITE.titulo}: notas sobre mercados, código e o resto`;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+const urlImagem = new URL(imagem, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>
+  // Resolve o tema antes de pintar a página, para não piscar.
+  (function () {
+    var raiz = document.documentElement;
+    var sistema = window.matchMedia('(prefers-color-scheme: dark)');
+    function escolhido() {
+      try {
+        return localStorage.getItem('tema');
+      } catch (e) {
+        return null;
+      }
+    }
+    function aplicar() {
+      var t = escolhido();
+      var escuro = t ? t === 'escuro' : sistema.matches;
+      raiz.setAttribute('data-theme', escuro ? 'dark' : 'light');
+    }
+    aplicar();
+    sistema.addEventListener('change', function () {
+      if (!escolhido()) {
+        aplicar();
+        window.dispatchEvent(new CustomEvent('tema-mudou'));
+      }
+    });
+    raiz.classList.add('js');
+  })();
+</script>
+
+<title>{tituloCompleto}</title>
+<meta name="description" content={descricao} />
+<link rel="canonical" href={canonico} />
+<meta name="author" content={SITE.autor} />
+<meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ebeae5" media="(prefers-color-scheme: light)" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title={SITE.titulo} href={new URL('rss.xml', Astro.site)} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Open Graph / redes sociais -->
+<meta property="og:type" content={tipo} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={SITE.titulo} />
+<meta property="og:title" content={titulo ?? SITE.titulo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={canonico} />
+<meta property="og:image" content={urlImagem} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={titulo ?? SITE.titulo} />
+<meta name="twitter:description" content={descricao} />
+<meta name="twitter:image" content={urlImagem} />
+{publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+{atualizado && <meta property="article:modified_time" content={atualizado.toISOString()} />}
