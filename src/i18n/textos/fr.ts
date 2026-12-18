@@ -72,12 +72,10 @@ export const fr: Textos = {
       'Calcul stochastique et arbitrage statistique',
     ],
     sobreTitulo: 'a-propos.txt',
-    sobreIntro: 'Salut, moi c’est William 👋, 21 ans, autodidacte, du Brésil 💚💛💙.',
-    sobreItens: [
-      '🔭 Double cursus en économie et en informatique',
-      '🌐 Futur Quantitative Developer et Portfolio Manager',
-      '📝 J’aime la finance quantitative, les données et la programmation',
-      '✍️ J’aide à bâtir une communauté quant au Brésil',
+    sobreBlocos: [
+      { rotulo: "ce que je fais", texto: "J’étudie l’économie et l’informatique, je teste des stratégies quantitatives et j’anime une communauté quant et une bibliothèque d’étude sur Discord." },
+      { rotulo: "centres d’intérêt", texto: "Recherche quant, portefeuille et risque, économétrie, machine learning en finance et calcul haute performance." },
+      { rotulo: "projets", texto: "Une bibliothèque publique du savoir, des notebooks de recherche, un livre et une communauté quant plus grande au Brésil." },
     ],
     lerMais: 'Lire la suite',
     min: 'min',

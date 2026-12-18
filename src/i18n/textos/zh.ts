@@ -72,12 +72,10 @@ export const zh: Textos = {
       '随机微积分与统计套利',
     ],
     sobreTitulo: 'about.txt',
-    sobreIntro: '你好，我是 William 👋，21 岁，自学者，来自巴西 💚💛💙。',
-    sobreItens: [
-      '🔭 经济学与计算机科学双学位在读',
-      '🌐 目标是成为量化开发和投资组合经理',
-      '📝 热爱量化金融、数据和编程',
-      '✍️ 正在帮助建设巴西的量化社区',
+    sobreBlocos: [
+      { rotulo: "我在做什么", texto: "在读经济学和计算机科学，测试量化策略，打理一个量化社区和 Discord 上的学习图书馆。" },
+      { rotulo: "兴趣", texto: "量化研究、投资组合与风险、计量经济学、金融机器学习和高性能计算。" },
+      { rotulo: "项目", texto: "公共知识图书馆、研究 notebook、一本书，以及更大的巴西量化社区。" },
     ],
     lerMais: '阅读更多',
     min: '分钟',

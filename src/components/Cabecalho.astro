@@ -9,7 +9,6 @@ const ativo = (prefixo: string) => base.startsWith(prefixo);
 const itens = [
   { href: '/timeline/', rotulo: t.nav.timeline, ativo: ativo('/timeline/') || ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') },
   { href: '/certificados/', rotulo: t.nav.certificados, ativo: ativo('/certificados/') },
-  { href: '/sobre/', rotulo: t.nav.sobre, ativo: ativo('/sobre/') },
   { href: '/acompanhar/', rotulo: t.nav.acompanhar, ativo: ativo('/acompanhar/') },
 ];
 ---

@@ -77,12 +77,10 @@ export const pt = {
       'Cálculo estocástico e arbitragem estatística',
     ],
     sobreTitulo: 'sobre.txt',
-    sobreIntro: 'Oi, eu sou o William 👋, 21 anos, autodidata, do Brasil 💚💛💙.',
-    sobreItens: [
-      '🔭 Dupla graduação em Economia e Ciência da Computação',
-      '🌐 Quero ser Quantitative Developer e Portfolio Manager',
-      '📝 Gosto de finanças quantitativas, dados e programação',
-      '✍️ Ajudando a construir uma comunidade quant no Brasil',
+    sobreBlocos: [
+      { rotulo: "o que eu faço", texto: "Estudo Economia e Ciência da Computação, testo estratégias quantitativas e cuido de uma comunidade quant e de uma biblioteca de estudos no Discord." },
+      { rotulo: "interesses", texto: "Pesquisa quant, portfólio e risco, econometria, machine learning em finanças e computação de alto desempenho." },
+      { rotulo: "projetos", texto: "Uma biblioteca pública de conhecimento, notebooks de pesquisa, um livro e uma comunidade quant maior no Brasil." },
     ],
     lerMais: 'Ler mais',
     min: 'min',

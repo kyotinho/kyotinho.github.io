@@ -72,12 +72,10 @@ export const es: Textos = {
       'Cálculo estocástico y arbitraje estadístico',
     ],
     sobreTitulo: 'sobre-mi.txt',
-    sobreIntro: 'Hola, soy William 👋, 21 años, autodidacta, de Brasil 💚💛💙.',
-    sobreItens: [
-      '🔭 Doble titulación en Economía y Ciencias de la Computación',
-      '🌐 Quiero ser Quantitative Developer y Portfolio Manager',
-      '📝 Me gustan las finanzas cuantitativas, los datos y la programación',
-      '✍️ Ayudando a construir una comunidad quant en Brasil',
+    sobreBlocos: [
+      { rotulo: "lo que hago", texto: "Estudio Economía y Ciencias de la Computación, pruebo estrategias cuantitativas y cuido una comunidad quant y una biblioteca de estudio en Discord." },
+      { rotulo: "intereses", texto: "Investigación quant, portafolio y riesgo, econometría, machine learning en finanzas y computación de alto rendimiento." },
+      { rotulo: "proyectos", texto: "Una biblioteca pública de conocimiento, notebooks de investigación, un libro y una comunidad quant más grande en Brasil." },
     ],
     lerMais: 'Leer más',
     min: 'min',

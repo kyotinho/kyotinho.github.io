@@ -72,12 +72,10 @@ export const de: Textos = {
       'Stochastische Analysis und statistische Arbitrage',
     ],
     sobreTitulo: 'ueber-mich.txt',
-    sobreIntro: 'Hi, ich bin William 👋, 21, Autodidakt, aus Brasilien 💚💛💙.',
-    sobreItens: [
-      '🔭 Doppelstudium in Wirtschaftswissenschaften und Informatik',
-      '🌐 Angehender Quantitative Developer und Portfolio Manager',
-      '📝 Begeistert von quantitativer Finanz, Daten und Programmierung',
-      '✍️ Helfe beim Aufbau einer Quant-Community in Brasilien',
+    sobreBlocos: [
+      { rotulo: "was ich mache", texto: "Ich studiere Wirtschaft und Informatik, teste quantitative Strategien und betreue eine Quant-Community und eine Lernbibliothek auf Discord." },
+      { rotulo: "interessen", texto: "Quant-Forschung, Portfolio und Risiko, Ökonometrie, Machine Learning in der Finanzwelt und Hochleistungsrechnen." },
+      { rotulo: "projekte", texto: "Eine öffentliche Wissensbibliothek, Forschungs-Notebooks, ein Buch und eine größere Quant-Community in Brasilien." },
     ],
     lerMais: 'Weiterlesen',
     min: 'Min.',

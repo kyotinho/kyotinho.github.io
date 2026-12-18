@@ -72,12 +72,10 @@ export const en: Textos = {
       'Stochastic calculus and statistical arbitrage',
     ],
     sobreTitulo: 'about.txt',
-    sobreIntro: "Hi, I'm William 👋, 21, self-taught, from Brazil 💚💛💙.",
-    sobreItens: [
-      '🔭 Double degree in Economics and Computer Science',
-      '🌐 Aspiring Quantitative Developer and Portfolio Manager',
-      '📝 Into quantitative finance, data and programming',
-      '✍️ Helping build a quant community in Brazil',
+    sobreBlocos: [
+      { rotulo: "what I do", texto: "I study Economics and Computer Science, test quantitative strategies and run a quant community and a study library on Discord." },
+      { rotulo: "interests", texto: "Quant research, portfolio and risk, econometrics, machine learning in finance and high-performance computing." },
+      { rotulo: "projects", texto: "A public library of knowledge, research notebooks, a book and a bigger quant community in Brazil." },
     ],
     lerMais: 'Read more',
     min: 'min',

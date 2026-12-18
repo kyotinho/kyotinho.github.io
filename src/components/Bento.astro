@@ -95,11 +95,17 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
   </section>
 
   <section class="bloco sobre" data-revelar style="--atraso: 240ms" aria-labelledby="t-sobre">
-    <h2 id="t-sobre" class="caminho">{t.bento.sobreTitulo}</h2>
-    <p class="sobre-intro">{t.bento.sobreIntro}</p>
-    <ul class="lista-sobre">
-      {t.bento.sobreItens.map((i) => <li>{i}</li>)}
-    </ul>
+    <h2 id="t-sobre" class="caminho"><a class="titulo-link" href={url(lang, '/sobre/')}>{t.bento.sobreTitulo}</a></h2>
+    <dl class="lista-sobre">
+      {
+        t.bento.sobreBlocos.map((b) => (
+          <div>
+            <dt>{b.rotulo}</dt>
+            <dd>{b.texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
     <a class="ver-todas" href={SITE.readme} rel="noopener">{t.bento.lerMais}</a>
   </section>
 </section>
@@ -349,14 +355,35 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     color: var(--ambar);
   }
 
-  .sobre-intro {
-    margin: 0 0 0.6rem;
-    font-size: 1.0625rem;
-    line-height: 1.45;
+  .titulo-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--linha-forte);
+    text-underline-offset: 0.25em;
   }
 
-  .lista-sobre li {
-    padding: 0.3rem 0;
+  .titulo-link:hover {
+    color: var(--ambar);
+    text-decoration-color: var(--ambar);
+  }
+
+  .lista-sobre div + div {
+    margin-top: 0.75rem;
+  }
+
+  .lista-sobre dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ambar);
+  }
+
+  .lista-sobre dt::after {
+    content: ':';
+  }
+
+  .lista-sobre dd {
+    margin: 0.15rem 0 0;
   }
 
   @media (max-width: 62rem) {
