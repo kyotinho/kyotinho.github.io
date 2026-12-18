@@ -81,3 +81,34 @@ test('getIndicadores: só uma série responde → mostra só ela, com a data mai
   assert.equal(r.itens[0].rotulo, 'USD/BRL');
   assert.equal(r.dataTexto, '18/12/2026');
 });
+
+test('observações com data futura (ex.: meta Selic publicada até o próximo Copom) são ignoradas', () => {
+  const hoje = new Date(Date.UTC(2026, 11, 18));
+  const r = parseSerie(
+    [
+      { data: '17/12/2026', valor: '15.00' },
+      { data: '18/12/2026', valor: '15.00' },
+      { data: '27/01/2027', valor: '15.00' },
+    ],
+    selic,
+    hoje,
+  );
+  assert.ok(r);
+  assert.equal(r.data.toISOString().slice(0, 10), '2026-12-18');
+});
+
+test('só observações futuras → null', () => {
+  const hoje = new Date(Date.UTC(2026, 11, 18));
+  assert.equal(parseSerie([{ data: '27/01/2027', valor: '15.00' }], selic, hoje), null);
+});
+
+test('a busca pede uma janela que termina hoje', async () => {
+  const urls: string[] = [];
+  const espiao = async (url: string | URL | Request) => {
+    urls.push(String(url));
+    return new Response('[]');
+  };
+  await getIndicadores(espiao as typeof fetch, new Date(Date.UTC(2026, 11, 18, 15)));
+  assert.equal(urls.length, 5);
+  assert.ok(urls.every((u) => u.includes('dataFinal=18/12/2026')), urls[0]);
+});

@@ -52,12 +52,19 @@ function lerObs(o: unknown): { data: Date; valor: number } | null {
   return d && Number.isFinite(v) ? { data: d, valor: v } : null;
 }
 
-/** Converte a resposta da API (lista de {data, valor}) num indicador. Null se o formato for inesperado. */
-export function parseSerie(json: unknown, serie: Serie): Indicador | null {
+/**
+ * Converte a resposta da API (lista de {data, valor}) num indicador. Null se o formato for inesperado.
+ * Ignora datas depois de `hoje`: a meta Selic (série 432), por exemplo, vem publicada até o próximo Copom.
+ */
+export function parseSerie(json: unknown, serie: Serie, hoje: Date = new Date()): Indicador | null {
   if (!Array.isArray(json) || json.length === 0) return null;
   const obs = json.map(lerObs);
   if (obs.some((o) => o === null)) return null;
-  const lista = (obs as { data: Date; valor: number }[]).sort((a, b) => a.data.valueOf() - b.data.valueOf());
+  const limite = Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate());
+  const lista = (obs as { data: Date; valor: number }[])
+    .filter((o) => o.data.valueOf() <= limite)
+    .sort((a, b) => a.data.valueOf() - b.data.valueOf());
+  if (lista.length === 0) return null;
   const atual = lista[lista.length - 1];
   const anterior = lista.length > 1 ? lista[lista.length - 2] : null;
 
@@ -83,22 +90,32 @@ export function parseSerie(json: unknown, serie: Serie): Indicador | null {
   };
 }
 
-async function buscar(serie: Serie, f: typeof fetch): Promise<Indicador | null> {
+/** "dd/mm/aaaa" no fuso de Brasília. */
+function dataBr(d: Date): string {
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(d);
+}
+
+async function buscar(serie: Serie, f: typeof fetch, agora: Date): Promise<Indicador | null> {
+  // Janela de 120 dias terminando hoje (cobre séries diárias e mensais).
+  const inicio = new Date(agora.valueOf() - 120 * 86_400_000);
   // BCB_API permite apontar para um servidor local em testes.
   const base = process.env.BCB_API || 'https://api.bcb.gov.br';
-  const url = `${base}/dados/serie/bcdata.sgs.${serie.codigo}/dados/ultimos/2?formato=json`;
+  const url =
+    `${base}/dados/serie/bcdata.sgs.${serie.codigo}/dados?formato=json` +
+    `&dataInicial=${dataBr(inicio)}&dataFinal=${dataBr(agora)}`;
   try {
     const r = await f(url, { signal: AbortSignal.timeout(8000), headers: { accept: 'application/json' } });
     if (!r.ok) return null;
-    return parseSerie(await r.json(), serie);
+    const hoje = new Date(dataBr(agora).split('/').reverse().join('-') + 'T00:00:00Z');
+    return parseSerie(await r.json(), serie, hoje);
   } catch {
     return null;
   }
 }
 
 /** Busca todas as séries. Devolve null se nenhuma responder. */
-export async function getIndicadores(f: typeof fetch = fetch): Promise<Indicadores | null> {
-  const resultados = await Promise.all(SERIES.map((s) => buscar(s, f)));
+export async function getIndicadores(f: typeof fetch = fetch, agora: Date = new Date()): Promise<Indicadores | null> {
+  const resultados = await Promise.all(SERIES.map((s) => buscar(s, f, agora)));
   const itens = resultados.filter((r): r is Indicador => r !== null);
   if (itens.length === 0) return null;
   const data = new Date(Math.max(...itens.map((i) => i.data.valueOf())));
