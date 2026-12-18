@@ -95,7 +95,9 @@ function dataBr(d: Date): string {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo' }).format(d);
 }
 
-async function buscar(serie: Serie, f: typeof fetch, agora: Date): Promise<Indicador | null> {
+const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function buscar(serie: Serie, f: typeof fetch, agora: Date, esperaMs: number): Promise<Indicador | null> {
   // Janela de 120 dias terminando hoje (cobre séries diárias e mensais).
   const inicio = new Date(agora.valueOf() - 120 * 86_400_000);
   // BCB_API permite apontar para um servidor local em testes.
@@ -103,20 +105,41 @@ async function buscar(serie: Serie, f: typeof fetch, agora: Date): Promise<Indic
   const url =
     `${base}/dados/serie/bcdata.sgs.${serie.codigo}/dados?formato=json` +
     `&dataInicial=${dataBr(inicio)}&dataFinal=${dataBr(agora)}`;
-  try {
-    const r = await f(url, { signal: AbortSignal.timeout(8000), headers: { accept: 'application/json' } });
-    if (!r.ok) return null;
-    const hoje = new Date(dataBr(agora).split('/').reverse().join('-') + 'T00:00:00Z');
-    return parseSerie(await r.json(), serie, hoje);
-  } catch {
-    return null;
+  const hoje = new Date(dataBr(agora).split('/').reverse().join('-') + 'T00:00:00Z');
+
+  // A API às vezes recusa ou demora; tenta de novo uma vez antes de desistir.
+  let motivo = '';
+  for (let tentativa = 1; tentativa <= 2; tentativa++) {
+    try {
+      const r = await f(url, { signal: AbortSignal.timeout(10_000), headers: { accept: 'application/json' } });
+      if (r.ok) {
+        const ind = parseSerie(await r.json(), serie, hoje);
+        if (ind) return ind;
+        motivo = 'resposta em formato inesperado';
+      } else {
+        motivo = `HTTP ${r.status}`;
+      }
+    } catch (e) {
+      motivo = e instanceof Error ? e.message : String(e);
+    }
+    if (tentativa === 1) await espera(esperaMs);
   }
+  console.warn(`[bcb] série ${serie.codigo} (${serie.rotulo}) ficou de fora: ${motivo}`);
+  return null;
 }
 
 /** Busca todas as séries. Devolve null se nenhuma responder. */
-export async function getIndicadores(f: typeof fetch = fetch, agora: Date = new Date()): Promise<Indicadores | null> {
-  const resultados = await Promise.all(SERIES.map((s) => buscar(s, f, agora)));
-  const itens = resultados.filter((r): r is Indicador => r !== null);
+export async function getIndicadores(
+  f: typeof fetch = fetch,
+  agora: Date = new Date(),
+  { esperaMs = 1500 }: { esperaMs?: number } = {},
+): Promise<Indicadores | null> {
+  // Uma série por vez, para não sobrecarregar a API.
+  const itens: Indicador[] = [];
+  for (const serie of SERIES) {
+    const ind = await buscar(serie, f, agora, esperaMs);
+    if (ind) itens.push(ind);
+  }
   if (itens.length === 0) return null;
   const data = new Date(Math.max(...itens.map((i) => i.data.valueOf())));
   const dataTexto = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(data);

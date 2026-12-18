@@ -65,7 +65,7 @@ test('getIndicadores: API toda fora do ar → null', async () => {
   const falha = async () => {
     throw new Error('rede');
   };
-  assert.equal(await getIndicadores(falha as typeof fetch), null);
+  assert.equal(await getIndicadores(falha as typeof fetch, new Date(), { esperaMs: 0 }), null);
 });
 
 test('getIndicadores: só uma série responde → mostra só ela, com a data mais recente', async () => {
@@ -75,7 +75,7 @@ test('getIndicadores: só uma série responde → mostra só ela, com a data mai
     }
     return new Response('erro', { status: 500 });
   };
-  const r = await getIndicadores(parcial as typeof fetch);
+  const r = await getIndicadores(parcial as typeof fetch, new Date(), { esperaMs: 0 });
   assert.ok(r);
   assert.equal(r.itens.length, 1);
   assert.equal(r.itens[0].rotulo, 'USD/BRL');
@@ -108,7 +108,21 @@ test('a busca pede uma janela que termina hoje', async () => {
     urls.push(String(url));
     return new Response('[]');
   };
-  await getIndicadores(espiao as typeof fetch, new Date(Date.UTC(2026, 11, 18, 15)));
-  assert.equal(urls.length, 5);
+  await getIndicadores(espiao as typeof fetch, new Date(Date.UTC(2026, 11, 18, 15)), { esperaMs: 0 });
+  assert.equal(urls.length, 10); // 5 séries, 2 tentativas cada (resposta vazia)
   assert.ok(urls.every((u) => u.includes('dataFinal=18/12/2026')), urls[0]);
+});
+
+test('falha na primeira tentativa e acerta na segunda → série entra', async () => {
+  let chamadas = 0;
+  const instavel = async (url: string | URL | Request) => {
+    if (!String(url).includes('bcdata.sgs.432/')) return new Response('erro', { status: 500 });
+    chamadas++;
+    if (chamadas === 1) return new Response('ocupado', { status: 429 });
+    return new Response(JSON.stringify([{ data: '18/12/2026', valor: '13.75' }]));
+  };
+  const r = await getIndicadores(instavel as typeof fetch, new Date(Date.UTC(2026, 11, 18, 15)), { esperaMs: 0 });
+  assert.ok(r);
+  assert.equal(r.itens[0].rotulo, 'SELIC');
+  assert.equal(r.itens[0].texto, '13,75% a.a.');
 });
