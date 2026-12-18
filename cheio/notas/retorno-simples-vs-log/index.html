@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Aplica o tema salvo antes de pintar a página, para não piscar.
+  (function () {
+    try {
+      var t = localStorage.getItem('tema');
+      if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="/assets/fonts/literata-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#e8efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18231d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="shortcut icon" href="/assets/img/favicons/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Retorno simples vs. retorno logarítmico | kyotinho</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Retorno simples vs. retorno logarítmico" />
+<meta name="author" content="William" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="description" content="Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos." />
+<meta name="twitter:description" property="og:description" content="Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos." />
+<link rel="canonical" href="https://kyotinho.github.io/notas/retorno-simples-vs-log/" />
+<meta property="og:url" content="https://kyotinho.github.io/notas/retorno-simples-vs-log/" />
+<meta property="og:site_name" content="kyotinho" />
+<meta property="og:image" content="https://kyotinho.github.io/assets/img/posts/retorno-simples-vs-log.png" />
+<meta property="og:image:alt" content="Gráfico comparando retorno simples e retorno logarítmico entre -50% e +50%." />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-18T11:00:00-03:00" />
+<meta property="article:modified_time" content="2026-12-18T16:39:03-03:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://kyotinho.github.io/assets/img/posts/retorno-simples-vs-log.png" />
+<meta name="twitter:image:alt" content="Gráfico comparando retorno simples e retorno logarítmico entre -50% e +50%." />
+<meta name="twitter:title" content="Retorno simples vs. retorno logarítmico" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"William","url":"https://github.com/kyotinho"},"dateModified":"2026-12-18T16:39:03-03:00","datePublished":"2026-12-18T11:00:00-03:00","description":"Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos.","headline":"Retorno simples vs. retorno logarítmico","image":{"alt":"Gráfico comparando retorno simples e retorno logarítmico entre -50% e +50%.","url":"https://kyotinho.github.io/assets/img/posts/retorno-simples-vs-log.png","@type":"imageObject"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kyotinho.github.io/notas/retorno-simples-vs-log/"},"url":"https://kyotinho.github.io/notas/retorno-simples-vs-log/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<link type="application/atom+xml" rel="alternate" href="https://kyotinho.github.io/feed.xml" title="kyotinho" />
+</head>
+<body class="layout-post">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="folha"><header class="topo">
+  <div class="topo-linha"><a class="marca" href="/">kyotinho</a><nav class="menu" aria-label="Principal">
+      <a href="/" aria-current="page">Notas</a>
+      <a href="/sobre/">Sobre</a>
+      <button type="button" class="botao-tema" data-tema-botao>Tema: automático</button>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+      <article class="nota">
+  <header class="nota-cabeca">
+    <dl class="ficha">
+      <div><dt class="sr">Número</dt><dd>Nota 3</dd></div>
+      <div><dt class="sr">Data</dt><dd><time datetime="2026-12-18T11:00:00-03:00">18 de dezembro de 2026</time></dd></div>
+      <div><dt class="sr">Assunto</dt><dd><a href="/?assunto=quant">Quant</a></dd></div>
+      <div><dt class="sr">Tempo de leitura</dt><dd>1 min de leitura</dd></div>
+    </dl>
+    <h1 class="nota-titulo">Retorno simples vs. retorno logarítmico</h1>
+    <p class="nota-resumo">Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos.</p>
+  </header>
+  <nav class="sumario" aria-labelledby="sumario-titulo" data-sumario hidden>
+    <h2 id="sumario-titulo" class="sumario-titulo">Nesta nota</h2>
+    <ol></ol>
+  </nav>
+
+  <div class="texto" data-corpo-nota>
+    <blockquote class="prompt-tip">
+  <p>Post de exemplo: mostra fórmulas, código, tabela, imagem de capa e caixas de destaque. Pode editar ou apagar à vontade.</p>
+</blockquote>
+
+<p>Existem duas formas comuns de medir quanto um ativo rendeu num período. Para variações pequenas elas quase coincidem, mas se afastam rápido quando o movimento é grande, e cada uma tem uma propriedade que a outra não tem.</p>
+
+<h2 id="definições">Definições</h2>
+
+<p>Para um preço \(P_t\), o retorno simples \(R_t\) e o retorno logarítmico \(r_t\) são:</p>
+
+\[R_t = \frac{P_t}{P_{t-1}} - 1
+\qquad\qquad
+r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + R_t)\]
+
+<h2 id="o-log-soma-no-tempo">O log soma no tempo</h2>
+
+<p>O retorno log de vários períodos é a soma dos retornos log de cada período:</p>
+
+\[r_{t \to t+k} = \ln\frac{P_{t+k}}{P_t} = \sum_{i=1}^{k} r_{t+i}\]
+
+<p>Já o retorno simples precisa ser composto: \(1 + R_{t \to t+k} = \prod_{i=1}^{k} (1 + R_{t+i})\).</p>
+
+<p>Isso deixa o log confortável para séries temporais. Somar, tirar média e usar modelos que supõem incrementos somáveis (um random walk com drift, por exemplo) fica direto.</p>
+
+<h2 id="o-simples-soma-entre-ativos">O simples soma entre ativos</h2>
+
+<p>Numa carteira com pesos \(w_i\), o retorno simples da carteira é a média ponderada dos retornos dos ativos:</p>
+
+\[R_p = \sum_{i} w_i R_i\]
+
+<p>Com log isso não vale: \(r_p = \ln\!\left(\sum_i w_i \, e^{r_i}\right) \neq \sum_i w_i r_i\). Para agregar ativos, o retorno simples é o certo.</p>
+
+<h2 id="quanto-eles-diferem">Quanto eles diferem</h2>
+
+<p>Pela série de Taylor, \(\ln(1+R) = R - \frac{R^2}{2} + \frac{R^3}{3} - \cdots\), então para \(R\) pequeno vale \(r \approx R - R^2/2\). Em dados diários a diferença costuma ser desprezível. Em retornos anuais ou em crises, não é.</p>
+
+<p>O log também é simétrico. Cair 50% é \(\ln(0{,}5) \approx -69{,}3\%\), e dobrar é \(\ln 2 \approx +69{,}3\%\). Isso deixa explícito por que uma queda de 50% exige uma alta de 100% para voltar ao preço inicial.</p>
+
+<h2 id="em-python">Em Python</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+
+<span class="n">precos</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">Series</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">,</span> <span class="mf">99.0</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">])</span>
+
+<span class="n">simples</span> <span class="o">=</span> <span class="n">precos</span><span class="p">.</span><span class="nf">pct_change</span><span class="p">().</span><span class="nf">dropna</span><span class="p">()</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">precos</span><span class="p">).</span><span class="nf">diff</span><span class="p">().</span><span class="nf">dropna</span><span class="p">()</span>
+
+<span class="c1"># retorno acumulado no período
+</span><span class="nf">print</span><span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">simples</span><span class="p">).</span><span class="nf">prod</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 0.05
+</span><span class="nf">print</span><span class="p">(</span><span class="n">log</span><span class="p">.</span><span class="nf">sum</span><span class="p">())</span>                 <span class="c1"># 0.04879... = ln(1.05)
+</span><span class="nf">print</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">expm1</span><span class="p">(</span><span class="n">log</span><span class="p">.</span><span class="nf">sum</span><span class="p">()))</span>       <span class="c1"># 0.05, de volta ao retorno simples
+</span></code></pre></div></div>
+
+<h2 id="resumo">Resumo</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Propriedade</th>
+      <th style="text-align: left">Simples</th>
+      <th style="text-align: left">Log</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Soma no tempo</td>
+      <td style="text-align: left">Não (multiplica)</td>
+      <td style="text-align: left">Sim</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Soma entre ativos de uma carteira</td>
+      <td style="text-align: left">Sim</td>
+      <td style="text-align: left">Não</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Alta e queda de mesmo tamanho se anulam</td>
+      <td style="text-align: left">Não</td>
+      <td style="text-align: left">Sim</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Limite inferior</td>
+      <td style="text-align: left">−100%</td>
+      <td style="text-align: left">−∞</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote class="prompt-info">
+  <p>Para comunicar desempenho a alguém, use retorno simples: é o número que corresponde a “quanto eu ganhei”.</p>
+</blockquote>
+
+  </div>
+
+  <footer class="nota-pe">
+    <p class="tags">Tags:
+      <a href="/?tag=retornos">retornos</a>, <a href="/?tag=estatistica">estatística</a>, <a href="/?tag=python">python</a>
+    </p>
+    <nav class="vizinhas" aria-label="Outras notas">
+      <a class="anterior" href="/notas/xadrez-poker-e-incerteza/"><span class="rotulo">Nota anterior</span><span class="vizinha-titulo">Xadrez, poker e decidir sem saber o resultado</span></a>
+    </nav>
+  </footer>
+</article>
+
+    </main><footer class="rodape">
+  <ul class="rodape-links">
+    <li><a href="https://github.com/kyotinho" rel="me noopener">GitHub</a></li>
+    <li><a href="https://lichess.org/@/kyoto_gambit" rel="me noopener">Lichess</a></li>
+    <li><a href="https://www.goodreads.com/user/show/168663463" rel="me noopener">Goodreads</a></li>
+    <li><a href="https://discord.com/users/483406489533415444" rel="me noopener">Discord</a></li>
+    <li><a href="/feed.xml">RSS</a></li>
+  </ul>
+  <p>© 2026 William</p>
+</footer>
+</div>
+  <script src="/assets/js/site.js" defer></script><script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      tags: 'ams'
+    },
+    output: { displayOverflow: 'scroll' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

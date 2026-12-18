@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Aplica o tema salvo antes de pintar a página, para não piscar.
+  (function () {
+    try {
+      var t = localStorage.getItem('tema');
+      if (t === 'claro' || t === 'escuro') document.documentElement.setAttribute('data-tema', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" href="/assets/fonts/literata-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#e8efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18231d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="shortcut icon" href="/assets/img/favicons/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>kyotinho | Notas de William sobre mercados, código e o resto.</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="kyotinho" />
+<meta name="author" content="William" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="description" content="Blog do William (kyotinho): anotações sobre finanças quantitativas, economia, computação e o que mais aparecer pelo caminho." />
+<meta name="twitter:description" property="og:description" content="Blog do William (kyotinho): anotações sobre finanças quantitativas, economia, computação e o que mais aparecer pelo caminho." />
+<link rel="canonical" href="https://kyotinho.github.io/" />
+<meta property="og:url" content="https://kyotinho.github.io/" />
+<meta property="og:site_name" content="kyotinho" />
+<meta property="og:image" content="https://kyotinho.github.io/assets/img/social-preview.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://kyotinho.github.io/assets/img/social-preview.png" />
+<meta name="twitter:title" content="kyotinho" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"William","url":"https://github.com/kyotinho"},"description":"Blog do William (kyotinho): anotações sobre finanças quantitativas, economia, computação e o que mais aparecer pelo caminho.","headline":"kyotinho","image":"https://kyotinho.github.io/assets/img/social-preview.png","name":"kyotinho","url":"https://kyotinho.github.io/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<link type="application/atom+xml" rel="alternate" href="https://kyotinho.github.io/feed.xml" title="kyotinho" />
+</head>
+<body class="layout-home">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="folha"><header class="topo">
+  <div class="topo-linha"><h1 class="marca"><a href="/" aria-current="page">kyotinho</a></h1><nav class="menu" aria-label="Principal">
+      <a href="/" aria-current="page">Notas</a>
+      <a href="/sobre/">Sobre</a>
+      <button type="button" class="botao-tema" data-tema-botao>Tema: automático</button>
+    </nav>
+  </div>
+  <p class="lema">Notas de William sobre mercados, código e o resto.</p>
+</header>
+<main id="conteudo">
+      <section class="indice" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo" class="sr">Notas</h2>
+  <div class="ferramentas" data-ferramentas>
+    <label class="busca">
+      <span class="sr">Buscar nas notas</span>
+      <input type="search" placeholder="Buscar nas notas" autocomplete="off" spellcheck="false" data-busca>
+    </label>
+    <nav class="filtros" aria-label="Filtrar por assunto">
+      <a href="/" data-filtro="" aria-current="true">Todas <span class="qtd">3</span></a>
+      <a href="/?assunto=quant" data-filtro="quant">Quant <span class="qtd">1</span></a>
+      <a href="/?assunto=computacao" data-filtro="computacao">Computação <span class="qtd">1</span></a>
+      <a href="/?assunto=vida" data-filtro="vida">Vida <span class="qtd">1</span></a>
+    </nav>
+  </div>
+
+  <script type="application/json" data-nomes-tags>{"zfs": "zfs", "homelab": "homelab", "linux": "linux", "xadrez": "xadrez", "poker": "poker", "decisao": "decisão", "retornos": "retornos", "estatistica": "estatística", "python": "python"}</script>
+
+  <p class="filtro-ativo" data-filtro-ativo hidden>
+    <span data-filtro-texto></span>
+    <button type="button" class="botao-texto" data-limpar>Mostrar todas</button>
+  </p>
+  <section class="ano" data-ano>
+    <h3 class="ano-titulo">2026</h3>
+    <ol class="razao">
+      <li class="lancamento" data-assunto="quant" data-tags="retornos estatistica python" data-texto="retorno simples vs. retorno logarítmico quando usar cada um, por que o log soma no tempo e o simples soma entre ativos. retornos estatística python quant">
+        <span class="num" aria-label="Nota 3">3</span>
+        <time class="data" datetime="2026-12-18T11:00:00-03:00">18 dez</time>
+        <span class="corpo">
+          <a class="titulo" href="/notas/retorno-simples-vs-log/">Retorno simples vs. retorno logarítmico</a>
+          <span class="resumo">Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos.</span>
+        </span>
+        <span class="assunto">Quant</span>
+      </li>
+      <li class="lancamento" data-assunto="vida" data-tags="xadrez poker decisao" data-texto="xadrez, poker e decidir sem saber o resultado dois jogos que treinam coisas diferentes, e por que os dois servem para pensar em risco. xadrez poker decisão vida">
+        <span class="num" aria-label="Nota 2">2</span>
+        <time class="data" datetime="2026-11-02T10:00:00-03:00">2 nov</time>
+        <span class="corpo">
+          <a class="titulo" href="/notas/xadrez-poker-e-incerteza/">Xadrez, poker e decidir sem saber o resultado</a>
+          <span class="resumo">Dois jogos que treinam coisas diferentes, e por que os dois servem para pensar em risco.</span>
+        </span>
+        <span class="assunto">Vida</span>
+      </li>
+    </ol>
+  </section>
+  <section class="ano" data-ano>
+    <h3 class="ano-titulo">2025</h3>
+    <ol class="razao">
+      <li class="lancamento" data-assunto="computacao" data-tags="zfs homelab linux" data-texto="zfs no homelab: o que aprendi montando um pool espelhado com snapshots automáticos espelho, snapshots e scrub, e o erro que quase me custou os dados. zfs homelab linux computação">
+        <span class="num" aria-label="Nota 1">1</span>
+        <time class="data" datetime="2025-08-14T20:00:00-03:00">14 ago</time>
+        <span class="corpo">
+          <a class="titulo" href="/notas/zfs-no-homelab/">ZFS no homelab: o que aprendi montando um pool espelhado com snapshots automáticos</a>
+          <span class="resumo">Espelho, snapshots e scrub, e o erro que quase me custou os dados.</span>
+        </span>
+        <span class="assunto">Computação</span>
+      </li>
+    </ol>
+  </section>
+
+  <p class="sem-resultado" data-sem-resultado hidden>Nenhuma nota encontrada. Tente outra palavra ou <button type="button" class="botao-texto" data-limpar>mostre todas as notas</button>.</p>
+</section>
+
+    </main><footer class="rodape">
+  <ul class="rodape-links">
+    <li><a href="https://github.com/kyotinho" rel="me noopener">GitHub</a></li>
+    <li><a href="https://lichess.org/@/kyoto_gambit" rel="me noopener">Lichess</a></li>
+    <li><a href="https://www.goodreads.com/user/show/168663463" rel="me noopener">Goodreads</a></li>
+    <li><a href="https://discord.com/users/483406489533415444" rel="me noopener">Discord</a></li>
+    <li><a href="/feed.xml">RSS</a></li>
+  </ul>
+  <p>© 2026 William</p>
+</footer>
+</div>
+  <script src="/assets/js/site.js" defer></script></body>
+</html>

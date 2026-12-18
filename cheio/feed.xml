@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://kyotinho.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://kyotinho.github.io/" rel="alternate" type="text/html" hreflang="pt-BR" /><updated>2026-12-18T16:51:25-03:00</updated><id>https://kyotinho.github.io/feed.xml</id><title type="html">kyotinho</title><subtitle>Blog do William (kyotinho): anotações sobre finanças quantitativas, economia, computação e o que mais aparecer pelo caminho.</subtitle><author><name>William</name></author><entry><title type="html">Retorno simples vs. retorno logarítmico</title><link href="https://kyotinho.github.io/notas/retorno-simples-vs-log/" rel="alternate" type="text/html" title="Retorno simples vs. retorno logarítmico" /><published>2026-12-18T11:00:00-03:00</published><updated>2026-12-18T16:39:03-03:00</updated><id>https://kyotinho.github.io/notas/retorno-simples-vs-log</id><content type="html" xml:base="https://kyotinho.github.io/notas/retorno-simples-vs-log/"><![CDATA[<blockquote class="prompt-tip">
+  <p>Post de exemplo: mostra fórmulas, código, tabela, imagem de capa e caixas de destaque. Pode editar ou apagar à vontade.</p>
+</blockquote>
+
+<p>Existem duas formas comuns de medir quanto um ativo rendeu num período. Para variações pequenas elas quase coincidem, mas se afastam rápido quando o movimento é grande, e cada uma tem uma propriedade que a outra não tem.</p>
+
+<h2 id="definições">Definições</h2>
+
+<p>Para um preço \(P_t\), o retorno simples \(R_t\) e o retorno logarítmico \(r_t\) são:</p>
+
+\[R_t = \frac{P_t}{P_{t-1}} - 1
+\qquad\qquad
+r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + R_t)\]
+
+<h2 id="o-log-soma-no-tempo">O log soma no tempo</h2>
+
+<p>O retorno log de vários períodos é a soma dos retornos log de cada período:</p>
+
+\[r_{t \to t+k} = \ln\frac{P_{t+k}}{P_t} = \sum_{i=1}^{k} r_{t+i}\]
+
+<p>Já o retorno simples precisa ser composto: \(1 + R_{t \to t+k} = \prod_{i=1}^{k} (1 + R_{t+i})\).</p>
+
+<p>Isso deixa o log confortável para séries temporais. Somar, tirar média e usar modelos que supõem incrementos somáveis (um random walk com drift, por exemplo) fica direto.</p>
+
+<h2 id="o-simples-soma-entre-ativos">O simples soma entre ativos</h2>
+
+<p>Numa carteira com pesos \(w_i\), o retorno simples da carteira é a média ponderada dos retornos dos ativos:</p>
+
+\[R_p = \sum_{i} w_i R_i\]
+
+<p>Com log isso não vale: \(r_p = \ln\!\left(\sum_i w_i \, e^{r_i}\right) \neq \sum_i w_i r_i\). Para agregar ativos, o retorno simples é o certo.</p>
+
+<h2 id="quanto-eles-diferem">Quanto eles diferem</h2>
+
+<p>Pela série de Taylor, \(\ln(1+R) = R - \frac{R^2}{2} + \frac{R^3}{3} - \cdots\), então para \(R\) pequeno vale \(r \approx R - R^2/2\). Em dados diários a diferença costuma ser desprezível. Em retornos anuais ou em crises, não é.</p>
+
+<p>O log também é simétrico. Cair 50% é \(\ln(0{,}5) \approx -69{,}3\%\), e dobrar é \(\ln 2 \approx +69{,}3\%\). Isso deixa explícito por que uma queda de 50% exige uma alta de 100% para voltar ao preço inicial.</p>
+
+<h2 id="em-python">Em Python</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+
+<span class="n">precos</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">Series</span><span class="p">([</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">,</span> <span class="mf">99.0</span><span class="p">,</span> <span class="mf">105.0</span><span class="p">])</span>
+
+<span class="n">simples</span> <span class="o">=</span> <span class="n">precos</span><span class="p">.</span><span class="nf">pct_change</span><span class="p">().</span><span class="nf">dropna</span><span class="p">()</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">precos</span><span class="p">).</span><span class="nf">diff</span><span class="p">().</span><span class="nf">dropna</span><span class="p">()</span>
+
+<span class="c1"># retorno acumulado no período
+</span><span class="nf">print</span><span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">simples</span><span class="p">).</span><span class="nf">prod</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 0.05
+</span><span class="nf">print</span><span class="p">(</span><span class="n">log</span><span class="p">.</span><span class="nf">sum</span><span class="p">())</span>                 <span class="c1"># 0.04879... = ln(1.05)
+</span><span class="nf">print</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">expm1</span><span class="p">(</span><span class="n">log</span><span class="p">.</span><span class="nf">sum</span><span class="p">()))</span>       <span class="c1"># 0.05, de volta ao retorno simples
+</span></code></pre></div></div>
+
+<h2 id="resumo">Resumo</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Propriedade</th>
+      <th style="text-align: left">Simples</th>
+      <th style="text-align: left">Log</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Soma no tempo</td>
+      <td style="text-align: left">Não (multiplica)</td>
+      <td style="text-align: left">Sim</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Soma entre ativos de uma carteira</td>
+      <td style="text-align: left">Sim</td>
+      <td style="text-align: left">Não</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Alta e queda de mesmo tamanho se anulam</td>
+      <td style="text-align: left">Não</td>
+      <td style="text-align: left">Sim</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Limite inferior</td>
+      <td style="text-align: left">−100%</td>
+      <td style="text-align: left">−∞</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote class="prompt-info">
+  <p>Para comunicar desempenho a alguém, use retorno simples: é o número que corresponde a “quanto eu ganhei”.</p>
+</blockquote>]]></content><author><name>William</name></author><category term="Quant" /><category term="retornos" /><category term="estatística" /><category term="python" /><summary type="html"><![CDATA[Quando usar cada um, por que o log soma no tempo e o simples soma entre ativos.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://kyotinho.github.io/assets/img/posts/retorno-simples-vs-log.png" /><media:content medium="image" url="https://kyotinho.github.io/assets/img/posts/retorno-simples-vs-log.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Xadrez, poker e decidir sem saber o resultado</title><link href="https://kyotinho.github.io/notas/xadrez-poker-e-incerteza/" rel="alternate" type="text/html" title="Xadrez, poker e decidir sem saber o resultado" /><published>2026-11-02T10:00:00-03:00</published><updated>2026-11-02T10:00:00-03:00</updated><id>https://kyotinho.github.io/notas/xadrez-poker-e-incerteza</id><content type="html" xml:base="https://kyotinho.github.io/notas/xadrez-poker-e-incerteza/"><![CDATA[<blockquote class="prompt-tip">
+  <p>Post de exemplo, para mostrar o formato de um texto mais leve. Pode reescrever ou apagar.</p>
+</blockquote>
+
+<p>Xadrez e poker são os dois jogos que mais me prendem. Os dois pedem reconhecer padrões e pensar alguns passos à frente, e os dois castigam decisões tomadas no impulso. Mas eles treinam coisas bem diferentes.</p>
+
+<h2 id="onde-eles-diferem">Onde eles diferem</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: left">Xadrez</th>
+      <th style="text-align: left">Poker</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Informação</td>
+      <td style="text-align: left">Completa: o tabuleiro está todo ali</td>
+      <td style="text-align: left">Incompleta: as cartas do outro estão escondidas</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sorte</td>
+      <td style="text-align: left">Nenhuma</td>
+      <td style="text-align: left">Muita, no curto prazo</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Uma partida diz se joguei bem?</td>
+      <td style="text-align: left">Quase sempre</td>
+      <td style="text-align: left">Pouco</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>No xadrez, se eu perdi, quase sempre foi porque joguei pior. No poker, dá para jogar a mão certa e perder, ou jogar mal e ganhar. Só o volume de mãos separa habilidade de sorte.</p>
+
+<h2 id="o-que-isso-tem-a-ver-com-o-resto">O que isso tem a ver com o resto</h2>
+
+<p>Separar a qualidade de uma decisão do resultado dela é a parte mais útil do poker fora da mesa. A ex-jogadora profissional Annie Duke chama de <em>resulting</em> o hábito de julgar uma decisão só pelo resultado, no livro <em>Thinking in Bets</em> (2018).</p>
+
+<p>Em mercado é igual. Uma estratégia pode ganhar dinheiro num ano por pura sorte e perder no seguinte sendo boa. Por isso backtest, tamanho de amostra e controle de risco importam mais do que o resultado de uma operação isolada.</p>
+
+<h2 id="onde-eu-jogo">Onde eu jogo</h2>
+
+<ul>
+  <li>♟️ <a href="https://lichess.org/@/kyoto_gambit">Lichess</a></li>
+  <li>♟️ <a href="https://www.chess.com/member/buzuca/stats">Chess.com</a></li>
+  <li>📖 <a href="https://www.chessable.com/profile/user-kyoto">Chessable</a></li>
+</ul>]]></content><author><name>William</name></author><category term="Vida" /><category term="xadrez" /><category term="poker" /><category term="decisão" /><summary type="html"><![CDATA[Dois jogos que treinam coisas diferentes, e por que os dois servem para pensar em risco.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://kyotinho.github.io/assets/img/social-preview.png" /><media:content medium="image" url="https://kyotinho.github.io/assets/img/social-preview.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ZFS no homelab: o que aprendi montando um pool espelhado com snapshots automáticos</title><link href="https://kyotinho.github.io/notas/zfs-no-homelab/" rel="alternate" type="text/html" title="ZFS no homelab: o que aprendi montando um pool espelhado com snapshots automáticos" /><published>2025-08-14T20:00:00-03:00</published><updated>2025-08-14T20:00:00-03:00</updated><id>https://kyotinho.github.io/notas/zfs-no-homelab</id><content type="html" xml:base="https://kyotinho.github.io/notas/zfs-no-homelab/"><![CDATA[<p>Montei um pool espelhado com dois discos de 4 TB. Custou R$ 1.200 no total e US$ 0 em licença.</p>
+
+<h2 id="por-que-espelho">Por que espelho</h2>
+
+<p>Um espelho (<code class="language-plaintext highlighter-rouge">mirror</code>) sobrevive à perda de um disco<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>. Para dois discos é a única opção que faz sentido.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>zpool create tanque mirror /dev/disk/by-id/ata-A /dev/disk/by-id/ata-B
+zfs <span class="nb">set </span><span class="nv">compression</span><span class="o">=</span>zstd tanque
+</code></pre></div></div>
+
+<blockquote class="alerta">
+  <p>Nunca use <code class="language-plaintext highlighter-rouge">/dev/sdX</code> para criar o pool: os nomes mudam entre reinicializações.</p>
+</blockquote>
+
+<h2 id="snapshots">Snapshots</h2>
+
+<h3 id="automáticos">Automáticos</h3>
+
+<p>Uso o <code class="language-plaintext highlighter-rouge">sanoid</code> com uma política simples.</p>
+
+<h3 id="manuais">Manuais</h3>
+
+<p>Antes de qualquer atualização grande: <code class="language-plaintext highlighter-rouge">zfs snapshot -r tanque@antes-upgrade</code>.</p>
+
+<h2 id="scrub">Scrub</h2>
+
+<p>Uma vez por mês. A taxa de erro esperada é de cerca de \(10^{-14}\) por bit lido.</p>
+
+<blockquote class="destaque">
+  <p>Scrub não é backup. Backup é outra cópia, em outro lugar.</p>
+</blockquote>
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1">
+      <p>Desde que o outro disco esteja saudável, claro. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;&#xfe0e;</a></p>
+    </li>
+  </ol>
+</div>]]></content><author><name>William</name></author><category term="Computação" /><category term="zfs" /><category term="homelab" /><category term="linux" /><summary type="html"><![CDATA[Espelho, snapshots e scrub, e o erro que quase me custou os dados.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://kyotinho.github.io/assets/img/social-preview.png" /><media:content medium="image" url="https://kyotinho.github.io/assets/img/social-preview.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
