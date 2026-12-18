@@ -1,71 +1,142 @@
 ---
-const caminho = Astro.url.pathname;
-const ativo = (prefixo: string) => (prefixo === '/' ? caminho === '/' : caminho.startsWith(prefixo));
+import { IDIOMAS, NOME_IDIOMA, idiomaDe, semIdioma, textos, url } from '../i18n';
+import { REDES, ICONE_INICIO } from '../data/redes';
+
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const base = semIdioma(Astro.url.pathname);
+const ativo = (prefixo: string) => base.startsWith(prefixo);
+const itens = [
+  { href: '/timeline/', rotulo: t.nav.timeline, ativo: ativo('/timeline/') || ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') },
+  { href: '/certificados/', rotulo: t.nav.certificados, ativo: ativo('/certificados/') },
+  { href: '/sobre/', rotulo: t.nav.sobre, ativo: ativo('/sobre/') },
+  { href: '/acompanhar/', rotulo: t.nav.acompanhar, ativo: ativo('/acompanhar/') },
+];
 ---
 
 <header class="topo">
-  <div class="recipiente topo-linha">
-    <a class="marca" href="/" aria-current={caminho === '/' ? 'page' : undefined}>
+  <div class="recipiente topo-grade">
+    <a class="marca" href={url(lang, '/')} aria-current={base === '/' ? 'page' : undefined}>
       <span class="til" aria-hidden="true">~/</span>kyotinho
     </a>
-    <nav class="menu" aria-label="Principal">
-      <a href="/notas/" aria-current={ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') ? 'page' : undefined}>notas</a>
-      <a href="/sobre/" aria-current={ativo('/sobre/') ? 'page' : undefined}>sobre</a>
-      <a href="/rss.xml">rss</a>
-      <button type="button" class="tema" data-botao-tema aria-pressed="true">
-        <span class="sr">Modo escuro</span><span aria-hidden="true" data-rotulo-tema>[ escuro ]</span>
-      </button>
+
+    <nav class="menu" aria-label={t.nav.principal}>
+      {itens.map((i) => <a href={url(lang, i.href)} aria-current={i.ativo ? 'page' : undefined}>{i.rotulo}</a>)}
     </nav>
+
+    <ul class="redes" aria-label={t.nav.redes}>
+      <li>
+        <a href={url(lang, '/')} title={t.nav.inicio} aria-label={t.nav.inicio}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONE_INICIO} /></svg>
+        </a>
+      </li>
+      {
+        REDES.map((r) => (
+          <li>
+            <a href={r.url} title={r.nome} aria-label={r.nome} rel="me noopener" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={r.d} fill-rule={r.regra === 'evenodd' ? 'evenodd' : undefined} />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="controles">
+      <details class="idiomas" data-idiomas>
+        <summary aria-label={t.nav.idioma}><span aria-hidden="true">{lang}</span><span class="seta" aria-hidden="true">▾</span></summary>
+        <ul>
+          {
+            IDIOMAS.map((l) => (
+              <li>
+                <a href={url(l, Astro.url.pathname)} hreflang={l} lang={l} data-idioma={l} aria-current={l === lang ? 'true' : undefined}>
+                  <span class="cod">{l}</span> {NOME_IDIOMA[l]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+
+      <div class="tema" role="group" aria-label={t.nav.tema}>
+        <button type="button" data-tema="claro">{t.nav.temas.claro}</button>
+        <button type="button" data-tema="escuro">{t.nav.temas.escuro}</button>
+        <button type="button" data-tema="auto">{t.nav.temas.auto}</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <script>
-  const botao = document.querySelector<HTMLButtonElement>('[data-botao-tema]');
-  const rotulo = botao?.querySelector('[data-rotulo-tema]');
-  const raiz = document.documentElement;
-
-  function atualizar() {
-    const escuro = raiz.getAttribute('data-theme') !== 'light';
-    botao?.setAttribute('aria-pressed', String(escuro));
-    if (rotulo) rotulo.textContent = escuro ? '[ escuro ]' : '[ claro ]';
-  }
-
-  botao?.addEventListener('click', () => {
-    const escuro = raiz.getAttribute('data-theme') !== 'light';
-    const novo = escuro ? 'claro' : 'escuro';
-    raiz.setAttribute('data-theme', escuro ? 'light' : 'dark');
+  // Tema: claro, escuro ou automático (segue o sistema).
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-tema]');
+  const atual = () => {
     try {
-      localStorage.setItem('tema', novo);
-    } catch {}
-    atualizar();
-    window.dispatchEvent(new CustomEvent('tema-mudou'));
-  });
+      return localStorage.getItem('tema') || 'auto';
+    } catch {
+      return 'auto';
+    }
+  };
+  const marcar = () => botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === atual())));
+  botoes.forEach((b) =>
+    b.addEventListener('click', () => {
+      try {
+        if (b.dataset.tema === 'auto') localStorage.removeItem('tema');
+        else localStorage.setItem('tema', b.dataset.tema!);
+      } catch {}
+      (window as any).__aplicarTema?.();
+      marcar();
+      window.dispatchEvent(new CustomEvent('tema-mudou'));
+    }),
+  );
+  marcar();
 
-  window.addEventListener('tema-mudou', atualizar);
-  atualizar();
+  // Idioma escolhido à mão vale para as próximas visitas.
+  document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem('idioma', a.dataset.idioma!);
+      } catch {}
+    }),
+  );
+
+  // Fecha o menu de idiomas ao clicar fora ou apertar Esc.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-idiomas]');
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
 </script>
 
 <style>
   .topo {
     border-bottom: 1px solid var(--linha);
     font-family: var(--mono);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 
-  .topo-linha {
-    display: flex;
-    flex-wrap: wrap;
+  .topo-grade {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: 'marca menu redes controles';
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
+    gap: 0.6rem 1.5rem;
     min-height: 3.5rem;
     padding-block: 0.6rem;
   }
 
   .marca {
+    grid-area: marca;
+    font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
-    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .til {
@@ -73,15 +144,17 @@ const ativo = (prefixo: string) => (prefixo === '/' ? caminho === '/' : caminho.
   }
 
   .menu {
+    grid-area: menu;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1.4rem;
+    justify-content: flex-end;
+    gap: 0.25rem 1.25rem;
   }
 
   .menu a {
     color: var(--texto-suave);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .menu a:hover,
@@ -95,17 +168,157 @@ const ativo = (prefixo: string) => (prefixo === '/' ? caminho === '/' : caminho.
     color: var(--ambar);
   }
 
+  .redes {
+    grid-area: redes;
+    display: flex;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    list-style: none;
+    border-left: 1px solid var(--linha);
+  }
+
+  .redes a {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: var(--raio);
+    color: var(--texto-suave);
+  }
+
+  .redes a:hover {
+    color: var(--ambar);
+    background: var(--superficie);
+  }
+
+  .redes svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: currentColor;
+  }
+
+  .controles {
+    grid-area: controles;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Idiomas */
+  .idiomas {
+    position: relative;
+  }
+
+  .idiomas summary {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    color: var(--texto);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .idiomas summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .seta {
+    color: var(--ambar);
+    font-size: 0.7rem;
+  }
+
+  .idiomas ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 30;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  }
+
+  .idiomas a {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--raio);
+    color: var(--texto);
+    text-decoration: none;
+  }
+
+  .idiomas a:hover {
+    background: var(--superficie-2);
+  }
+
+  .idiomas a[aria-current='true'] {
+    color: var(--ambar);
+  }
+
+  .cod {
+    width: 1.4rem;
+    color: var(--texto-suave);
+  }
+
+  /* Tema */
   .tema {
+    display: flex;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    overflow: hidden;
+  }
+
+  .tema button {
+    padding: 0.25rem 0.55rem;
     font: inherit;
     color: var(--texto-suave);
     background: none;
     border: 0;
-    padding: 0.2rem 0;
     cursor: pointer;
-    white-space: nowrap;
   }
 
-  .tema:hover {
-    color: var(--ambar);
+  .tema button + button {
+    border-left: 1px solid var(--linha);
+  }
+
+  .tema button:hover {
+    color: var(--texto);
+  }
+
+  .tema button[aria-pressed='true'] {
+    color: var(--sobre-ambar);
+    background: var(--ambar);
+  }
+
+  @media (max-width: 64rem) {
+    .topo-grade {
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        'marca controles'
+        'menu menu'
+        'redes redes';
+    }
+
+    .controles {
+      justify-self: end;
+    }
+
+    .menu {
+      justify-content: flex-start;
+    }
+
+    .redes {
+      padding-left: 0;
+      border-left: 0;
+      margin-left: -0.45rem;
+    }
   }
 </style>

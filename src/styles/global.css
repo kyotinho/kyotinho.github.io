@@ -216,3 +216,8 @@ svg {
 pre.astro-code {
   background: var(--superficie) !important;
 }
+
+/* Chinês não tem itálico: evita a inclinação falsa. */
+html[lang^='zh'] {
+  font-synthesis-style: none;
+}

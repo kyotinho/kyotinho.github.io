@@ -8,6 +8,8 @@
 //   layout={{ yaxis: { title: { text: 'retorno (%)' } } }}
 //   legenda="Fonte: ..."
 // />
+import { idiomaDe, textos } from '../../i18n';
+
 interface Props {
   dados: unknown[];
   layout?: Record<string, unknown>;
@@ -17,6 +19,7 @@ interface Props {
 }
 
 const { dados, layout = {}, altura = 380, legenda, descricao } = Astro.props;
+const t = textos(idiomaDe(Astro.url));
 ---
 
 <figure class="grafico">
@@ -29,7 +32,7 @@ const { dados, layout = {}, altura = 380, legenda, descricao } = Astro.props;
     role="img"
     aria-label={descricao ?? legenda ?? 'Gráfico'}
   >
-    <p class="carregando">carregando gráfico…</p>
+    <p class="carregando">{t.nota.carregandoGrafico}</p>
   </div>
   {legenda && <figcaption>{legenda}</figcaption>}
 </figure>
@@ -71,7 +74,7 @@ const { dados, layout = {}, altura = 380, legenda, descricao } = Astro.props;
     const dados = JSON.parse(el.dataset.dados || '[]');
     const layout = mesclar(tema(), JSON.parse(el.dataset.layout || '{}'));
     el.querySelector('.carregando')?.remove();
-    await P.newPlot(el, dados, layout, { displayModeBar: false, responsive: true, locale: 'pt-BR' });
+    await P.newPlot(el, dados, layout, { displayModeBar: false, responsive: true });
     el.dataset.desenhado = '1';
   }
 

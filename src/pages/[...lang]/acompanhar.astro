@@ -1,0 +1,188 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { REDES } from '../../data/redes';
+import { getNotas } from '../../lib/notas';
+import { caminhosDeIdioma, formatarData, textos, url, type Idioma } from '../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang);
+const feed = new URL('rss.xml', Astro.site).href;
+const ultimas = (await getNotas()).slice(0, 5);
+---
+
+<Pagina titulo={t.acompanhar.titulo} caminho="~/acompanhar" descricao={t.acompanhar.descricao}>
+  <div class="prosa">
+    <p>{t.acompanhar.intro}</p>
+  </div>
+
+  <div class="feed">
+    <span class="rotulo">RSS</span>
+    <code class="endereco" data-feed>{feed}</code>
+    <button type="button" class="copiar" data-copiar data-copiado={t.acompanhar.copiado}>{t.acompanhar.copiar}</button>
+  </div>
+
+  <h2 class="subtitulo">{t.acompanhar.redes}</h2>
+  <ul class="redes">
+    {
+      REDES.map((r) => (
+        <li>
+          <a href={r.url} rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={r.d} fill-rule={r.regra === 'evenodd' ? 'evenodd' : undefined} />
+            </svg>
+            {r.nome}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    ultimas.length > 0 && (
+      <>
+        <h2 class="subtitulo">{t.acompanhar.ultimas}</h2>
+        <ul class="ultimas">
+          {ultimas.map((n) => (
+            <li>
+              <time datetime={n.data.date.toISOString()}>{formatarData(lang, n.data.date, 'curta')}</time>
+              <a href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
+                {n.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</Pagina>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-copiar]');
+  const texto = document.querySelector('[data-feed]')?.textContent ?? '';
+  if (botao && navigator.clipboard) {
+    const original = botao.textContent;
+    botao.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(texto);
+      botao.textContent = botao.dataset.copiado ?? '';
+      setTimeout(() => (botao.textContent = original), 2000);
+    });
+  } else if (botao) {
+    botao.hidden = true;
+  }
+</script>
+
+<style>
+  .feed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    max-width: var(--medida);
+    padding: 0.9rem 1rem;
+    margin: 0.5rem 0 3rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-left: 3px solid var(--ambar);
+    border-radius: var(--raio);
+  }
+
+  .rotulo {
+    color: var(--ambar);
+    font-weight: 700;
+  }
+
+  .endereco {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+  }
+
+  .copiar {
+    padding: 0.25rem 0.7rem;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--sobre-ambar);
+    background: var(--ambar);
+    border: 0;
+    border-radius: var(--raio);
+    cursor: pointer;
+  }
+
+  .subtitulo {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .redes a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto);
+    text-decoration: none;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+
+  .redes a:hover {
+    border-color: var(--ambar);
+    color: var(--ambar);
+  }
+
+  .redes svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  .ultimas {
+    max-width: var(--medida);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linha);
+  }
+
+  .ultimas li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .ultimas time {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  .ultimas a {
+    text-decoration: none;
+  }
+
+  .ultimas a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+  }
+</style>

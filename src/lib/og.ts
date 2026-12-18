@@ -54,7 +54,7 @@ export async function gerarSvg({ comando, titulo, subtitulo, rodapeDireita }: Da
     },
     h(
       { fontFamily: 'JetBrains Mono', fontSize: 26, color: COR.suave },
-      h({ color: COR.ambar }, 'william@kyotinho'),
+      h({ color: COR.ambar }, 'sudo@kyotinho'),
       h({ whiteSpace: 'pre' }, ':~$ '),
       h({ color: COR.texto }, comando),
       h({ width: 15, height: 30, marginLeft: 6, background: COR.ambar }),

@@ -12,6 +12,11 @@ export async function getNotas(): Promise<Nota[]> {
   return todas.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** Notas em destaque na página inicial: as marcadas com `destaque: true` primeiro, depois as mais novas. */
+export function ordenarDestaque(notas: Nota[]): Nota[] {
+  return [...notas.filter((n) => n.data.destaque), ...notas.filter((n) => !n.data.destaque)];
+}
+
 export function slugAssunto(nome: string): string {
   return ASSUNTOS.find((a) => a.nome === nome)?.slug ?? slugify(nome);
 }
@@ -24,14 +29,6 @@ export function slugify(texto: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
-
-const fmtData = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const fmtCurta = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
-
-/** "18 de dezembro de 2026" */
-export const dataLonga = (d: Date) => fmtData.format(d);
-/** "18/12/2026" */
-export const dataCurta = (d: Date) => fmtCurta.format(d);
 
 /** Minutos de leitura a partir do texto-fonte (200 palavras/min). */
 export function minutosLeitura(corpo: string | undefined): number {

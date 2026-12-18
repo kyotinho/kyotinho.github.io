@@ -1,0 +1,74 @@
+---
+import Pagina from '../../../layouts/Pagina.astro';
+import MenuPerfil from '../../../components/MenuPerfil.astro';
+import { ASSUNTOS } from '../../../config';
+import { REDES } from '../../../data/redes';
+import { caminhosDeIdioma, textos, url, type Idioma } from '../../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang);
+const contatos = [
+  ...REDES,
+  { id: 'goodreads', nome: 'Goodreads', url: 'https://www.goodreads.com/user/show/168663463' },
+];
+---
+
+<Pagina titulo={t.sobre.titulo} caminho="~/sobre" descricao={t.sobre.descricao}>
+  <div class="prosa">
+    {t.sobre.paragrafos.map((p) => <p>{p}</p>)}
+
+    <h2>{t.sobre.encontrarTitulo}</h2>
+    <ul>
+      {
+        ASSUNTOS.map((a) => (
+          <li>
+            <a href={url(lang, `/assuntos/${a.slug}/`)}><strong>{t.assuntos[a.nome].nome}</strong></a>{`: ${t.assuntos[a.nome].resumo}.`}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{t.sobre.secoesTitulo}</h2>
+  </div>
+
+  <div class="secoes">
+    <MenuPerfil />
+  </div>
+
+  <div class="prosa">
+    <h2>{t.sobre.contatoTitulo}</h2>
+    <ul class="contatos">
+      {
+        contatos.map((c) => (
+          <li>
+            <a href={c.url} rel="me noopener">
+              {c.nome}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Pagina>
+
+<style>
+  .secoes {
+    margin: 0 0 3.5rem;
+  }
+
+  .contatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    padding: 0 !important;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+  }
+
+  .contatos li + li {
+    margin-top: 0 !important;
+  }
+</style>

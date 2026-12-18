@@ -1,16 +1,20 @@
 ---
+import { idiomaDe, textos } from '../../i18n';
+
 interface Props {
   tipo: 'nota' | 'dica' | 'aviso' | 'perigo';
   titulo?: string;
 }
 
 const { tipo, titulo } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const rotulo = textos(lang).callouts[tipo];
 const papel = tipo === 'aviso' || tipo === 'perigo' ? 'note' : undefined;
 ---
 
 <aside class={`callout ${tipo}`} role={papel}>
   <p class="cabeca">
-    <span class="rotulo">[{tipo}]</span>
+    <span class="rotulo">[{rotulo}]</span>
     {titulo && <span class="titulo">{titulo}</span>}
   </p>
   <div class="corpo"><slot /></div>

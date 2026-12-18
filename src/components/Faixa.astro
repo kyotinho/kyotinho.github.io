@@ -1,21 +1,31 @@
 ---
 // Faixa de cotações: indicadores do Banco Central; se a API falhar no build,
 // mostra as manchetes do próprio blog; sem nada para mostrar, não aparece.
-import { getIndicadores } from '../lib/bcb';
+import { getIndicadoresDoBuild } from '../lib/bcb';
+import { LOCALE, formatarData, idiomaDe, textos } from '../i18n';
+import type { Indicador } from '../lib/bcb';
 
 interface Props {
   manchetes: { titulo: string; url: string; assunto: string }[];
 }
 
 const { manchetes } = Astro.props;
-const ind = await getIndicadores();
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const num = (v: number, casas: number) =>
+  v.toLocaleString(LOCALE[lang], { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const valor = (i: Indicador) =>
+  num(i.valor, i.casas) + (i.unidade === 'aa' ? `% ${t.faixa.aa}` : i.unidade === 'pct' ? '%' : '');
+const variacao = (i: Indicador) =>
+  i.variacao === null ? null : num(i.variacao, 2) + (i.tipo === 'cambio' ? '%' : ` ${t.faixa.pp}`);
+const ind = await getIndicadoresDoBuild();
 const setas = { sobe: '▲', desce: '▼', igual: '' } as const;
 const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
 ---
 
 {
   modo && (
-    <section class="faixa" aria-label={modo === 'bcb' ? 'Indicadores do Banco Central' : 'Últimas notas'}>
+    <section class="faixa" aria-label={modo === 'bcb' ? t.faixa.rotulo : t.faixa.ultimas}>
       <div class="janela">
         <div class="trilho" style={`--duracao: ${modo === 'bcb' ? 45 : Math.max(30, manchetes.length * 9)}s`}>
           {[false, true].map((copia) => (
@@ -24,18 +34,18 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
                 ind!.itens.map((i) => (
                   <li>
                     <span class="codigo">{i.rotulo}</span>
-                    <span class="valor">{i.texto}</span>
-                    {i.textoVariacao && (
+                    <span class="valor">{valor(i)}</span>
+                    {variacao(i) && (
                       <span class={`var ${i.direcao}`}>
                         <span aria-hidden="true">{setas[i.direcao]}</span>
-                        <span class="sr">{i.direcao === 'sobe' ? 'subiu' : 'caiu'}</span> {i.textoVariacao}
+                        <span class="sr">{i.direcao === 'sobe' ? t.faixa.subiu : t.faixa.caiu}</span> {variacao(i)}
                       </span>
                     )}
                   </li>
                 ))}
               {modo === 'bcb' && (
                 <li class="fonte">
-                  Banco Central do Brasil, {ind!.dataTexto}
+                  {t.faixa.fonte}, {formatarData(lang, ind!.data, 'curta')}
                 </li>
               )}
               {modo === 'blog' &&

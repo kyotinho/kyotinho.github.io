@@ -1,13 +1,14 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
-import { SITE } from '../config';
+import { textos } from '../i18n';
 import { getNotas } from '../lib/notas';
 
 export const GET: APIRoute = async (context) => {
   const notas = await getNotas();
+  const t = textos('pt');
   return rss({
-    title: SITE.titulo,
-    description: SITE.descricao,
+    title: t.meta.titulo,
+    description: t.meta.descricao,
     site: context.site!,
     items: notas.map((n) => ({
       title: n.data.title,

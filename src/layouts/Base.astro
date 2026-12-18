@@ -2,19 +2,22 @@
 import BaseHead from '../components/BaseHead.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import { LOCALE, idiomaDe, textos } from '../i18n';
 
 type Props = import('../components/BaseHead.astro').Props;
 const props = Astro.props;
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang={LOCALE[lang]} data-theme="dark">
   <head>
     <BaseHead {...props} />
     <slot name="head" />
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo">{t.nav.pular}</a>
     <Cabecalho />
     <main id="conteudo">
       <slot />

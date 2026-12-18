@@ -7,6 +7,8 @@ export interface Serie {
   rotulo: string;
   tipo: 'taxa' | 'cambio';
   sufixo: string;
+  /** Unidade, para traduzir: "aa" = % ao ano, "pct" = %, "" = sem unidade (câmbio). */
+  unidade: 'aa' | 'pct' | '';
   casas: number;
 }
 
@@ -18,6 +20,11 @@ export interface Indicador {
   direcao: 'sobe' | 'desce' | 'igual';
   /** Variação contra a observação anterior: "%" para câmbio, "p.p." para taxas. Null se não houver. */
   textoVariacao: string | null;
+  /** Valor absoluto da variação (já arredondado) e dados para formatar em outros idiomas. */
+  variacao: number | null;
+  tipo: Serie['tipo'];
+  unidade: Serie['unidade'];
+  casas: number;
 }
 
 export interface Indicadores {
@@ -27,11 +34,11 @@ export interface Indicadores {
 }
 
 export const SERIES: Serie[] = [
-  { codigo: 432, rotulo: 'SELIC', tipo: 'taxa', sufixo: '% a.a.', casas: 2 },
-  { codigo: 4389, rotulo: 'CDI', tipo: 'taxa', sufixo: '% a.a.', casas: 2 },
-  { codigo: 13522, rotulo: 'IPCA 12M', tipo: 'taxa', sufixo: '%', casas: 2 },
-  { codigo: 1, rotulo: 'USD/BRL', tipo: 'cambio', sufixo: '', casas: 4 },
-  { codigo: 21619, rotulo: 'EUR/BRL', tipo: 'cambio', sufixo: '', casas: 4 },
+  { codigo: 432, rotulo: 'SELIC', tipo: 'taxa', sufixo: '% a.a.', unidade: 'aa', casas: 2 },
+  { codigo: 4389, rotulo: 'CDI', tipo: 'taxa', sufixo: '% a.a.', unidade: 'aa', casas: 2 },
+  { codigo: 13522, rotulo: 'IPCA 12M', tipo: 'taxa', sufixo: '%', unidade: 'pct', casas: 2 },
+  { codigo: 1, rotulo: 'USD/BRL', tipo: 'cambio', sufixo: '', unidade: '', casas: 4 },
+  { codigo: 21619, rotulo: 'EUR/BRL', tipo: 'cambio', sufixo: '', unidade: '', casas: 4 },
 ];
 
 const numero = (v: number, casas: number) =>
@@ -70,12 +77,14 @@ export function parseSerie(json: unknown, serie: Serie, hoje: Date = new Date())
 
   let direcao: Indicador['direcao'] = 'igual';
   let textoVariacao: string | null = null;
+  let variacao: number | null = null;
   if (anterior) {
     const delta =
       serie.tipo === 'cambio' ? ((atual.valor - anterior.valor) / anterior.valor) * 100 : atual.valor - anterior.valor;
     const arredondado = Number(delta.toFixed(2));
     if (arredondado !== 0) {
       direcao = arredondado > 0 ? 'sobe' : 'desce';
+      variacao = Math.abs(arredondado);
       textoVariacao = numero(Math.abs(arredondado), 2) + (serie.tipo === 'cambio' ? '%' : ' p.p.');
     }
   }
@@ -87,6 +96,10 @@ export function parseSerie(json: unknown, serie: Serie, hoje: Date = new Date())
     data: atual.data,
     direcao,
     textoVariacao,
+    variacao,
+    tipo: serie.tipo,
+    unidade: serie.unidade,
+    casas: serie.casas,
   };
 }
 
@@ -144,4 +157,11 @@ export async function getIndicadores(
   const data = new Date(Math.max(...itens.map((i) => i.data.valueOf())));
   const dataTexto = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(data);
   return { itens, data, dataTexto };
+}
+
+let emCache: Promise<Indicadores | null> | null = null;
+/** Uma consulta por build, compartilhada entre as páginas de todos os idiomas. */
+export function getIndicadoresDoBuild(): Promise<Indicadores | null> {
+  emCache ??= getIndicadores();
+  return emCache;
 }

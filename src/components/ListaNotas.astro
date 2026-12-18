@@ -1,5 +1,6 @@
 ---
 import { type Nota, slugAssunto } from '../lib/notas';
+import { formatarData, idiomaDe, textos, url } from '../i18n';
 
 interface Props {
   notas: Nota[];
@@ -7,17 +8,19 @@ interface Props {
 }
 
 const { notas, mostrarAssunto = true } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const nomeAssunto = (n: string) => t.assuntos[n as keyof typeof t.assuntos]?.nome ?? n;
 const porAno = new Map<number, Nota[]>();
 for (const n of notas) {
   const ano = n.data.date.getUTCFullYear();
   porAno.set(ano, [...(porAno.get(ano) ?? []), n]);
 }
-const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 {
   notas.length === 0 ? (
-    <pre class="vazio"><span class="cifrao">$</span> ls{'\n'}total 0{'\n'}<span class="comentario"># nenhuma nota aqui ainda.</span></pre>
+    <pre class="vazio"><span class="cifrao">$</span> ls{'\n'}total 0{'\n'}<span class="comentario">{t.listas.vazio}</span></pre>
   ) : (
     [...porAno].map(([ano, lista]) => (
       <section class="ano" data-revelar>
@@ -28,17 +31,17 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
           {lista.map((n) => (
             <li class="linha">
               <time class="data" datetime={n.data.date.toISOString()}>
-                {iso(n.data.date)}
+                {formatarData(lang, n.data.date, 'curta')}
               </time>
               <div class="texto">
-                <a class="titulo" href={`/notas/${n.id}/`}>
+                <a class="titulo" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
                   {n.data.title}
                 </a>
-                <p class="resumo">{n.data.description}</p>
+                <p class="resumo" lang={n.data.idioma}>{n.data.description}</p>
               </div>
               {mostrarAssunto && (
-                <a class="assunto" href={`/assuntos/${slugAssunto(n.data.assunto)}/`}>
-                  {n.data.assunto.toLowerCase()}
+                <a class="assunto" href={url(lang, `/assuntos/${slugAssunto(n.data.assunto)}/`)}>
+                  {nomeAssunto(n.data.assunto).toLowerCase()}
                 </a>
               )}
             </li>

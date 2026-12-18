@@ -1,0 +1,184 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { getNotas, slugAssunto, type Nota } from '../../lib/notas';
+import { caminhosDeIdioma, formatarData, textos, url, type Idioma } from '../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang);
+const notas = await getNotas();
+const porAno = new Map<number, Nota[]>();
+for (const n of notas) {
+  const ano = n.data.date.getUTCFullYear();
+  porAno.set(ano, [...(porAno.get(ano) ?? []), n]);
+}
+const nomeAssunto = (n: string) => t.assuntos[n as keyof typeof t.assuntos]?.nome ?? n;
+---
+
+<Pagina titulo={t.timeline.titulo} caminho="~/timeline" descricao={t.timeline.descricao}>
+  <p class="descricao" slot="subtitulo">{t.timeline.descricao}</p>
+
+  {
+    notas.length === 0 ? (
+      <ol class="linha">
+        <li class="evento vazio">
+          <span class="data">{formatarData(lang, new Date(), 'diaMes')}</span>
+          <span class="corpo">{t.timeline.vazio}</span>
+        </li>
+      </ol>
+    ) : (
+      [...porAno].map(([ano, lista]) => (
+        <section class="ano" data-revelar>
+          <h2 class="ano-titulo">
+            {ano} <span class="qtd">{t.timeline.notas(lista.length)}</span>
+          </h2>
+          <ol class="linha">
+            {lista.map((n) => (
+              <li class="evento">
+                <time class="data" datetime={n.data.date.toISOString()}>
+                  {formatarData(lang, n.data.date, 'diaMes')}
+                </time>
+                <div class="corpo">
+                  <a class="titulo" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
+                    {n.data.title}
+                  </a>
+                  <p class="resumo" lang={n.data.idioma}>
+                    {n.data.description}
+                  </p>
+                </div>
+                <a class="assunto" href={url(lang, `/assuntos/${slugAssunto(n.data.assunto)}/`)}>
+                  {nomeAssunto(n.data.assunto).toLowerCase()}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    )
+  }
+</Pagina>
+
+<style>
+  .descricao {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  .ano + .ano {
+    margin-top: 3rem;
+  }
+
+  .ano-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ambar);
+  }
+
+  .qtd {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+  }
+
+  .linha {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+    border-left: 1px solid var(--linha-forte);
+    margin-left: 0.35rem;
+  }
+
+  .evento {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+  }
+
+  .evento + .evento {
+    border-top: 1px dashed var(--linha);
+  }
+
+  .evento::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.75rem - 5px);
+    top: 1.45rem;
+    width: 9px;
+    height: 9px;
+    background: var(--fundo);
+    border: 2px solid var(--ambar);
+  }
+
+  .evento:hover::before {
+    background: var(--ambar);
+  }
+
+  .data {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+    white-space: nowrap;
+  }
+
+  .titulo {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .titulo:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+  }
+
+  .resumo {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+
+  .assunto {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .assunto:hover {
+    color: var(--ambar);
+  }
+
+  .vazio .corpo {
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 40rem) {
+    .evento {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .corpo {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .vazio .corpo {
+      grid-row: auto;
+    }
+  }
+</style>

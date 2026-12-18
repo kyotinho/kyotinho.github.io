@@ -1,6 +1,15 @@
 ---
 // Comentários com Giscus. Só aparece quando GISCUS.categoriaId está preenchido (src/config.ts).
 import { GISCUS } from '../config';
+import { GISCUS_LANG, idiomaDe, textos } from '../i18n';
+
+interface Props {
+  /** Mesma discussão para a nota em todos os idiomas. */
+  termo: string;
+}
+
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
 const ativo = Boolean(GISCUS.categoriaId);
 ---
 
@@ -8,7 +17,7 @@ const ativo = Boolean(GISCUS.categoriaId);
   ativo && (
     <section class="comentarios" aria-labelledby="t-comentarios">
       <h2 id="t-comentarios" class="titulo">
-        <span aria-hidden="true">$ </span>comentarios
+        <span aria-hidden="true">$ </span>{t.nota.comentarios}
       </h2>
       <div
         class="giscus-alvo"
@@ -17,8 +26,8 @@ const ativo = Boolean(GISCUS.categoriaId);
         data-repo-id={GISCUS.repoId}
         data-categoria={GISCUS.categoria}
         data-categoria-id={GISCUS.categoriaId}
-        data-mapeamento={GISCUS.mapeamento}
-        data-idioma={GISCUS.idioma}
+        data-termo={Astro.props.termo}
+        data-idioma={GISCUS_LANG[lang]}
       />
     </section>
   )
@@ -40,7 +49,8 @@ const ativo = Boolean(GISCUS.categoriaId);
       'data-repo-id': d.repoId!,
       'data-category': d.categoria!,
       'data-category-id': d.categoriaId!,
-      'data-mapping': d.mapeamento!,
+      'data-mapping': 'specific',
+      'data-term': d.termo!,
       'data-strict': '1',
       'data-reactions-enabled': '1',
       'data-emit-metadata': '0',

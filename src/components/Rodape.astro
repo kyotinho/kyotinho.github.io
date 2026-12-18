@@ -1,5 +1,8 @@
 ---
-import { LINKS, SITE } from '../config';
+import { SITE } from '../config';
+import { idiomaDe, textos, url } from '../i18n';
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
 const ano = new Date().getFullYear();
 ---
 
@@ -8,10 +11,11 @@ const ano = new Date().getFullYear();
     <p class="assinatura">
       <span class="prompt" aria-hidden="true">$</span> echo "© {ano} {SITE.autor}"
     </p>
-    <ul class="links">
-      {LINKS.map((l) => <li><a href={l.url} rel="me noopener">{l.nome.toLowerCase()}</a></li>)}
-      <li><a href="/rss.xml">rss</a></li>
-    </ul>
+    <p class="links">
+      <a href={url(lang, '/acompanhar/')}>{t.nav.acompanhar}</a>
+      <a href="/rss.xml">rss</a>
+      <a href={SITE.readme} rel="noopener">readme</a>
+    </p>
   </div>
 </footer>
 
@@ -33,7 +37,8 @@ const ano = new Date().getFullYear();
     padding-block: 1.5rem 2.25rem;
   }
 
-  .assinatura {
+  .assinatura,
+  .links {
     margin: 0;
   }
 
@@ -45,9 +50,6 @@ const ano = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .links a {

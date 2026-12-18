@@ -1,44 +1,47 @@
 ---
-import { ASSUNTOS } from '../config';
-import { type Nota, dataCurta, minutosLeitura, slugAssunto } from '../lib/notas';
+import { ASSUNTOS, SITE } from '../config';
+import { formatarData, idiomaDe, textos, url } from '../i18n';
+import { type Nota, minutosLeitura, ordenarDestaque, slugAssunto } from '../lib/notas';
 
 interface Props {
   notas: Nota[];
 }
 
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
 const { notas } = Astro.props;
-const [destaque, ...resto] = notas;
+const [destaque, ...resto] = ordenarDestaque(notas);
 const recentes = resto.slice(0, 4);
 const contagem = (nome: string) => notas.filter((n) => n.data.assunto === nome).length;
-
-const estudando = [
-  'Machine learning aplicado a quant, com Qlib e scikit-learn',
-  'Motores de backtest e pipelines de dados de mercado em Python',
-  'Desempenho em C++ para modelos pesados',
-  'Econometria financeira e séries temporais',
-  'Cálculo estocástico e arbitragem estatística',
-];
+const linkNota = (n: Nota) => url(lang, `/notas/${n.id}/`);
+const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos]?.nome ?? nome;
 ---
 
-<section class="bento recipiente" aria-label="Destaques">
+<section class="bento recipiente" aria-label={t.bento.destaque}>
   {
     destaque ? (
       <article class="bloco destaque" data-revelar>
-        <p class="caminho">notas/mais-recente</p>
+        <p class="caminho">{t.bento.destaque}</p>
         <p class="meta">
-          <time datetime={destaque.data.date.toISOString()}>{dataCurta(destaque.data.date)}</time>
-          <a href={`/assuntos/${slugAssunto(destaque.data.assunto)}/`}>{destaque.data.assunto.toLowerCase()}</a>
-          <span>{minutosLeitura(destaque.body)} min</span>
+          <time datetime={destaque.data.date.toISOString()}>{formatarData(lang, destaque.data.date, 'curta')}</time>
+          <a href={url(lang, `/assuntos/${slugAssunto(destaque.data.assunto)}/`)}>{nomeAssunto(destaque.data.assunto).toLowerCase()}</a>
+          <span>
+            {minutosLeitura(destaque.body)} {t.bento.min}
+          </span>
         </p>
         <h2 class="destaque-titulo">
-          <a class="esticado" href={`/notas/${destaque.id}/`}>{destaque.data.title}</a>
+          <a class="esticado" href={linkNota(destaque)} lang={destaque.data.idioma}>
+            {destaque.data.title}
+          </a>
         </h2>
-        <p class="destaque-resumo">{destaque.data.description}</p>
+        <p class="destaque-resumo" lang={destaque.data.idioma}>
+          {destaque.data.description}
+        </p>
       </article>
     ) : (
       <div class="bloco destaque vazio" data-revelar>
-        <p class="caminho">notas/</p>
-        <pre class="terminal"><span class="cifrao">$</span> ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario"># ainda não há notas publicadas. a primeira aparece aqui.</span></pre>
+        <p class="caminho">{t.bento.destaque}</p>
+        <pre class="terminal"><span class="cifrao">$</span> ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario">{t.bento.vazio}</span></pre>
       </div>
     )
   }
@@ -46,33 +49,37 @@ const estudando = [
   {
     destaque && (
       <section class="bloco recentes" data-revelar style="--atraso: 80ms" aria-labelledby="t-recentes">
-        <h2 id="t-recentes" class="caminho">notas/recentes</h2>
+        <h2 id="t-recentes" class="caminho">{t.bento.recentes}</h2>
         {recentes.length ? (
           <ol class="lista-recentes">
             {recentes.map((n) => (
               <li>
-                <time class="data" datetime={n.data.date.toISOString()}>{dataCurta(n.data.date)}</time>
-                <a href={`/notas/${n.id}/`}>{n.data.title}</a>
+                <time class="data" datetime={n.data.date.toISOString()}>
+                  {formatarData(lang, n.data.date, 'curta')}
+                </time>
+                <a href={linkNota(n)} lang={n.data.idioma}>
+                  {n.data.title}
+                </a>
               </li>
             ))}
           </ol>
         ) : (
-          <p class="nada">As próximas notas aparecem aqui.</p>
+          <p class="nada">{t.bento.proximas}</p>
         )}
-        <a class="ver-todas" href="/notas/">todas as notas</a>
+        <a class="ver-todas" href={url(lang, '/timeline/')}>{t.bento.timeline}</a>
       </section>
     )
   }
 
   <section class="bloco assuntos" data-revelar style="--atraso: 120ms" aria-labelledby="t-assuntos">
-    <h2 id="t-assuntos" class="caminho">assuntos/</h2>
+    <h2 id="t-assuntos" class="caminho">{t.bento.assuntos}</h2>
     <ul class="lista-assuntos">
       {
         ASSUNTOS.map((a) => (
           <li>
             <span class="qtd">{contagem(a.nome)}</span>
-            <a href={`/assuntos/${a.slug}/`}>{a.slug}/</a>
-            <span class="resumo">{a.resumo}</span>
+            <a href={url(lang, `/assuntos/${a.slug}/`)}>{t.assuntos[a.nome].pasta}</a>
+            <span class="resumo">{t.assuntos[a.nome].resumo}</span>
           </li>
         ))
       }
@@ -80,19 +87,20 @@ const estudando = [
   </section>
 
   <section class="bloco estudando" data-revelar style="--atraso: 180ms" aria-labelledby="t-estudando">
-    <h2 id="t-estudando" class="caminho">estudando-agora.md</h2>
+    <h2 id="t-estudando" class="caminho">{t.bento.estudandoTitulo}</h2>
     <ul class="lista-estudando">
-      {estudando.map((e) => <li>{e}</li>)}
+      {t.bento.estudando.map((e) => <li>{e}</li>)}
     </ul>
+    <a class="ver-todas" href={url(lang, '/sobre/estudando/')}>{t.bento.lerMais}</a>
   </section>
 
   <section class="bloco sobre" data-revelar style="--atraso: 240ms" aria-labelledby="t-sobre">
-    <h2 id="t-sobre" class="caminho">sobre.txt</h2>
-    <p class="sobre-texto">
-      William, 21 anos, estuda Economia e Ciência da Computação e quer trabalhar como quant developer. Aqui ele anota o
-      que está estudando.
-    </p>
-    <a class="ver-todas" href="/sobre/">mais sobre ele</a>
+    <h2 id="t-sobre" class="caminho">{t.bento.sobreTitulo}</h2>
+    <p class="sobre-intro">{t.bento.sobreIntro}</p>
+    <ul class="lista-sobre">
+      {t.bento.sobreItens.map((i) => <li>{i}</li>)}
+    </ul>
+    <a class="ver-todas" href={SITE.readme} rel="noopener">{t.bento.lerMais}</a>
   </section>
 </section>
 
@@ -134,12 +142,10 @@ const estudando = [
     color: var(--ambar);
   }
 
-  /* Áreas */
   .destaque {
     grid-column: span 4;
     grid-row: span 2;
     min-height: 20rem;
-    justify-content: flex-start;
   }
 
   .destaque.vazio {
@@ -159,7 +165,6 @@ const estudando = [
     grid-column: span 2;
   }
 
-  /* Destaque */
   .meta {
     display: flex;
     flex-wrap: wrap;
@@ -210,7 +215,6 @@ const estudando = [
     color: var(--texto-suave);
   }
 
-  /* Terminal vazio */
   .terminal {
     margin: 0;
     font-family: var(--mono);
@@ -228,7 +232,6 @@ const estudando = [
     color: var(--texto-suave);
   }
 
-  /* Recentes */
   .lista-recentes {
     margin: 0;
     padding: 0;
@@ -282,7 +285,6 @@ const estudando = [
     text-decoration: underline;
   }
 
-  /* Assuntos (estilo ls -l) */
   .lista-assuntos {
     margin: 0;
     padding: 0;
@@ -325,8 +327,8 @@ const estudando = [
     font-size: 0.75rem;
   }
 
-  /* Estudando */
-  .lista-estudando {
+  .lista-estudando,
+  .lista-sobre {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -347,10 +349,14 @@ const estudando = [
     color: var(--ambar);
   }
 
-  .sobre-texto {
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.5;
+  .sobre-intro {
+    margin: 0 0 0.6rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .lista-sobre li {
+    padding: 0.3rem 0;
   }
 
   @media (max-width: 62rem) {

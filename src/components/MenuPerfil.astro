@@ -1,0 +1,121 @@
+---
+// Lista das seções do perfil (+ certificados). Usada na página Sobre e no topo de cada seção.
+import { idiomaDe, semIdioma, textos, url } from '../i18n';
+
+interface Props {
+  variante?: 'cartoes' | 'abas';
+}
+
+const { variante = 'cartoes' } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const atual = semIdioma(Astro.url.pathname);
+const itens = [
+  ...t.perfil.map((s) => ({ href: `/sobre/${s.slug}/`, titulo: s.titulo, resumo: s.resumo, pasta: `${s.slug}/` })),
+  { href: '/certificados/', titulo: t.certificados.titulo, resumo: t.certificados.descricao, pasta: 'certificados/' },
+];
+---
+
+{
+  variante === 'cartoes' ? (
+    <ul class="cartoes">
+      {itens.map((i, n) => (
+        <li data-revelar style={`--atraso: ${n * 40}ms`}>
+          <a href={url(lang, i.href)}>
+            <span class="pasta">{i.pasta}</span>
+            <span class="titulo">{i.titulo}</span>
+            <span class="resumo">{i.resumo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <nav class="abas" aria-label={t.sobre.secoesTitulo}>
+      <a href={url(lang, '/sobre/')}>~/sobre</a>
+      {itens.map((i) => (
+        <a href={url(lang, i.href)} aria-current={atual === i.href ? 'page' : undefined}>
+          {i.pasta}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cartoes a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .cartoes a:hover {
+    border-color: var(--ambar);
+  }
+
+  .pasta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ambar);
+  }
+
+  .titulo {
+    margin-top: 0.5rem;
+    font-size: 1.3125rem;
+    font-weight: 550;
+    line-height: 1.2;
+  }
+
+  .resumo {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--texto-suave);
+  }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .abas a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+
+  .abas a:first-child {
+    color: var(--ambar);
+  }
+
+  .abas a:hover,
+  .abas a[aria-current='page'] {
+    color: var(--texto);
+  }
+
+  .abas a[aria-current='page']::before {
+    content: '>';
+    margin-right: 0.3em;
+    color: var(--ambar);
+  }
+</style>

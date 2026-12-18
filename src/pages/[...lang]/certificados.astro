@@ -1,0 +1,198 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { CERTIFICADOS, type GrupoCertificado } from '../../data/certificados';
+import { caminhosDeIdioma, textos, type Idioma } from '../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang).certificados;
+const grupos: GrupoCertificado[] = ['idiomas', 'financas', 'ti'];
+const blocos = [
+  { titulo: t.obtidos, lista: CERTIFICADOS.filter((c) => c.status === 'obtido') },
+  { titulo: t.radar, lista: CERTIFICADOS.filter((c) => c.status === 'radar') },
+];
+---
+
+<Pagina titulo={t.titulo} caminho="~/certificados" descricao={t.descricao}>
+  <p class="descricao" slot="subtitulo">{t.descricao}</p>
+
+  {
+    blocos.map((b) => (
+      <section class="bloco-status" data-revelar>
+        <h2 class="status-titulo">
+          {b.titulo} <span class="qtd">({b.lista.length})</span>
+        </h2>
+        {grupos
+          .filter((g) => b.lista.some((c) => c.grupo === g))
+          .map((g) => (
+            <>
+              <h3 class="grupo">{t.grupos[g]}</h3>
+              <ul class="grade">
+                {b.lista
+                  .filter((c) => c.grupo === g)
+                  .map((c) => (
+                    <li class={`cert ${c.status}`}>
+                      <span class="selo" aria-hidden="true">
+                        {c.sigla}
+                      </span>
+                      <div class="info">
+                        <p class="nome">{c.nome}</p>
+                        <p class="emissor">
+                          {c.emissor}
+                          {c.detalhe && <span class="detalhe">{c.detalhe}</span>}
+                        </p>
+                        <p class="desc">{t.descricoes[c.id as keyof typeof t.descricoes]}</p>
+                      </div>
+                      <span class="estado">{t.rotulo[c.status]}</span>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          ))}
+      </section>
+    ))
+  }
+
+  <p class="aviso">{t.aviso}</p>
+</Pagina>
+
+<style>
+  .descricao {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  .bloco-status + .bloco-status {
+    margin-top: 3.5rem;
+  }
+
+  .status-titulo {
+    margin: 0 0 0.25rem;
+    font-family: var(--mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--ambar);
+  }
+
+  .qtd {
+    font-weight: 400;
+    color: var(--texto-suave);
+  }
+
+  .grupo {
+    margin: 1.5rem 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+  }
+
+  .grupo::before {
+    content: '# ';
+    color: var(--ambar);
+  }
+
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+
+  .cert.obtido {
+    border-color: color-mix(in srgb, var(--ambar) 45%, var(--linha));
+  }
+
+  .selo {
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--texto-suave);
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio);
+  }
+
+  .obtido .selo {
+    color: var(--sobre-ambar);
+    background: var(--ambar);
+    border: 0;
+  }
+
+  .info p {
+    margin: 0;
+  }
+
+  .nome {
+    padding-right: 4.5rem;
+    font-size: 1.1875rem;
+    font-weight: 550;
+    line-height: 1.2;
+  }
+
+  .emissor {
+    margin-top: 0.2rem !important;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .detalhe {
+    margin-left: 0.75rem;
+    color: var(--texto);
+  }
+
+  .desc {
+    margin-top: 0.5rem !important;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+
+  .estado {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--texto-suave);
+  }
+
+  .obtido .estado {
+    color: var(--ambar);
+  }
+
+  .aviso {
+    max-width: var(--medida);
+    margin: 3rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 40rem) {
+    .grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

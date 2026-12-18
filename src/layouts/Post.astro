@@ -3,7 +3,8 @@ import 'katex/dist/katex.min.css';
 import '../styles/prosa.css';
 import Base from './Base.astro';
 import Comentarios from '../components/Comentarios.astro';
-import { type Nota, dataLonga, minutosLeitura, slugAssunto, slugify } from '../lib/notas';
+import { type Nota, minutosLeitura, slugAssunto, slugify } from '../lib/notas';
+import { formatarData, idiomaDe, textos, url } from '../i18n';
 
 interface Props {
   nota: Nota;
@@ -13,39 +14,54 @@ interface Props {
 }
 
 const { nota, headings, anterior, proxima } = Astro.props;
-const { title, description, date, updated, assunto, tags } = nota.data;
+const { title, description, date, updated, assunto, tags, idioma } = nota.data;
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const tOriginal = textos(idioma);
+const outraLingua = idioma !== lang;
+const nomeAssunto = t.assuntos[assunto as keyof typeof t.assuntos]?.nome ?? assunto;
+const dataLonga = (d: Date) => formatarData(lang, d, 'longa');
 const sumario = headings.filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label');
 const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 ---
 
-<Base titulo={title} descricao={description} imagem={`/og/${nota.id}.png`} tipo="article" publicado={date} atualizado={updated}>
+<Base
+  titulo={title}
+  descricao={description}
+  imagem={`/og/${nota.id}.png`}
+  tipo="article"
+  publicado={date}
+  atualizado={updated}
+  canonico={outraLingua ? url(idioma, `/notas/${nota.id}/`) : undefined}
+>
   <article class={`recipiente nota ${temSumario ? 'com-sumario' : ''}`}>
     <header class="cabeca">
-      <p class="trilha"><a href="/notas/">~/notas</a>/{nota.id}</p>
-      <h1 class="titulo">{title}</h1>
-      <p class="resumo">{description}</p>
+      <p class="trilha"><a href={url(lang, '/timeline/')}>~/notas</a>/{nota.id}</p>
+      <h1 class="titulo" lang={idioma}>{title}</h1>
+      <p class="resumo" lang={idioma}>{description}</p>
       <dl class="meta">
-        <div><dt class="sr">Publicada em</dt><dd><time datetime={date.toISOString()}>{dataLonga(date)}</time></dd></div>
-        <div><dt class="sr">Assunto</dt><dd><a href={`/assuntos/${slugAssunto(assunto)}/`}>{assunto.toLowerCase()}</a></dd></div>
-        <div><dt class="sr">Leitura</dt><dd>{minutosLeitura(nota.body)} min de leitura</dd></div>
+        <div><dt class="sr">{t.nota.publicada}</dt><dd><time datetime={date.toISOString()}>{dataLonga(date)}</time></dd></div>
+        <div><dt class="sr">{t.nota.assunto}</dt><dd><a href={url(lang, `/assuntos/${slugAssunto(assunto)}/`)}>{nomeAssunto.toLowerCase()}</a></dd></div>
+        <div><dt class="sr">{t.nota.leituraRotulo}</dt><dd>{t.nota.leitura(minutosLeitura(nota.body))}</dd></div>
         {
           updated && (
             <div>
-              <dt class="sr">Atualizada em</dt>
+              <dt class="sr">{t.nota.atualizada}</dt>
               <dd>
-                atualizada em <time datetime={updated.toISOString()}>{dataLonga(updated)}</time>
+                {t.nota.atualizada} <time datetime={updated.toISOString()}>{dataLonga(updated)}</time>
               </dd>
             </div>
           )
         }
       </dl>
+      {outraLingua && <p class="aviso-lingua" lang={idioma}>{tOriginal.nota.escritaEm}</p>}
     </header>
 
     {
       temSumario && (
         <nav class="sumario" aria-labelledby="t-sumario" data-sumario>
           <details open>
-            <summary id="t-sumario">sumário</summary>
+            <summary id="t-sumario">{t.nota.sumario}</summary>
             <ol>
               {sumario.map((h) => (
                 <li class={`n${h.depth}`}>
@@ -60,17 +76,17 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
       )
     }
 
-    <div class="prosa corpo">
+    <div class="prosa corpo" lang={idioma}>
       <slot />
     </div>
 
     <footer class="pe">
       {
         tags.length > 0 && (
-          <ul class="tags" aria-label="Tags">
-            {tags.map((t) => (
+          <ul class="tags" aria-label={t.nota.tags}>
+            {tags.map((tag) => (
               <li>
-                <a href={`/tags/${slugify(t)}/`}>#{t}</a>
+                <a href={url(lang, `/tags/${slugify(tag)}/`)}>#{tag}</a>
               </li>
             ))}
           </ul>
@@ -79,26 +95,26 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 
       {
         (anterior || proxima) && (
-          <nav class="vizinhas" aria-label="Outras notas">
+          <nav class="vizinhas">
             {anterior ? (
-              <a class="anterior" href={`/notas/${anterior.id}/`}>
-                <span class="rotulo">← anterior</span>
-                <span class="vizinha">{anterior.data.title}</span>
+              <a class="anterior" href={url(lang, `/notas/${anterior.id}/`)}>
+                <span class="rotulo">{t.nota.anterior}</span>
+                <span class="vizinha" lang={anterior.data.idioma}>{anterior.data.title}</span>
               </a>
             ) : (
               <span />
             )}
             {proxima && (
-              <a class="proxima" href={`/notas/${proxima.id}/`}>
-                <span class="rotulo">próxima →</span>
-                <span class="vizinha">{proxima.data.title}</span>
+              <a class="proxima" href={url(lang, `/notas/${proxima.id}/`)}>
+                <span class="rotulo">{t.nota.proxima}</span>
+                <span class="vizinha" lang={proxima.data.idioma}>{proxima.data.title}</span>
               </a>
             )}
           </nav>
         )
       }
 
-      <Comentarios />
+      <Comentarios termo={nota.id} />
     </footer>
   </article>
 </Base>
@@ -213,6 +229,17 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 
   .meta dd {
     margin: 0;
+  }
+
+  .aviso-lingua {
+    max-width: var(--medida);
+    margin: 1.25rem 0 0;
+    padding: 0.5rem 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--texto-suave);
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio);
   }
 
   .meta a {

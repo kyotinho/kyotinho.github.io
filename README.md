@@ -14,8 +14,10 @@ Crie um arquivo `.mdx` em `src/content/notas/`. O nome do arquivo vira o endere�
 title: "Título da nota"
 description: Resumo de uma linha (aparece na lista, no topo da nota e no link compartilhado).
 date: 2026-12-20
-assunto: Quant          # Quant, Finanças, Economia, Computação ou Vida
+assunto: Quant          # Quant, Finanças, Economia, Computação ou Hobbies
 tags: [python, backtest]
+# destaque: true        # fixa a nota no bloco de destaque da página inicial (senão, vale a mais nova)
+# idioma: en            # se a nota for escrita em outra língua (padrão: pt)
 ---
 
 Texto em Markdown...
@@ -55,6 +57,17 @@ a fórmula, e `$$` de novo. Um `$` sozinho não abre fórmula, então `R$ 10` e 
 
 **Notas de rodapé, tabelas e código** funcionam como em Markdown comum.
 
+## Idiomas
+
+O site tem versões em português (na raiz), inglês (`/en/`), espanhol (`/es/`), francês (`/fr/`),
+alemão (`/de/`), italiano (`/it/`) e chinês (`/zh/`). Na primeira visita, o site abre no idioma do
+navegador de quem visita (inglês se não for nenhum desses); o seletor no topo troca e guarda a escolha.
+
+As notas aparecem na língua em que você escreveu, com a interface no idioma de quem lê.
+
+Todos os textos do site (menu, página inicial, Sobre, seções do perfil, certificados) ficam em
+`src/i18n/textos/`, um arquivo por idioma. Ao mudar algo em `pt.ts`, mude também nos outros.
+
 ## Comentários (Giscus)
 
 Os comentários ficam escondidos até serem configurados:
@@ -69,8 +82,10 @@ Os comentários ficam escondidos até serem configurados:
 
 | O quê | Arquivo |
 | --- | --- |
-| Título, descrição, links, assuntos, frases da digitação, Giscus | `src/config.ts` |
-| Página "Sobre" | `src/pages/sobre.mdx` |
+| Textos do site, frases da digitação, Sobre e seções do perfil | `src/i18n/textos/*.ts` |
+| Assuntos e Giscus | `src/config.ts` |
+| Certificados | `src/data/certificados.ts` (descrições em `src/i18n/textos/*.ts`) |
+| Ícones das redes (X, GitHub, LinkedIn, Discord, guns.lol) | `src/data/redes.ts` |
 | Cores e fontes | `src/styles/global.css` |
 | Estilo do texto das notas | `src/styles/prosa.css` |
 | Página inicial (hero, faixa, blocos) | `src/components/Hero.astro`, `Faixa.astro`, `Bento.astro` |
