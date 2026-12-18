@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  /* ---------- Remove o cache offline do tema antigo, se ainda existir ---------- */
+
+  if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.unregister(); });
+    });
+  }
+
   /* ---------- Tema: automático → claro → escuro ---------- */
 
   var NOMES = { auto: 'automático', claro: 'claro', escuro: 'escuro' };
