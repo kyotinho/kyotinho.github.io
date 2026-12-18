@@ -63,14 +63,10 @@ export const zh: Textos = {
     proximas: '之后的笔记会出现在这里。',
     timeline: '查看时间线',
     assuntos: 'topics/',
-    estudandoTitulo: '正在学习.md',
-    estudando: [
-      '用 Qlib 和 scikit-learn 做量化机器学习',
-      '用 Python 写回测引擎和行情数据管道',
-      '用 C++ 优化计算密集型模型',
-      '金融计量经济学与时间序列',
-      '随机微积分与统计套利',
-    ],
+    projetosTitulo: "项目/",
+    projetosVerTodos: "在 GitHub 查看全部",
+    projetosVazio: "仓库会显示在这里。",
+    estrelas: "星标",
     sobreTitulo: 'about.txt',
     sobreBlocos: [
       { rotulo: "我在做什么", texto: "在读经济学和计算机科学，测试量化策略，打理一个量化社区和 Discord 上的学习图书馆。" },

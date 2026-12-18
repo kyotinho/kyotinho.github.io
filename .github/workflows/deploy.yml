@@ -21,6 +21,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Token do próprio Actions (só leitura): limite maior na API do GitHub para listar os repositórios.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Baixar o código
         uses: actions/checkout@v7

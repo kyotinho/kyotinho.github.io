@@ -1,6 +1,7 @@
 ---
 import { ASSUNTOS, SITE } from '../config';
 import { formatarData, idiomaDe, textos, url } from '../i18n';
+import { PAGINA_REPOS, getReposDoBuild } from '../lib/github';
 import { type Nota, minutosLeitura, ordenarDestaque, slugAssunto } from '../lib/notas';
 
 interface Props {
@@ -14,6 +15,7 @@ const [destaque, ...resto] = ordenarDestaque(notas);
 const recentes = resto.slice(0, 4);
 const contagem = (nome: string) => notas.filter((n) => n.data.assunto === nome).length;
 const linkNota = (n: Nota) => url(lang, `/notas/${n.id}/`);
+const repos = await getReposDoBuild();
 const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos]?.nome ?? nome;
 ---
 
@@ -86,12 +88,29 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     </ul>
   </section>
 
-  <section class="bloco estudando" data-revelar style="--atraso: 180ms" aria-labelledby="t-estudando">
-    <h2 id="t-estudando" class="caminho">{t.bento.estudandoTitulo}</h2>
-    <ul class="lista-estudando">
-      {t.bento.estudando.map((e) => <li>{e}</li>)}
-    </ul>
-    <a class="ver-todas" href={url(lang, '/sobre/estudando/')}>{t.bento.lerMais}</a>
+  <section class="bloco projetos" data-revelar style="--atraso: 180ms" aria-labelledby="t-projetos">
+    <h2 id="t-projetos" class="caminho"><a class="titulo-link" href={PAGINA_REPOS} rel="noopener">{t.bento.projetosTitulo}</a></h2>
+    {
+      repos.length > 0 ? (
+        <ul class="lista-repos">
+          {repos.map((r) => (
+            <li>
+              <a class="repo" href={r.url} rel="noopener">{r.nome}</a>
+              <span class="repo-meta">
+                {r.linguagem && <span>{r.linguagem}</span>}
+                {r.estrelas > 0 && (
+                  <span aria-label={`${r.estrelas} ${t.bento.estrelas}`}>★ {r.estrelas}</span>
+                )}
+              </span>
+              {r.descricao && <p class="repo-desc">{r.descricao}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="repos-vazio">{t.bento.projetosVazio}</p>
+      )
+    }
+    <a class="ver-todas" href={PAGINA_REPOS} rel="noopener">{t.bento.projetosVerTodos}</a>
   </section>
 
   <section class="bloco sobre" data-revelar style="--atraso: 240ms" aria-labelledby="t-sobre">
@@ -166,7 +185,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
   }
 
   .assuntos,
-  .estudando,
+  .projetos,
   .sobre {
     grid-column: span 2;
   }
@@ -333,7 +352,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     font-size: 0.75rem;
   }
 
-  .lista-estudando,
+  .lista-repos,
   .lista-sobre {
     margin: 0;
     padding: 0;
@@ -342,17 +361,50 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     line-height: 1.35;
   }
 
-  .lista-estudando li {
-    position: relative;
-    padding: 0.35rem 0 0.35rem 1.2rem;
+  .lista-repos li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-top: 1px dashed var(--linha);
   }
 
-  .lista-estudando li::before {
-    content: '+';
-    position: absolute;
-    left: 0;
+  .lista-repos li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .repo {
+    overflow: hidden;
     font-family: var(--mono);
-    color: var(--ambar);
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .repo-meta {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .repo-desc {
+    grid-column: 1 / -1;
+    margin: 0.15rem 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+
+  .repos-vazio {
+    margin: 0;
+    color: var(--texto-suave);
   }
 
   .titulo-link {
@@ -403,7 +455,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     }
 
     .assuntos,
-    .estudando {
+    .projetos {
       grid-column: span 1;
     }
 
@@ -418,7 +470,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     }
 
     .assuntos,
-    .estudando,
+    .projetos,
     .sobre {
       grid-column: 1 / -1;
     }

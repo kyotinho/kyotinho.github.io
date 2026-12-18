@@ -68,14 +68,10 @@ export const pt = {
     proximas: 'As próximas notas aparecem aqui.',
     timeline: 'ver a timeline',
     assuntos: 'assuntos/',
-    estudandoTitulo: 'estudando-agora.md',
-    estudando: [
-      'Machine learning aplicado a quant, com Qlib e scikit-learn',
-      'Motores de backtest e pipelines de dados de mercado em Python',
-      'Desempenho em C++ para modelos pesados',
-      'Econometria financeira e séries temporais',
-      'Cálculo estocástico e arbitragem estatística',
-    ],
+    projetosTitulo: "projetos/",
+    projetosVerTodos: "ver todos no GitHub",
+    projetosVazio: "Os repositórios aparecem aqui.",
+    estrelas: "estrelas",
     sobreTitulo: 'sobre.txt',
     sobreBlocos: [
       { rotulo: "o que eu faço", texto: "Estudo Economia e Ciência da Computação, testo estratégias quantitativas e cuido de uma comunidade quant e de uma biblioteca de estudos no Discord." },

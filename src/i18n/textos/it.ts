@@ -63,14 +63,10 @@ export const it: Textos = {
     proximas: 'I prossimi appunti compariranno qui.',
     timeline: 'vedi la cronologia',
     assuntos: 'argomenti/',
-    estudandoTitulo: 'sto-studiando.md',
-    estudando: [
-      'Machine learning applicato al quant, con Qlib e scikit-learn',
-      'Motori di backtest e pipeline di dati di mercato in Python',
-      'Prestazioni in C++ per modelli pesanti',
-      'Econometria finanziaria e serie storiche',
-      'Calcolo stocastico e arbitraggio statistico',
-    ],
+    projetosTitulo: "progetti/",
+    projetosVerTodos: "vedi tutti su GitHub",
+    projetosVazio: "I repository compaiono qui.",
+    estrelas: "stelle",
     sobreTitulo: 'chi-sono.txt',
     sobreBlocos: [
       { rotulo: "cosa faccio", texto: "Studio Economia e Informatica, testo strategie quantitative e curo una community quant e una biblioteca di studio su Discord." },

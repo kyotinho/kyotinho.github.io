@@ -63,14 +63,10 @@ export const en: Textos = {
     proximas: 'The next notes will show up here.',
     timeline: 'see the timeline',
     assuntos: 'topics/',
-    estudandoTitulo: 'studying-now.md',
-    estudando: [
-      'Machine learning for quant, with Qlib and scikit-learn',
-      'Backtesting engines and market data pipelines in Python',
-      'C++ performance for heavy models',
-      'Financial econometrics and time series',
-      'Stochastic calculus and statistical arbitrage',
-    ],
+    projetosTitulo: "projects/",
+    projetosVerTodos: "see all on GitHub",
+    projetosVazio: "Repositories show up here.",
+    estrelas: "stars",
     sobreTitulo: 'about.txt',
     sobreBlocos: [
       { rotulo: "what I do", texto: "I study Economics and Computer Science, test quantitative strategies and run a quant community and a study library on Discord." },
