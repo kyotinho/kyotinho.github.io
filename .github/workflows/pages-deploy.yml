@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -54,6 +54,17 @@ jobs:
           bundle exec htmlproofer _site \
             \-\-disable-external \
             \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Previa temporaria (so no branch de teste)
+        run: |
+          mkdir -p /tmp/previa/cheio && cp -r _site/. /tmp/previa/cheio/
+          rm -rf _posts && bundle exec jekyll b -d /tmp/previa/vazio
+          cd /tmp/previa && git init -q -b previa && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm previa
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" previa:previa-site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JEKYLL_ENV: "production"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
