@@ -78,7 +78,8 @@ export async function gerarSvg({ comando, titulo, subtitulo, rodapeDireita }: Da
         paddingTop: 22,
         borderTop: `2px solid ${COR.linha}`,
         fontFamily: 'JetBrains Mono',
-        fontSize: 24,
+        // Rodapé longo (lista de assuntos) usa fonte menor para caber ao lado do endereço.
+        fontSize: (rodapeDireita ?? '').length > 45 ? 21 : 24,
         color: COR.suave,
       },
       h({ fontWeight: 700, color: COR.texto }, 'kyotinho.github.io'),

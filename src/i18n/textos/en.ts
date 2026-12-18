@@ -3,7 +3,7 @@ import type { Textos } from './pt';
 export const en: Textos = {
   meta: {
     titulo: "Kyoto's Blog",
-    descricao: "William's studies and notes on quant, finance, economics and computing, plus a bit about his hobbies.",
+    descricao: "William's studies and notes on quant, finance, economics, math and computing, plus a bit about his hobbies.",
   },
   nav: {
     principal: 'Main',
@@ -27,8 +27,10 @@ export const en: Textos = {
       { t: 'Computer Science', a: 'computacao' },
       { t: '. Studies and notes on ' },
       { t: 'quant', a: 'quant' },
-      { t: ' and ' },
+      { t: ", " },
       { t: 'finance', a: 'financas' },
+      { t: " and " },
+      { t: "math", a: 'matematica' },
       { t: ', plus a bit about my ' },
       { t: 'hobbies', a: 'hobbies' },
       { t: '.' },
@@ -80,6 +82,7 @@ export const en: Textos = {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'systematic research, backtests, risk' },
     Finanças: { nome: 'Finance', pasta: 'finance/', resumo: "accounting, personal and corporate finance, risk management, markets and investments" },
     Economia: { nome: 'Economics', pasta: 'economics/', resumo: 'econometrics, time series, optimization' },
+    Matemática: { nome: "Mathematics", pasta: "math/", resumo: "calculus, linear algebra, probability, optimization" },
     Computação: { nome: 'Computing', pasta: 'computing/', resumo: 'Python, C++, data, Linux, homelab' },
     Hobbies: { nome: 'Hobbies', pasta: 'hobbies & more/', resumo: 'chess, poker, music, books, LEGO' },
   },

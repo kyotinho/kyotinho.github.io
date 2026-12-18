@@ -8,7 +8,7 @@ export type Secao = { slug: string; titulo: string; resumo: string; grupos: Grup
 export const pt = {
   meta: {
     titulo: 'Blog do Kyoto',
-    descricao: 'Estudos e anotações do William sobre quant, finanças, economia e computação, e um pouco dos seus hobbies.',
+    descricao: 'Estudos e anotações do William sobre quant, finanças, economia, matemática e computação, e um pouco dos seus hobbies.',
   },
   nav: {
     principal: 'Principal',
@@ -32,8 +32,10 @@ export const pt = {
       { t: 'Ciência da Computação', a: 'computacao' },
       { t: '. Estudos e anotações de ' },
       { t: 'quant', a: 'quant' },
-      { t: ' e ' },
+      { t: ", " },
       { t: 'finanças', a: 'financas' },
+      { t: " e " },
+      { t: "matemática", a: 'matematica' },
       { t: ', e um pouco dos meus ' },
       { t: 'hobbies', a: 'hobbies' },
       { t: '.' },
@@ -85,6 +87,7 @@ export const pt = {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'pesquisa sistemática, backtests, risco' },
     Finanças: { nome: 'Finanças', pasta: 'financas/', resumo: "contabilidade, finanças pessoais e corporativas, gestão de risco, mercado e investimentos" },
     Economia: { nome: 'Economia', pasta: 'economia/', resumo: 'econometria, séries temporais, otimização' },
+    Matemática: { nome: "Matemática", pasta: "matematica/", resumo: "cálculo, álgebra linear, probabilidade, otimização" },
     Computação: { nome: 'Computação', pasta: 'computacao/', resumo: 'Python, C++, dados, Linux, homelab' },
     Hobbies: { nome: 'Hobbies', pasta: 'hobbies & outros/', resumo: 'xadrez, poker, música, livros, LEGO' },
   },

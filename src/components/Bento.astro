@@ -81,7 +81,6 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
           <li>
             <span class="qtd">{contagem(a.nome)}</span>
             <a href={url(lang, `/assuntos/${a.slug}/`)}>{t.assuntos[a.nome].pasta}</a>
-            <span class="resumo">{t.assuntos[a.nome].resumo}</span>
           </li>
         ))
       }
@@ -344,12 +343,6 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
 
   .lista-assuntos a:hover {
     color: var(--ambar);
-  }
-
-  .resumo {
-    grid-column: 2;
-    color: var(--texto-suave);
-    font-size: 0.75rem;
   }
 
   .lista-repos,

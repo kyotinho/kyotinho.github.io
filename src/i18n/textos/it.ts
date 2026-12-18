@@ -3,7 +3,7 @@ import type { Textos } from './pt';
 export const it: Textos = {
   meta: {
     titulo: 'Il blog di Kyoto',
-    descricao: 'Studi e appunti di William su quant, finanza, economia e informatica, più un po’ dei suoi hobby.',
+    descricao: 'Studi e appunti di William su quant, finanza, economia, matematica e informatica, più un po’ dei suoi hobby.',
   },
   nav: {
     principal: 'Principale',
@@ -27,8 +27,10 @@ export const it: Textos = {
       { t: 'Informatica', a: 'computacao' },
       { t: '. Studi e appunti di ' },
       { t: 'quant', a: 'quant' },
-      { t: ' e ' },
+      { t: ", " },
       { t: 'finanza', a: 'financas' },
+      { t: " e " },
+      { t: "matematica", a: 'matematica' },
       { t: ', più un po’ dei miei ' },
       { t: 'hobby', a: 'hobbies' },
       { t: '.' },
@@ -80,6 +82,7 @@ export const it: Textos = {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'ricerca sistematica, backtest, rischio' },
     Finanças: { nome: 'Finanza', pasta: 'finanza/', resumo: "contabilità, finanza personale e aziendale, gestione del rischio, mercati e investimenti" },
     Economia: { nome: 'Economia', pasta: 'economia/', resumo: 'econometria, serie storiche, ottimizzazione' },
+    Matemática: { nome: "Matematica", pasta: "matematica/", resumo: "analisi, algebra lineare, probabilità, ottimizzazione" },
     Computação: { nome: 'Informatica', pasta: 'informatica/', resumo: 'Python, C++, dati, Linux, homelab' },
     Hobbies: { nome: 'Hobby', pasta: 'hobby & altro/', resumo: 'scacchi, poker, musica, libri, LEGO' },
   },

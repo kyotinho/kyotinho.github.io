@@ -14,7 +14,7 @@ Crie um arquivo `.mdx` em `src/content/notas/`. O nome do arquivo vira o endere�
 title: "Título da nota"
 description: Resumo de uma linha (aparece na lista, no topo da nota e no link compartilhado).
 date: 2026-12-20
-assunto: Quant          # Quant, Finanças, Economia, Computação ou Hobbies
+assunto: Quant          # Quant, Finanças, Economia, Matemática, Computação ou Hobbies
 tags: [python, backtest]
 # destaque: true        # fixa a nota no bloco de destaque da página inicial (senão, vale a mais nova)
 # idioma: en            # se a nota for escrita em outra língua (padrão: pt)

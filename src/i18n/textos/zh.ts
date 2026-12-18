@@ -3,7 +3,7 @@ import type { Textos } from './pt';
 export const zh: Textos = {
   meta: {
     titulo: 'Kyoto 的博客',
-    descricao: 'William 关于量化、金融、经济和计算机的学习笔记，也聊一点他的爱好。',
+    descricao: 'William 关于量化、金融、经济、数学和计算机的学习笔记，也聊一点他的爱好。',
   },
   nav: {
     principal: '主导航',
@@ -27,8 +27,10 @@ export const zh: Textos = {
       { t: '计算机科学', a: 'computacao' },
       { t: '。这里是我在' },
       { t: '量化', a: 'quant' },
-      { t: '和' },
+      { t: "、" },
       { t: '金融', a: 'financas' },
+      { t: "和" },
+      { t: "数学", a: 'matematica' },
       { t: '方面的学习笔记，也聊一点我的' },
       { t: '爱好', a: 'hobbies' },
       { t: '。' },
@@ -80,6 +82,7 @@ export const zh: Textos = {
     Quant: { nome: '量化', pasta: 'quant/', resumo: '系统化研究、回测、风险' },
     Finanças: { nome: '金融', pasta: 'finance/', resumo: "会计、个人与公司金融、风险管理、金融市场与投资" },
     Economia: { nome: '经济', pasta: 'economics/', resumo: '计量经济学、时间序列、优化' },
+    Matemática: { nome: "数学", pasta: "math/", resumo: "微积分、线性代数、概率、最优化" },
     Computação: { nome: '计算机', pasta: 'computing/', resumo: 'Python、C++、数据、Linux、家庭实验室' },
     Hobbies: { nome: '爱好', pasta: 'hobbies & more/', resumo: '国际象棋、扑克、音乐、读书、乐高' },
   },

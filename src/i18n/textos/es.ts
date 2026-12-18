@@ -3,7 +3,7 @@ import type { Textos } from './pt';
 export const es: Textos = {
   meta: {
     titulo: 'Blog de Kyoto',
-    descricao: 'Estudios y apuntes de William sobre quant, finanzas, economía y computación, y un poco de sus hobbies.',
+    descricao: 'Estudios y apuntes de William sobre quant, finanzas, economía, matemáticas y computación, y un poco de sus hobbies.',
   },
   nav: {
     principal: 'Principal',
@@ -27,8 +27,10 @@ export const es: Textos = {
       { t: 'Ciencias de la Computación', a: 'computacao' },
       { t: '. Estudios y apuntes de ' },
       { t: 'quant', a: 'quant' },
-      { t: ' y ' },
+      { t: ", " },
       { t: 'finanzas', a: 'financas' },
+      { t: " y " },
+      { t: "matemáticas", a: 'matematica' },
       { t: ', y un poco de mis ' },
       { t: 'hobbies', a: 'hobbies' },
       { t: '.' },
@@ -80,6 +82,7 @@ export const es: Textos = {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'investigación sistemática, backtests, riesgo' },
     Finanças: { nome: 'Finanzas', pasta: 'finanzas/', resumo: "contabilidad, finanzas personales y corporativas, gestión de riesgo, mercados e inversiones" },
     Economia: { nome: 'Economía', pasta: 'economia/', resumo: 'econometría, series temporales, optimización' },
+    Matemática: { nome: "Matemáticas", pasta: "matematicas/", resumo: "cálculo, álgebra lineal, probabilidad, optimización" },
     Computação: { nome: 'Computación', pasta: 'computacion/', resumo: 'Python, C++, datos, Linux, homelab' },
     Hobbies: { nome: 'Hobbies', pasta: 'hobbies y más/', resumo: 'ajedrez, póker, música, libros, LEGO' },
   },

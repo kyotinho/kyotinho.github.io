@@ -13,6 +13,7 @@ export const ASSUNTOS = [
   { nome: 'Quant', slug: 'quant' },
   { nome: 'Finanças', slug: 'financas' },
   { nome: 'Economia', slug: 'economia' },
+  { nome: 'Matemática', slug: 'matematica' },
   { nome: 'Computação', slug: 'computacao' },
   { nome: 'Hobbies', slug: 'hobbies' },
 ] as const;

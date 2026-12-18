@@ -3,7 +3,7 @@ import type { Textos } from './pt';
 export const de: Textos = {
   meta: {
     titulo: 'Kyotos Blog',
-    descricao: 'Williams Studien und Notizen zu Quant, Finanzen, Wirtschaft und Informatik, dazu ein bisschen über seine Hobbys.',
+    descricao: 'Williams Studien und Notizen zu Quant, Finanzen, Wirtschaft, Mathematik und Informatik, dazu ein bisschen über seine Hobbys.',
   },
   nav: {
     principal: 'Hauptmenü',
@@ -27,8 +27,10 @@ export const de: Textos = {
       { t: 'Informatik', a: 'computacao' },
       { t: '. Studien und Notizen zu ' },
       { t: 'Quant', a: 'quant' },
-      { t: ' und ' },
+      { t: ", " },
       { t: 'Finanzen', a: 'financas' },
+      { t: " und " },
+      { t: "Mathematik", a: 'matematica' },
       { t: ', dazu ein bisschen über meine ' },
       { t: 'Hobbys', a: 'hobbies' },
       { t: '.' },
@@ -80,6 +82,7 @@ export const de: Textos = {
     Quant: { nome: 'Quant', pasta: 'quant/', resumo: 'systematische Forschung, Backtests, Risiko' },
     Finanças: { nome: 'Finanzen', pasta: 'finanzen/', resumo: "Rechnungswesen, private und Unternehmensfinanzen, Risikomanagement, Märkte und Investments" },
     Economia: { nome: 'Wirtschaft', pasta: 'wirtschaft/', resumo: 'Ökonometrie, Zeitreihen, Optimierung' },
+    Matemática: { nome: "Mathematik", pasta: "mathematik/", resumo: "Analysis, lineare Algebra, Wahrscheinlichkeit, Optimierung" },
     Computação: { nome: 'Informatik', pasta: 'informatik/', resumo: 'Python, C++, Daten, Linux, Homelab' },
     Hobbies: { nome: 'Hobbys', pasta: 'hobbys & mehr/', resumo: 'Schach, Poker, Musik, Bücher, LEGO' },
   },
