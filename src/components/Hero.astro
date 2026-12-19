@@ -191,8 +191,8 @@ const frases = t.hero.frases;
 
   .arte-camada img,
   .arte-camada::after {
-    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
   }
 
   .arte-camada img {
@@ -201,8 +201,9 @@ const frases = t.hero.frases;
     height: auto;
   }
 
+  /* Escuro: o cabelo preto vira massa branca; escurece e esquenta para não brilhar mais que o título. */
   :global(html[data-theme='dark']) .arte-camada img {
-    filter: invert(1);
+    filter: invert(1) brightness(0.85) sepia(0.2);
   }
 
   /* Cópia âmbar usada só no glitch. */
