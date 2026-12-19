@@ -53,7 +53,7 @@ export const it: Textos = {
   natal: {
     botao: "Modalità Natale",
     comando: "natale --conto-alla-rovescia",
-    contagem: "{tempo} a Natale",
+    contagem: "mancano {tempo} a Natale",
     feliz: "buon natale!",
     dia: "g",
   },

@@ -55,7 +55,7 @@ export const de: Textos = {
     comando: "weihnachten --countdown",
     contagem: "noch {tempo} bis Weihnachten",
     feliz: "frohe weihnachten!",
-    dia: "T",
+    dia: "d",
   },
   faixa: {
     rotulo: 'Kennzahlen der brasilianischen Zentralbank',

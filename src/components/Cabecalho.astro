@@ -184,7 +184,10 @@ const itens = [
     fill: currentColor;
   }
 
+  /* Acima das luzes do modo Natal (o anel de foco não fica coberto). */
   .controles {
+    position: relative;
+    z-index: 1;
     grid-area: controles;
     display: flex;
     align-items: center;

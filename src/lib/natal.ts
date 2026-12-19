@@ -41,5 +41,5 @@ export function faltaParaNatal(d: Date): Falta | null {
 const dois = (n: number) => String(n).padStart(2, '0');
 
 export function formatarTempo(f: Falta, dia: string): string {
-  return `${f.dias}${dia} ${dois(f.horas)}:${dois(f.minutos)}:${dois(f.segundos)}`;
+  return `${dois(f.dias)}${dia} ${dois(f.horas)}:${dois(f.minutos)}:${dois(f.segundos)}`;
 }

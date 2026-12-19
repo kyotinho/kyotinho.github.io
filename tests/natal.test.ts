@@ -39,8 +39,10 @@ test('quanto falta para o Natal (25/dez 00:00 local)', () => {
 });
 
 test('formato do terminal', () => {
-  assert.equal(formatarTempo({ dias: 5, horas: 4, minutos: 2, segundos: 7 }, 'd'), '5d 04:02:07');
-  assert.equal(formatarTempo({ dias: 0, horas: 23, minutos: 59, segundos: 59 }, '天'), '0天 23:59:59');
+  // Dias com 2 dígitos: o texto tem sempre o mesmo tamanho (sem a linha mudar de largura).
+  assert.equal(formatarTempo({ dias: 5, horas: 4, minutos: 2, segundos: 7 }, 'd'), '05d 04:02:07');
+  assert.equal(formatarTempo({ dias: 0, horas: 23, minutos: 59, segundos: 59 }, '天'), '00天 23:59:59');
+  assert.equal(formatarTempo({ dias: 24, horas: 0, minutos: 0, segundos: 0 }, 'd'), '24d 00:00:00');
 });
 
 test('textos do modo Natal em todos os idiomas', async () => {
@@ -50,4 +52,13 @@ test('textos do modo Natal em todos os idiomas', async () => {
     assert.ok(n && n.botao && n.comando && n.feliz && n.dia, l);
     assert.ok(n.contagem.includes('{tempo}'), `${l}: contagem sem {tempo}`);
   }
+});
+
+test('redação natural da contagem em es, it e de', async () => {
+  const { es } = await import('../src/i18n/textos/es.ts');
+  const { it: itx } = await import('../src/i18n/textos/it.ts');
+  const { de } = await import('../src/i18n/textos/de.ts');
+  assert.match(es.natal.contagem, /^faltan \{tempo\} para Navidad$/);
+  assert.match(itx.natal.contagem, /^mancano \{tempo\} a Natale$/);
+  assert.equal(de.natal.dia, 'd');
 });
