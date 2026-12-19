@@ -55,6 +55,13 @@ export const pt = {
       'me divertindo',
     ],
   },
+  natal: {
+    botao: "Modo Natal",
+    comando: "natal --contagem",
+    contagem: "{tempo} até o Natal",
+    feliz: "feliz natal!",
+    dia: "d",
+  },
   faixa: {
     rotulo: 'Indicadores do Banco Central',
     fonte: 'Banco Central do Brasil',

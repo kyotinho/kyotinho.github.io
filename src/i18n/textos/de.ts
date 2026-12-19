@@ -50,6 +50,13 @@ export const de: Textos = {
       'habe Spaß',
     ],
   },
+  natal: {
+    botao: "Weihnachtsmodus",
+    comando: "weihnachten --countdown",
+    contagem: "noch {tempo} bis Weihnachten",
+    feliz: "frohe weihnachten!",
+    dia: "T",
+  },
   faixa: {
     rotulo: 'Kennzahlen der brasilianischen Zentralbank',
     fonte: 'Brasilianische Zentralbank',

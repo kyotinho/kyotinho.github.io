@@ -50,6 +50,13 @@ export const en: Textos = {
       'having fun',
     ],
   },
+  natal: {
+    botao: "Christmas mode",
+    comando: "christmas --countdown",
+    contagem: "{tempo} until Christmas",
+    feliz: "merry christmas!",
+    dia: "d",
+  },
   faixa: {
     rotulo: 'Central Bank of Brazil indicators',
     fonte: 'Central Bank of Brazil',

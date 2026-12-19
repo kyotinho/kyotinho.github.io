@@ -50,6 +50,13 @@ export const it: Textos = {
       'mi diverto',
     ],
   },
+  natal: {
+    botao: "Modalità Natale",
+    comando: "natale --conto-alla-rovescia",
+    contagem: "{tempo} a Natale",
+    feliz: "buon natale!",
+    dia: "g",
+  },
   faixa: {
     rotulo: 'Indicatori della Banca centrale del Brasile',
     fonte: 'Banca centrale del Brasile',

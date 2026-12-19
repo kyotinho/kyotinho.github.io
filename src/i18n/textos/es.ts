@@ -50,6 +50,13 @@ export const es: Textos = {
       'divirtiéndome',
     ],
   },
+  natal: {
+    botao: "Modo Navidad",
+    comando: "navidad --cuenta-atras",
+    contagem: "{tempo} para Navidad",
+    feliz: "¡feliz navidad!",
+    dia: "d",
+  },
   faixa: {
     rotulo: 'Indicadores del Banco Central de Brasil',
     fonte: 'Banco Central de Brasil',

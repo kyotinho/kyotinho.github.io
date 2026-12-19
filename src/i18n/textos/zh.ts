@@ -50,6 +50,13 @@ export const zh: Textos = {
       '享受乐趣',
     ],
   },
+  natal: {
+    botao: "圣诞模式",
+    comando: "christmas --countdown",
+    contagem: "距圣诞节还有 {tempo}",
+    feliz: "圣诞快乐！",
+    dia: "天",
+  },
   faixa: {
     rotulo: '巴西央行指标',
     fonte: '巴西中央银行',
