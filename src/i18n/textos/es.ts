@@ -20,6 +20,7 @@ export const es: Textos = {
   },
   hero: {
     titulo: 'Blog de Kyoto',
+    imagemAlt: "Dibujo estilo manga de Asa Mitaka, con el pelo negro largo y flequillo, masticando con un trozo de comida en la mano.",
     subtitulo: [
       { t: 'Por William, estudiante de ' },
       { t: 'Economía', a: 'economia' },

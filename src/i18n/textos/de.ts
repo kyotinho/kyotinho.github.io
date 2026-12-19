@@ -20,6 +20,7 @@ export const de: Textos = {
   },
   hero: {
     titulo: 'Kyotos Blog',
+    imagemAlt: "Zeichnung im Manga-Stil von Asa Mitaka mit langen schwarzen Haaren und Pony, kauend, ein Stück Essen in der Hand.",
     subtitulo: [
       { t: 'Von William, Student der ' },
       { t: 'Wirtschaftswissenschaften', a: 'economia' },

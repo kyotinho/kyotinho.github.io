@@ -20,6 +20,7 @@ export const en: Textos = {
   },
   hero: {
     titulo: "Kyoto's Blog",
+    imagemAlt: "Manga-style drawing of Asa Mitaka, with long black hair and bangs, chewing with a piece of food in her hand.",
     subtitulo: [
       { t: 'By William, a student of ' },
       { t: 'Economics', a: 'economia' },

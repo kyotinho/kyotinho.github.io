@@ -20,6 +20,7 @@ export const zh: Textos = {
   },
   hero: {
     titulo: 'Kyoto 的博客',
+    imagemAlt: "漫画风格的三鹰朝（Asa Mitaka）插画：黑色长发、留着刘海，手里拿着食物，正在咀嚼。",
     subtitulo: [
       { t: '作者 William，在读' },
       { t: '经济学', a: 'economia' },
