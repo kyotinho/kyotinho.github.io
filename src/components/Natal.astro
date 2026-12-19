@@ -1,0 +1,268 @@
+---
+// Modo Natal: botão (só na temporada), fio de luzes no topo do cabeçalho e neve em canvas.
+// html.temporada e html.natal são marcados no <head> (BaseHead.astro); regras em src/lib/natal.ts.
+import { idiomaDe, textos } from '../i18n';
+
+const t = textos(idiomaDe(Astro.url));
+const LUZES = 24;
+---
+
+<button type="button" class="botao-natal" aria-pressed="false" data-botao-natal>
+  <span class="sr">{t.natal.botao}</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.6 10.4 6.8 12l-3.2 1.6M20.4 10.4 17.2 12l3.2 1.6" />
+  </svg>
+</button>
+
+<div class="luzes" aria-hidden="true">{Array.from({ length: LUZES }, () => <i />)}</div>
+<canvas class="neve" aria-hidden="true"></canvas>
+
+<script>
+  import { natalLigado, valorSalvo } from '../lib/natal';
+
+  const raiz = document.documentElement;
+  const botao = document.querySelector<HTMLButtonElement>('[data-botao-natal]');
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.neve');
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  type Floco = { x: number; y: number; r: number; v: number; fase: number; a: number };
+
+  // Neve leve: poucos flocos, um requestAnimationFrame só, para quando o modo desliga.
+  const neve = (() => {
+    let ctx: CanvasRenderingContext2D | null = null;
+    let flocos: Floco[] = [];
+    let quadro = 0;
+    let ultimo = 0;
+    let w = 0;
+    let h = 0;
+    let cor = '';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const medir = () => {
+      if (!canvas || !ctx) return;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const lerCor = () => {
+      cor = getComputedStyle(raiz).getPropertyValue('--texto-suave').trim() || '#a69e8e';
+    };
+    const novo = (noTopo: boolean): Floco => ({
+      x: Math.random() * w,
+      y: noTopo ? -6 : Math.random() * h,
+      r: 0.8 + Math.random() * 1.7,
+      v: 12 + Math.random() * 28, // px por segundo
+      fase: Math.random() * Math.PI * 2,
+      a: 0.35 + Math.random() * 0.45,
+    });
+    const passo = (agora: number) => {
+      if (!ctx) return;
+      const dt = Math.min(0.05, (agora - (ultimo || agora)) / 1000);
+      ultimo = agora;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = cor;
+      for (const f of flocos) {
+        f.y += f.v * dt;
+        f.fase += dt * 0.8;
+        f.x += Math.sin(f.fase) * 8 * dt;
+        if (f.y > h + 6) Object.assign(f, novo(true));
+        ctx.globalAlpha = f.a;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      quadro = requestAnimationFrame(passo);
+    };
+
+    return {
+      iniciar() {
+        if (quadro || !canvas) return;
+        ctx = canvas.getContext('2d');
+        medir();
+        lerCor();
+        flocos = Array.from({ length: w <= 640 ? 20 : 40 }, () => novo(false));
+        ultimo = 0;
+        quadro = requestAnimationFrame(passo);
+      },
+      parar() {
+        cancelAnimationFrame(quadro);
+        quadro = 0;
+        ctx?.clearRect(0, 0, w, h);
+      },
+      lerCor,
+      medir: () => quadro && medir(),
+    };
+  })();
+
+  const sincronizar = () => {
+    const ligado = raiz.classList.contains('natal');
+    botao?.setAttribute('aria-pressed', String(ligado));
+    if (ligado && !semMovimento.matches && document.visibilityState === 'visible') neve.iniciar();
+    else neve.parar();
+  };
+
+  if (raiz.classList.contains('temporada')) {
+    let salvo: string | null = null;
+    try {
+      salvo = localStorage.getItem('natal');
+    } catch {}
+    raiz.classList.toggle('natal', natalLigado(new Date(), salvo));
+    sincronizar();
+
+    botao?.addEventListener('click', () => {
+      const ligado = !raiz.classList.contains('natal');
+      raiz.classList.toggle('natal', ligado);
+      try {
+        localStorage.setItem('natal', valorSalvo(new Date(), ligado));
+      } catch {}
+      window.dispatchEvent(new CustomEvent('natal-mudou'));
+      sincronizar();
+    });
+    document.addEventListener('visibilitychange', sincronizar);
+    semMovimento.addEventListener('change', sincronizar);
+    window.addEventListener('resize', neve.medir);
+    // A cor dos flocos acompanha o tema (lâmpada ou sistema).
+    new MutationObserver(neve.lerCor).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>
+
+<style>
+  /* Botão: só na temporada. */
+  .botao-natal {
+    position: relative;
+    display: none;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    color: var(--texto-suave);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* Moldura sempre do tamanho do seletor de idioma, mesmo quando o alvo é maior (44 px no celular). */
+  .botao-natal::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 0.95rem);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+
+  :global(html.temporada) .botao-natal {
+    display: grid;
+  }
+
+  .botao-natal:hover,
+  .botao-natal[aria-pressed='true'] {
+    color: var(--ambar);
+  }
+
+  .botao-natal svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Fio de luzes na borda de cima do cabeçalho. */
+  .luzes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: none;
+    justify-content: space-around;
+    height: 0.9rem;
+    pointer-events: none;
+  }
+
+  :global(html.natal) .luzes {
+    display: flex;
+  }
+
+  .luzes::before {
+    content: '';
+    position: absolute;
+    inset: 3px 0 auto;
+    border-top: 1px solid var(--linha-forte);
+  }
+
+  .luzes i {
+    position: relative;
+    top: 3px;
+    width: 5px;
+    height: 8px;
+    border-radius: 45% 45% 50% 50%;
+    color: var(--ambar);
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+    animation: piscar-luz 3.2s ease-in-out infinite;
+  }
+
+  .luzes i:nth-child(4n + 2) {
+    color: var(--sobe);
+    animation-delay: -0.8s;
+  }
+
+  .luzes i:nth-child(4n + 3) {
+    color: var(--desce);
+    animation-delay: -1.6s;
+  }
+
+  .luzes i:nth-child(4n + 4) {
+    color: var(--info);
+    animation-delay: -2.4s;
+  }
+
+  @keyframes piscar-luz {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  /* Neve: por cima de tudo, sem pegar cliques. */
+  .neve {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  :global(html.natal) .neve {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .luzes i {
+      animation: none;
+    }
+
+    :global(html.natal) .neve {
+      display: none;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .botao-natal {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-block: -0.42rem;
+    }
+  }
+</style>

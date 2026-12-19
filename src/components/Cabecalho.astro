@@ -2,6 +2,7 @@
 import { IDIOMAS, NOME_IDIOMA, idiomaDe, semIdioma, textos, url } from '../i18n';
 import { REDES, ICONE_INICIO } from '../data/redes';
 import Lampada from './Lampada.astro';
+import Natal from './Natal.astro';
 
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
@@ -59,6 +60,7 @@ const itens = [
         </ul>
       </details>
 
+      <Natal />
       <Lampada />
     </div>
   </div>
@@ -99,6 +101,7 @@ const itens = [
 
 <style>
   .topo {
+    position: relative;
     border-bottom: 1px solid var(--linha);
     font-family: var(--mono);
     font-size: 0.8125rem;
