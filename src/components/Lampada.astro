@@ -20,6 +20,8 @@ const t = textos(idiomaDe(Astro.url));
     </svg>
   </span>
 </button>
+<!-- Lanterna: brilho âmbar fraco que segue o cursor, só no escuro e só com mouse. -->
+<div class="lanterna" aria-hidden="true" data-lanterna></div>
 
 <script>
   // Balanço do cordão: reinicia a cada clique; nada de movimento para quem pediu menos.
@@ -35,6 +37,34 @@ const t = textos(idiomaDe(Astro.url));
       pendulo.classList.add('balancando');
     });
     pendulo.addEventListener('animationend', () => pendulo.classList.remove('balancando'));
+  }
+
+  const lanterna = document.querySelector<HTMLElement>('[data-lanterna]');
+  const comMouse = window.matchMedia('(pointer: fine)').matches;
+
+  if (lanterna && comMouse && !semMovimento.matches) {
+    let x = 0;
+    let y = 0;
+    let quadro = 0;
+    const mover = () => {
+      quadro = 0;
+      lanterna.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        x = e.clientX;
+        y = e.clientY;
+        lanterna.classList.add('ligada');
+        if (!quadro) quadro = requestAnimationFrame(mover);
+      },
+      { passive: true },
+    );
+    // Mouse saiu da janela.
+    document.addEventListener('mouseout', (e) => {
+      if (!e.relatedTarget) lanterna.classList.remove('ligada');
+    });
   }
 </script>
 
@@ -164,6 +194,38 @@ const t = textos(idiomaDe(Astro.url));
     }
     90% {
       transform: rotate(1deg);
+    }
+  }
+
+  /* Lanterna: movida só por transform (sem repintar a página). */
+  .lanterna {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 36rem;
+    height: 36rem;
+    margin: -18rem 0 0 -18rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 176 0 / 0.07), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-100vw, -100vh, 0);
+    transition: opacity 0.3s ease;
+    will-change: transform;
+  }
+
+  .lanterna.ligada {
+    opacity: 1;
+  }
+
+  :global(html[data-theme='light']) .lanterna {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .lanterna {
+      display: none;
     }
   }
 
