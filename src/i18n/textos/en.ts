@@ -43,6 +43,98 @@ export const en: Textos = {
     ehPascoa: "it's Easter now — find the 5 eggs hidden around the site",
     inicio: "back to the home page",
   },
+  abril: {
+    "enfeites": "april fools prank",
+    "echo": "echo \"April Fools!\"",
+    "titulo": "Kyotos Blgo",
+    "marca": "kyotinoh",
+    "menu": {
+      "timeline": "tiemline",
+      "certificados": "certifcates",
+      "acompanhar": "folow"
+    },
+    "usuario": "suod@kyotinho",
+    "frases": [
+      "tetsing and studdying stratergies",
+      "looking for egde",
+      "buying teh top",
+      "runing backtests in Pyhton and C++",
+      "overfiting with confidense",
+      "reading papres and understanding nothign"
+    ],
+    "rodape": {
+      "acompanhar": "folow",
+      "rss": "rsss",
+      "readme": "raedme"
+    },
+    "legenda": "cat ~/asa-mitkaa.pgn",
+    "subtitulo": [
+      {
+        "t": "By Wiliam, a studnet of "
+      },
+      {
+        "t": "Econmics",
+        "a": "economia"
+      },
+      {
+        "t": " and "
+      },
+      {
+        "t": "Computer Sceince",
+        "a": "computacao"
+      },
+      {
+        "t": " (dropped out 3 times). Studies and ntoes on "
+      },
+      {
+        "t": "qaunt",
+        "a": "quant"
+      },
+      {
+        "t": " (lost money), "
+      },
+      {
+        "t": "finnace",
+        "a": "financas"
+      },
+      {
+        "t": " (lost more) and "
+      },
+      {
+        "t": "mtah",
+        "a": "matematica"
+      },
+      {
+        "t": " (got the sum wrong), plus a bit about my "
+      },
+      {
+        "t": "hobibes",
+        "a": "hobbies"
+      },
+      {
+        "t": " (sleeping)."
+      }
+    ],
+    "destaque": "Note",
+    "opsec": "opsec god, notes: {n}",
+    "opsecComentario": "# i dont publish nothing so nobody copys my stratergy",
+    "sobreTitulo": "about_final_v2_REALLYFINAL.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "what i pretend to do",
+        "texto": "I open a chart, draw a line and call it a quant strategy. I run a quant community where everyone has blown up an account at least once."
+      },
+      {
+        "rotulo": "intrests",
+        "texto": "Buying the top, selling the bottom and a 300%-a-year backtest that never worked live."
+      },
+      {
+        "rotulo": "projects (abandoned)",
+        "texto": "A library with 3 books, a notebook that only runs on my machine and a book stuck on chapter 1 since 2023."
+      }
+    ],
+    "lerMenos": "Read less"
+  },
   eu: {
     fotoAlt: 'Asa Mitaka from Chainsaw Man, in manga ink',
     ouvindo: "what I'm listening to",

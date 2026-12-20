@@ -43,6 +43,97 @@ export const fr: Textos = {
     ehPascoa: "c'est Pâques — trouve les 5 œufs cachés sur le site",
     inicio: "retour à l'accueil",
   },
+  abril: {
+    "enfeites": "poisson d’avril",
+    "echo": "echo \"Poisson d’avril !\"",
+    "titulo": "Le blôg de Kioto",
+    "marca": "kyotinhô",
+    "menu": {
+      "timeline": "cronologie",
+      "certificados": "sertificats",
+      "acompanhar": "suivr"
+    },
+    "usuario": "sduo@kyotinho",
+    "frases": [
+      "teste et étudi des stratéjies",
+      "chèrche du edge",
+      "achète au plus au",
+      "fait tourné des backtests en Pythonne et C++",
+      "sur-optimise avec fierté"
+    ],
+    "rodape": {
+      "acompanhar": "suivr",
+      "rss": "rsss",
+      "readme": "lisezmoa"
+    },
+    "legenda": "cat ~/asa-mitka.pgn",
+    "subtitulo": [
+      {
+        "t": "Par Wiliam, étudiant en "
+      },
+      {
+        "t": "éconnomie",
+        "a": "economia"
+      },
+      {
+        "t": " et en "
+      },
+      {
+        "t": "informatik",
+        "a": "computacao"
+      },
+      {
+        "t": " (a abandonné 3 fois). Études et notes de "
+      },
+      {
+        "t": "quant",
+        "a": "quant"
+      },
+      {
+        "t": " (j’ai perdu de l’argent), de "
+      },
+      {
+        "t": "finanse",
+        "a": "financas"
+      },
+      {
+        "t": " (j’en ai perdu plus) et de "
+      },
+      {
+        "t": "matématiques",
+        "a": "matematica"
+      },
+      {
+        "t": " (je me suis trompé dans le calcul), et un peu de mes "
+      },
+      {
+        "t": "loisires",
+        "a": "hobbies"
+      },
+      {
+        "t": " (dormir)."
+      }
+    ],
+    "destaque": "Note",
+    "opsec": "opsec god, note : {n}",
+    "opsecComentario": "# je publie rien pour qu’on me copit pas mes stratégie",
+    "sobreTitulo": "a-propos_final_v2_CETTEFOISCESTBON.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "ce que je fais semblant de faire",
+        "texto": "J’ouvre un graphique, je trace une ligne et j’appelle ça une stratégie quantitative. Je m’occupe d’une communauté quant où tout le monde a déjà cramé son compte au moins une fois."
+      },
+      {
+        "rotulo": "santres d’intérêt",
+        "texto": "Acheter au plus haut, vendre au plus bas et un backtest à 300 % par an qui n’a jamais marché en réel."
+      },
+      {
+        "rotulo": "projets (abandonnés)",
+        "texto": "Une bibliothèque de 3 livres, un notebook qui ne tourne que sur ma machine et un livre bloqué au chapitre 1 depuis 2023."
+      }
+    ],
+    "lerMenos": "Lire moins"
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',
     ouvindo: "ce que j'écoute",

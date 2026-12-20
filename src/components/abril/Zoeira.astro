@@ -1,0 +1,6 @@
+---
+// Texto normal + versão de 1º de abril. O CSS global mostra só uma das duas.
+interface Props { normal?: string; zoeira?: string }
+const { normal, zoeira } = Astro.props;
+---
+<span class="z-normal">{Astro.slots.has('normal') ? <slot name="normal" /> : normal}</span><span class="z-zoeira">{Astro.slots.has('zoeira') ? <slot name="zoeira" /> : zoeira}</span>

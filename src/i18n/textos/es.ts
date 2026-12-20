@@ -43,6 +43,97 @@ export const es: Textos = {
     ehPascoa: "ahora es Pascua — encuentra los 5 huevos escondidos por el sitio",
     inicio: "volver al inicio",
   },
+  abril: {
+    "enfeites": "broma del 1 de abril",
+    "echo": "echo \"¡1 de abril!\"",
+    "titulo": "Vlog de Kioto",
+    "marca": "kiotinho",
+    "menu": {
+      "timeline": "cronolojía",
+      "certificados": "sertificados",
+      "acompanhar": "segir"
+    },
+    "usuario": "sduo@kyotinho",
+    "frases": [
+      "provando y estudiando estratejias",
+      "buscando bentaja",
+      "comprando en el másimo",
+      "corriendo baktests en Paiton y C++",
+      "sobreajustando con orgullo"
+    ],
+    "rodape": {
+      "acompanhar": "segir",
+      "rss": "rsss",
+      "readme": "ridmi"
+    },
+    "legenda": "cat ~/asa-mitka.pgn",
+    "subtitulo": [
+      {
+        "t": "Por Wiliam, estudiante de "
+      },
+      {
+        "t": "Ekonomía",
+        "a": "economia"
+      },
+      {
+        "t": " y "
+      },
+      {
+        "t": "Siencias de la Komputasión",
+        "a": "computacao"
+      },
+      {
+        "t": " (la dejó 3 veces). Estudios y apuntes de "
+      },
+      {
+        "t": "quant",
+        "a": "quant"
+      },
+      {
+        "t": " (perdí dinero), "
+      },
+      {
+        "t": "finansas",
+        "a": "financas"
+      },
+      {
+        "t": " (perdí más) y "
+      },
+      {
+        "t": "matemátikas",
+        "a": "matematica"
+      },
+      {
+        "t": " (me equivoqué en la cuenta), y un poco de mis "
+      },
+      {
+        "t": "obis",
+        "a": "hobbies"
+      },
+      {
+        "t": " (dormir)."
+      }
+    ],
+    "destaque": "Nota",
+    "opsec": "opsec god, notas: {n}",
+    "opsecComentario": "# no publico nada pa que nadie me copie la estratejia",
+    "sobreTitulo": "sobre-mi_final_v2_AHORASI.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "lo que finjo que hago",
+        "texto": "Abro el gráfico, dibujo una línea y lo llamo estrategia cuantitativa. Cuido una comunidad quant donde todos ya quemaron la cuenta al menos una vez."
+      },
+      {
+        "rotulo": "interezes",
+        "texto": "Comprar en el máximo, vender en el mínimo y un backtest de 300% anual que nunca funcionó en real."
+      },
+      {
+        "rotulo": "proyectos (abandonados)",
+        "texto": "Una biblioteca con 3 libros, un notebook que solo corre en mi máquina y un libro parado en el capítulo 1 desde 2023."
+      }
+    ],
+    "lerMenos": "Leer menos"
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, en trazo de manga',
     ouvindo: 'lo que estoy escuchando',

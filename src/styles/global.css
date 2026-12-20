@@ -249,3 +249,19 @@ html[lang^='zh'] {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* 1º de abril: textos zoados. Normal por padrão; a versão zoada só no dia, com os enfeites ligados. */
+.z-zoeira,
+[data-z='zoeira'] {
+  display: none;
+}
+html[data-estacao='abril']:not([data-natal-desligado]) .z-normal,
+html[data-estacao='abril']:not([data-natal-desligado]) [data-z='normal'] {
+  display: none;
+}
+html[data-estacao='abril']:not([data-natal-desligado]) .z-zoeira {
+  display: inline;
+}
+html[data-estacao='abril']:not([data-natal-desligado]) [data-z='zoeira'] {
+  display: revert;
+}

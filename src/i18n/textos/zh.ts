@@ -43,6 +43,97 @@ export const zh: Textos = {
     ehPascoa: "现在是复活节 — 去找藏在网站各处的 5 个彩蛋",
     inicio: "返回首页",
   },
+  abril: {
+    "enfeites": "愚人节恶作剧",
+    "echo": "echo \"愚人节快乐！\"",
+    "titulo": "Kioto 的博各",
+    "marca": "kyotinhu",
+    "menu": {
+      "timeline": "时间钱",
+      "certificados": "正书",
+      "acompanhar": "丁阅"
+    },
+    "usuario": "sduo@kyotinho",
+    "frases": [
+      "测式和研究策略",
+      "寻找优是",
+      "在最高点买人",
+      "用 Pyhton 和 C++ 跑回侧",
+      "自信地过拟和"
+    ],
+    "rodape": {
+      "acompanhar": "丁阅",
+      "rss": "rsss",
+      "readme": "reedme"
+    },
+    "legenda": "cat ~/asa-mitka.pgn",
+    "subtitulo": [
+      {
+        "t": "作者 Wiliam，在读"
+      },
+      {
+        "t": "经齐学",
+        "a": "economia"
+      },
+      {
+        "t": "和"
+      },
+      {
+        "t": "计算机科字",
+        "a": "computacao"
+      },
+      {
+        "t": "（休学了 3 次）。这里是我在"
+      },
+      {
+        "t": "量化",
+        "a": "quant"
+      },
+      {
+        "t": "（亏钱了）、"
+      },
+      {
+        "t": "金容",
+        "a": "financas"
+      },
+      {
+        "t": "（亏更多）和"
+      },
+      {
+        "t": "数字",
+        "a": "matematica"
+      },
+      {
+        "t": "（算错了）方面的学习笔计，也聊一点我的"
+      },
+      {
+        "t": "爰好",
+        "a": "hobbies"
+      },
+      {
+        "t": "（睡觉）。"
+      }
+    ],
+    "destaque": "笔计",
+    "opsec": "opsec god，笔记：{n}",
+    "opsecComentario": "# 我什么都不发，免得别人抄我的策咯",
+    "sobreTitulo": "about_最终版_v2_这次真的.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "我假装在做什么",
+        "texto": "打开图表，画一条线，就叫它量化策略。我管理一个量化社区，里面每个人都至少爆过一次仓。"
+      },
+      {
+        "rotulo": "兴取",
+        "texto": "在最高点买入，在最低点卖出，还有一个年化 300% 却从没在实盘跑通的回测。"
+      },
+      {
+        "rotulo": "项目（已放弃）",
+        "texto": "一个只有 3 本书的图书馆，一个只能在我电脑上跑的笔记本，还有一本从 2023 年起就停在第 1 章的书。"
+      }
+    ],
+    "lerMenos": "阅读更少"
+  },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',

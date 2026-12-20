@@ -48,6 +48,99 @@ export const pt = {
     ehPascoa: "agora é Páscoa — ache os 5 ovos escondidos pelo site",
     inicio: "voltar para a inicial",
   },
+  abril: {
+    "enfeites": "pegadinha de 1º de abril",
+    "echo": "echo \"1º de abril!\"",
+    "titulo": "Blog do Kioto",
+    "marca": "kyotinhu",
+    "menu": {
+      "timeline": "timilaine",
+      "certificados": "sertificados",
+      "acompanhar": "acompanha"
+    },
+    "usuario": "sduo@kyotinho",
+    "frases": [
+      "testanu i estudanu estrategias",
+      "procurandu edji",
+      "compranu no topu",
+      "rodanu backteste em Pitom e C++",
+      "otimizanu o overfiting",
+      "lenu peiper e num entendenu nada",
+      "vendenu no fundu"
+    ],
+    "rodape": {
+      "acompanhar": "acompanha",
+      "rss": "rsss",
+      "readme": "reidmi"
+    },
+    "legenda": "cat ~/asa-mitka.pgn",
+    "subtitulo": [
+      {
+        "t": "Por Wiliam, estudanti de "
+      },
+      {
+        "t": "Ecomonia",
+        "a": "economia"
+      },
+      {
+        "t": " e "
+      },
+      {
+        "t": "Siência da Computassão",
+        "a": "computacao"
+      },
+      {
+        "t": " (trancou 3 vezes). Estudos e anotassões de "
+      },
+      {
+        "t": "quant",
+        "a": "quant"
+      },
+      {
+        "t": " (perdi dinheiro), "
+      },
+      {
+        "t": "finansas",
+        "a": "financas"
+      },
+      {
+        "t": " (perdi mais) e "
+      },
+      {
+        "t": "matemátca",
+        "a": "matematica"
+      },
+      {
+        "t": " (errei a conta), e um pouco dos meus "
+      },
+      {
+        "t": "robis",
+        "a": "hobbies"
+      },
+      {
+        "t": " (dormir)."
+      }
+    ],
+    "destaque": "Nota",
+    "opsec": "opsec god, nota: {n}",
+    "opsecComentario": "# não publico nada pra ninguém copiar minhas estratégia",
+    "sobreTitulo": "sobre_final_v2_AGORAVAI.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "o que eu finjo que faço",
+        "texto": "Abro o gráfico, desenho uma linha e chamo de estratégia quantitativa. Cuido de uma comunidade quant onde todo mundo já quebrou a conta pelo menos uma vez."
+      },
+      {
+        "rotulo": "interessis",
+        "texto": "Comprar no topo, vender no fundo e backtest de 300% ao ano que nunca funcionou ao vivo."
+      },
+      {
+        "rotulo": "projetos (abandonados)",
+        "texto": "Uma biblioteca com 3 livros, um notebook que só roda na minha máquina e um livro parado no capítulo 1 desde 2023."
+      }
+    ],
+    "lerMenos": "Ler menos"
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',

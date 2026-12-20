@@ -43,6 +43,97 @@ export const de: Textos = {
     ehPascoa: "jetzt ist Ostern — finde die 5 Eier, die auf der Seite versteckt sind",
     inicio: "zurück zur Startseite",
   },
+  abril: {
+    "enfeites": "Aprilscherz",
+    "echo": "echo \"April, April!\"",
+    "titulo": "kyotos blgo",
+    "marca": "kyotinoh",
+    "menu": {
+      "timeline": "zeitlieste",
+      "certificados": "zertifkate",
+      "acompanhar": "folgne"
+    },
+    "usuario": "sduo@kyotinho",
+    "frases": [
+      "strategien tseten und stuideren",
+      "sucht nach edge",
+      "kauft am hoch",
+      "backtests in Pyhton und C++ laufen lassen",
+      "überanpassen mit stolz"
+    ],
+    "rodape": {
+      "acompanhar": "folgne",
+      "rss": "rsss",
+      "readme": "liesmich"
+    },
+    "legenda": "cat ~/asa-mitka.pgn",
+    "subtitulo": [
+      {
+        "t": "Von Wiliam, student der "
+      },
+      {
+        "t": "wirtschaftswissenshcaften",
+        "a": "economia"
+      },
+      {
+        "t": " und "
+      },
+      {
+        "t": "infromatik",
+        "a": "computacao"
+      },
+      {
+        "t": " (3-mal abgebrochen). studien und notizen zu "
+      },
+      {
+        "t": "quant",
+        "a": "quant"
+      },
+      {
+        "t": " (geld verloren), "
+      },
+      {
+        "t": "finanzne",
+        "a": "financas"
+      },
+      {
+        "t": " (mehr verloren) und "
+      },
+      {
+        "t": "mathemaitk",
+        "a": "matematica"
+      },
+      {
+        "t": " (verrechnet), dazu ein bisschen über meine "
+      },
+      {
+        "t": "hobbsy",
+        "a": "hobbies"
+      },
+      {
+        "t": " (schlafen)."
+      }
+    ],
+    "destaque": "Notiz",
+    "opsec": "opsec god, notizen: {n}",
+    "opsecComentario": "# ich veröfentliche nix, damit keiner meine strategie klaut",
+    "sobreTitulo": "ueber-mich_final_v2_JETZTABER.txt",
+    "sobreBlocos": [
+      {
+        "rotulo": "was ich vortäusche zu machen",
+        "texto": "Ich öffne einen chart, ziehe eine linie und nenne es quantitative strategie. Ich betreue eine quant-community, in der jeder schon mal sein konto gesprengt hat."
+      },
+      {
+        "rotulo": "intressen",
+        "texto": "Am hoch kaufen, am tief verkaufen und ein backtest mit 300 % im jahr, der live nie funktioniert hat."
+      },
+      {
+        "rotulo": "projekte (aufgegeben)",
+        "texto": "Eine bibliothek mit 3 büchern, ein notebook, das nur auf meinem rechner läuft, und ein buch, das seit 2023 bei kapitel 1 steht."
+      }
+    ],
+    "lerMenos": "Weniger lesen"
+  },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',
     ouvindo: 'was ich gerade höre',
