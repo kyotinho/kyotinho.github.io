@@ -34,6 +34,15 @@ export const es: Textos = {
     dica: 'consejo: el botón de tema ahora tiene una tercera opción',
     fechar: 'cerrar',
   },
+  segredo: {
+    titulo: "hola, hacker",
+    descricao: "Una página que no debería encontrarse.",
+    mensagem: "¡hola, hacker! Probablemente llegaste a esta página porque la descubriste indexada en el dominio, ¿verdad? En ese caso, aquí está la recompensa que tanto deseas: haz clic en este botón y desbloquéala",
+    botao: "desbloquear",
+    jaTem: "ya tienes el tema chocolate",
+    ehPascoa: "ahora es Pascua — encuentra los 5 huevos escondidos por el sitio",
+    inicio: "volver al inicio",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, en trazo de manga',
     ouvindo: 'lo que estoy escuchando',

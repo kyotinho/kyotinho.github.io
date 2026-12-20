@@ -55,3 +55,21 @@ test('nome do tema chocolate nos 7 idiomas', () => {
   for (const [lang, x] of Object.entries(TODOS))
     assert.equal((x as { nav: { temas: Record<string, string> } }).nav.temas.chocolate, esperado[lang as keyof typeof esperado], lang);
 });
+
+test('textos da página secreta /easter-egg nos 7 idiomas', () => {
+  const ptS = (pt as { segredo?: Record<string, string> }).segredo;
+  assert.equal(
+    ptS?.mensagem,
+    'olá, hacker! Você provavelmente acessou essa página pois descobriu ela indexada no domínio não é mesmo? Nesse caso, aqui está sua recompensa que tanto deseja, clique nesse botão e desbloqueie ela',
+  );
+  assert.equal(ptS?.botao, 'desbloquear');
+  assert.equal(ptS?.ehPascoa, 'agora é Páscoa — ache os 5 ovos escondidos pelo site');
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const s = (x as { segredo?: Record<string, string> }).segredo;
+    for (const k of ['titulo', 'descricao', 'mensagem', 'botao', 'jaTem', 'ehPascoa', 'inicio']) {
+      assert.ok((s?.[k] ?? '').trim().length >= 2, `${lang}: segredo.${k}`);
+      // 'desbloquear' é igual em espanhol.
+      if (lang !== 'pt' && k !== 'titulo' && !(lang === 'es' && k === 'botao')) assert.notEqual(s?.[k], ptS?.[k], `${lang}: segredo.${k} sem traduzir`);
+    }
+  }
+});

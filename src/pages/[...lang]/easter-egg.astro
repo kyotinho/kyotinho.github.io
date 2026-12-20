@@ -1,0 +1,97 @@
+---
+// Página secreta: nenhum link do site leva até aqui (só digitando o endereço ou
+// achando no sitemap). Fora da Páscoa, um botão libera o tema chocolate; na Páscoa,
+// manda achar os ovos; quem já liberou vê o prêmio direto.
+import Pagina from '../../layouts/Pagina.astro';
+import Premio from '../../components/pascoa/Premio.astro';
+import { caminhosDeIdioma, textos, url, type Idioma } from '../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang).segredo;
+---
+
+<Pagina titulo={t.titulo} caminho="~/easter-egg" descricao={t.descricao}>
+  <div class="segredo" data-segredo>
+    <div data-estado="aberto">
+      <p class="mensagem">{t.mensagem}</p>
+      <button type="button" class="desbloquear" data-desbloquear><span aria-hidden="true">$</span> {t.botao}</button>
+    </div>
+    <p data-estado="fechado" class="mensagem" hidden>{t.ehPascoa}</p>
+    <p data-estado="ja" class="mensagem" hidden>{t.jaTem}</p>
+
+    <Premio alvo="pagina" embutido />
+
+    <p class="voltar"><a href={url(lang, '/')}>{t.inicio}</a></p>
+  </div>
+</Pagina>
+
+<script>
+  const raiz = document.documentElement;
+  const caixa = document.querySelector<HTMLElement>('[data-segredo]');
+  if (caixa) {
+    const estado = raiz.hasAttribute('data-chocolate') ? 'ja' : raiz.dataset.estacao === 'pascoa' ? 'fechado' : 'aberto';
+    caixa.querySelectorAll<HTMLElement>('[data-estado]').forEach((el) => (el.hidden = el.dataset.estado !== estado));
+    const liberar = (pronto: boolean) =>
+      window.dispatchEvent(new CustomEvent('liberar-chocolate', { detail: { alvo: 'pagina', pronto } }));
+    // Espera os outros scripts (o do prêmio) registrarem o ouvinte.
+    if (estado === 'ja') {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => liberar(true));
+      else setTimeout(() => liberar(true));
+    }
+    const botao = caixa.querySelector<HTMLButtonElement>('[data-desbloquear]');
+    botao?.addEventListener('click', () => {
+      botao.hidden = true;
+      liberar(false);
+    });
+  }
+</script>
+
+<style>
+  .segredo {
+    max-width: var(--medida);
+  }
+
+  .mensagem {
+    margin: 0 0 1.2rem;
+    font-family: var(--serifa);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--texto);
+  }
+
+  .desbloquear {
+    padding: 0.5rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--sobre-ambar);
+    cursor: pointer;
+    background: var(--ambar);
+    border: 1px solid var(--ambar);
+    border-radius: var(--raio);
+  }
+
+  .desbloquear:hover {
+    filter: brightness(1.08);
+  }
+
+  .desbloquear:focus-visible {
+    outline: 2px solid var(--texto);
+    outline-offset: 3px;
+  }
+
+  .desbloquear[hidden] {
+    display: none;
+  }
+
+  .voltar {
+    margin-top: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+  }
+
+  .voltar a {
+    color: var(--ambar);
+  }
+</style>

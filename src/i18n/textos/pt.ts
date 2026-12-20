@@ -39,6 +39,15 @@ export const pt = {
     dica: 'dica: o botão de tema agora tem uma terceira opção',
     fechar: 'fechar',
   },
+  segredo: {
+    titulo: "olá, hacker",
+    descricao: "Uma página que não deveria ser encontrada.",
+    mensagem: "olá, hacker! Você provavelmente acessou essa página pois descobriu ela indexada no domínio não é mesmo? Nesse caso, aqui está sua recompensa que tanto deseja, clique nesse botão e desbloqueie ela",
+    botao: "desbloquear",
+    jaTem: "você já tem o tema chocolate",
+    ehPascoa: "agora é Páscoa — ache os 5 ovos escondidos pelo site",
+    inicio: "voltar para a inicial",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',

@@ -34,6 +34,15 @@ export const en: Textos = {
     dica: 'tip: the theme button now has a third option',
     fechar: 'close',
   },
+  segredo: {
+    titulo: "hello, hacker",
+    descricao: "A page that was never meant to be found.",
+    mensagem: "hello, hacker! You probably got here because you found this page indexed on the domain, didn't you? In that case, here is the reward you've been longing for: click this button and unlock it",
+    botao: "unlock",
+    jaTem: "you already have the chocolate theme",
+    ehPascoa: "it's Easter now — find the 5 eggs hidden around the site",
+    inicio: "back to the home page",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka from Chainsaw Man, in manga ink',
     ouvindo: "what I'm listening to",

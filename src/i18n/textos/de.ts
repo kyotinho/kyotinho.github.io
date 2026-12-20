@@ -34,6 +34,15 @@ export const de: Textos = {
     dica: 'Tipp: Der Theme-Knopf hat jetzt eine dritte Option',
     fechar: 'schließen',
   },
+  segredo: {
+    titulo: "hallo, Hacker",
+    descricao: "Eine Seite, die nie gefunden werden sollte.",
+    mensagem: "hallo, Hacker! Du bist wahrscheinlich hier, weil du diese Seite indexiert auf der Domain entdeckt hast, oder? In dem Fall ist hier die Belohnung, die du dir so sehr wünschst: Klick auf diesen Knopf und schalte sie frei",
+    botao: "freischalten",
+    jaTem: "du hast das Schokoladen-Theme schon",
+    ehPascoa: "jetzt ist Ostern — finde die 5 Eier, die auf der Seite versteckt sind",
+    inicio: "zurück zur Startseite",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',
     ouvindo: 'was ich gerade höre',

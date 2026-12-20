@@ -34,6 +34,15 @@ export const fr: Textos = {
     dica: 'astuce : le bouton de thème a maintenant une troisième option',
     fechar: 'fermer',
   },
+  segredo: {
+    titulo: "salut, hacker",
+    descricao: "Une page qui n'aurait jamais dû être trouvée.",
+    mensagem: "salut, hacker ! Tu es probablement arrivé ici parce que tu as trouvé cette page indexée sur le domaine, n'est-ce pas ? Dans ce cas, voici la récompense que tu désires tant : clique sur ce bouton et débloque-la",
+    botao: "débloquer",
+    jaTem: "tu as déjà le thème chocolat",
+    ehPascoa: "c'est Pâques — trouve les 5 œufs cachés sur le site",
+    inicio: "retour à l'accueil",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',
     ouvindo: "ce que j'écoute",
