@@ -1,0 +1,99 @@
+---
+// 1º de abril: comportamentos da pegadinha. Os textos zoados ficam no CSS (<Zoeira>);
+// aqui ficam o menu embaralhado, o botão de tema que foge uma vez, a Asa de cabeça
+// para baixo (endireita no hover/toque) e a fonte de quadrinhos no título.
+---
+
+<script>
+  import { embaralhar } from '../../lib/abril';
+
+  const raiz = document.documentElement;
+  const ligado = () => raiz.dataset.estacao === 'abril' && !raiz.hasAttribute('data-natal-desligado');
+  const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (raiz.dataset.estacao === 'abril') {
+    // Menu: a ordem do DOM muda junto com a visual, então o Tab segue o que se vê.
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const original = menu ? [...menu.children] : [];
+    const ordenar = (itens: Element[]) => menu?.append(...itens);
+    const aplicarMenu = () => ordenar(ligado() ? embaralhar(original, Math.random) : original);
+    aplicarMenu();
+
+    // Botão de tema: foge uma vez por visita, só do mouse.
+    const tema = document.querySelector<HTMLElement>('[data-botao-tema]');
+    tema?.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !ligado() || semMovimento()) return;
+      try {
+        if (sessionStorage.getItem('abril-fugiu') === '1') return;
+        sessionStorage.setItem('abril-fugiu', '1');
+      } catch {}
+      tema.classList.add('fugindo');
+      setTimeout(() => tema.classList.remove('fugindo'), 700);
+    });
+
+    // Asa: no toque (sem mouse), cada toque endireita ou vira de novo.
+    const foto = document.querySelector<HTMLElement>('[data-eu-foto]');
+    let tipo = 'mouse';
+    foto?.addEventListener('pointerdown', (e) => (tipo = e.pointerType));
+    foto?.addEventListener('click', () => {
+      if (tipo !== 'mouse' && ligado()) foto.classList.toggle('endireitada');
+    });
+
+    window.addEventListener('natal-mudou', () => {
+      aplicarMenu();
+      if (!ligado()) {
+        foto?.classList.remove('endireitada');
+        tema?.classList.remove('fugindo');
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Comic Neue';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/comic-neue-700.woff2') format('woff2');
+  }
+
+  html[data-estacao='abril']:not([data-natal-desligado]) .hero .manchete {
+    font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* Botão de tema pulando para o lado (uma vez). */
+  html[data-estacao='abril'] [data-botao-tema] {
+    transition: translate 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  html[data-estacao='abril'] [data-botao-tema].fugindo {
+    translate: -44px 0;
+  }
+
+  /* Asa de cabeça para baixo; endireita com o mouse em cima, com foco ou no toque. */
+  html[data-estacao='abril']:not([data-natal-desligado]) .foto .moldura {
+    transform: rotate(180deg);
+    transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  html[data-estacao='abril']:not([data-natal-desligado]) .foto:focus-within .moldura,
+  html[data-estacao='abril']:not([data-natal-desligado]) .foto.endireitada .moldura {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    html[data-estacao='abril']:not([data-natal-desligado]) .foto:hover .moldura {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-estacao='abril'] [data-botao-tema],
+    html[data-estacao='abril'] .foto .moldura {
+      transition: none !important;
+    }
+  }
+</style>

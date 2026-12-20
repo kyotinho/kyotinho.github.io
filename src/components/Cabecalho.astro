@@ -2,26 +2,27 @@
 import { IDIOMAS, NOME_IDIOMA, idiomaDe, semIdioma, textos, url } from '../i18n';
 import { REDES, ICONE_INICIO } from '../data/redes';
 import Luzes from './natal/Luzes.astro';
+import Zoeira from './abril/Zoeira.astro';
 
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 const base = semIdioma(Astro.url.pathname);
 const ativo = (prefixo: string) => base.startsWith(prefixo);
 const itens = [
-  { href: '/timeline/', rotulo: t.nav.timeline, ativo: ativo('/timeline/') || ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') },
-  { href: '/certificados/', rotulo: t.nav.certificados, ativo: ativo('/certificados/') },
-  { href: '/acompanhar/', rotulo: t.nav.acompanhar, ativo: ativo('/acompanhar/') },
+  { href: '/timeline/', rotulo: t.nav.timeline, zoeira: t.abril.menu.timeline, ativo: ativo('/timeline/') || ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') },
+  { href: '/certificados/', rotulo: t.nav.certificados, zoeira: t.abril.menu.certificados, ativo: ativo('/certificados/') },
+  { href: '/acompanhar/', rotulo: t.nav.acompanhar, zoeira: t.abril.menu.acompanhar, ativo: ativo('/acompanhar/') },
 ];
 ---
 
 <header class="topo">
   <div class="recipiente topo-grade">
     <a class="marca" href={url(lang, '/')} aria-current={base === '/' ? 'page' : undefined}>
-      <span class="til" aria-hidden="true">~/</span>kyotinho
+      <span class="til" aria-hidden="true">~/</span><Zoeira normal="kyotinho" zoeira={t.abril.marca} />
     </a>
 
-    <nav class="menu" aria-label={t.nav.principal}>
-      {itens.map((i) => <a href={url(lang, i.href)} aria-current={i.ativo ? 'page' : undefined}>{i.rotulo}</a>)}
+    <nav class="menu" aria-label={t.nav.principal} data-menu>
+      {itens.map((i) => <a href={url(lang, i.href)} aria-current={i.ativo ? 'page' : undefined}><Zoeira normal={i.rotulo} zoeira={i.zoeira} /></a>)}
     </nav>
 
     <ul class="redes" aria-label={t.nav.redes}>
@@ -94,7 +95,12 @@ const itens = [
         data-rotulo-natal={t.natal.enfeites}
         data-rotulo-anonovo={t.anonovo.enfeites}
         data-rotulo-pascoa={t.pascoa.enfeites}
+        data-rotulo-abril={t.abril.enfeites}
       >
+        <svg class="icone-abril" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle class="nariz" cx="12" cy="12" r="7.5" />
+          <circle class="brilho" cx="9.4" cy="9.2" r="1.9" />
+        </svg>
         <svg class="icone-anonovo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8" />
           <circle cx="12" cy="12" r="1.6" />
@@ -380,14 +386,34 @@ const itens = [
   /* Ícone da época: floco no Natal, faísca de fogos no Ano-Novo, ovo na Páscoa. */
   .floco .icone-anonovo,
   .floco .icone-pascoa,
+  .floco .icone-abril,
   :global(html[data-estacao='anonovo']) .floco .icone-natal,
-  :global(html[data-estacao='pascoa']) .floco .icone-natal {
+  :global(html[data-estacao='pascoa']) .floco .icone-natal,
+  :global(html[data-estacao='abril']) .floco .icone-natal {
     display: none;
   }
 
   :global(html[data-estacao='anonovo']) .floco .icone-anonovo,
-  :global(html[data-estacao='pascoa']) .floco .icone-pascoa {
+  :global(html[data-estacao='pascoa']) .floco .icone-pascoa,
+  :global(html[data-estacao='abril']) .floco .icone-abril {
     display: block;
+  }
+
+  /* 1º de abril: nariz de palhaço (vermelho cheio com brilho). */
+  .floco .icone-abril .nariz {
+    fill: #e0352b;
+    stroke: #a51f17;
+    stroke-width: 1.2;
+  }
+
+  .floco .icone-abril .brilho {
+    fill: #fff;
+    stroke: none;
+    opacity: 0.85;
+  }
+
+  :global(html[data-estacao='abril'][data-theme]) .floco[aria-pressed='true'] {
+    color: #e0352b;
   }
 
   .floco[aria-pressed='true'] {

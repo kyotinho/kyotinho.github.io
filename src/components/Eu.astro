@@ -2,6 +2,7 @@
 // Foto (com partículas no hover) e o widget do que estou ouvindo, ao lado do título do hero.
 import { MUSICA } from '../config';
 import { idiomaDe, textos } from '../i18n';
+import Zoeira from './abril/Zoeira.astro';
 
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
@@ -15,7 +16,7 @@ const t = textos(lang);
       <canvas aria-hidden="true"></canvas>
       <img class="chapeu" src="/img/chapeu-natal.webp" width="300" height="253" alt="" aria-hidden="true" decoding="async" loading="lazy" />
     </div>
-    <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/<span data-eu-arquivo>asa-mitaka</span>.png</figcaption>
+    <figcaption aria-hidden="true"><span class="cifrao">$</span> <Zoeira zoeira={t.abril.legenda}><Fragment slot="normal">cat ~/<span data-eu-arquivo>asa-mitaka</span>.png</Fragment></Zoeira></figcaption>
   </figure>
 
   <a

@@ -3,6 +3,7 @@ import { ASSUNTOS, SITE } from '../config';
 import { formatarData, idiomaDe, textos, url } from '../i18n';
 import { PAGINA_REPOS, getReposDoBuild } from '../lib/github';
 import { type Nota, minutosLeitura, ordenarDestaque, slugAssunto } from '../lib/notas';
+import Zoeira from './abril/Zoeira.astro';
 
 interface Props {
   notas: Nota[];
@@ -25,7 +26,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
   {
     destaque ? (
       <article class="bloco destaque" data-revelar>
-        <p class="caminho">{t.bento.destaque}</p>
+        <p class="caminho"><Zoeira normal={t.bento.destaque} zoeira={t.abril.destaque} /></p>
         <p class="meta">
           <time datetime={destaque.data.date.toISOString()}>{formatarData(lang, destaque.data.date, 'curta')}</time>
           <a href={url(lang, `/assuntos/${slugAssunto(destaque.data.assunto)}/`)}>{nomeAssunto(destaque.data.assunto).toLowerCase()}</a>
@@ -44,8 +45,8 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
       </article>
     ) : (
       <div class="bloco destaque vazio" data-revelar>
-        <p class="caminho">{t.bento.destaque}</p>
-        <pre class="terminal"><span class="cifrao">$</span> ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario">{t.bento.vazio}</span></pre>
+        <p class="caminho"><Zoeira normal={t.bento.destaque} zoeira={t.abril.destaque} /></p>
+        <pre class="terminal"><span class="cifrao">$</span> <Zoeira><Fragment slot="normal">ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario">{t.bento.vazio}</span></Fragment><Fragment slot="zoeira">{t.abril.opsec.replace('{n}', String(notas.length))}{'\n'}<span class="comentario">{t.abril.opsecComentario}</span></Fragment></Zoeira></pre>
       </div>
     )
   }
@@ -124,18 +125,18 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
   </section>
 
   <section class="bloco sobre" data-revelar style="--atraso: 240ms" aria-labelledby="t-sobre">
-    <h2 id="t-sobre" class="caminho"><a class="titulo-link" href={url(lang, '/sobre/')}>{t.bento.sobreTitulo}</a></h2>
+    <h2 id="t-sobre" class="caminho"><a class="titulo-link" href={url(lang, '/sobre/')}><Zoeira normal={t.bento.sobreTitulo} zoeira={t.abril.sobreTitulo} /></a></h2>
     <dl class="lista-sobre">
       {
-        t.bento.sobreBlocos.map((b) => (
+        t.bento.sobreBlocos.map((b, i) => (
           <div>
-            <dt>{b.rotulo}</dt>
-            <dd>{b.texto}</dd>
+            <dt><Zoeira normal={b.rotulo} zoeira={t.abril.sobreBlocos[i].rotulo} /></dt>
+            <dd><Zoeira normal={b.texto} zoeira={t.abril.sobreBlocos[i].texto} /></dd>
           </div>
         ))
       }
     </dl>
-    <a class="ver-todas" href={SITE.readme} rel="noopener">{t.bento.lerMais}</a>
+    <a class="ver-todas" href={SITE.readme} rel="noopener"><Zoeira normal={t.bento.lerMais} zoeira={t.abril.lerMenos} /></a>
   </section>
 </section>
 
