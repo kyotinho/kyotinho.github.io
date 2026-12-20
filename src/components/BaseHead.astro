@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../config';
+import { estacaoDe } from '../lib/estacoes';
 import { IDIOMAS, LOCALE, OG_LOCALE, idiomaDe, textos, url } from '../i18n';
 
 export interface Props {
@@ -68,6 +69,11 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
   sistema.addEventListener('change', function () {
     if (!temaSalvo()) { aplicar(); window.dispatchEvent(new CustomEvent('tema-mudou')); }
   });
+  // Estação (decorações sazonais): pela data de quem visita; ?estacao=natal|nenhuma força.
+  try {
+    var estacao = (${estacaoDe.toString()})(new Date(), new URLSearchParams(location.search).get('estacao'));
+    if (estacao) raiz.setAttribute('data-estacao', estacao);
+  } catch (e) {}
   raiz.classList.add('js');
 })();
 `} />
