@@ -13,6 +13,7 @@ const t = textos(lang);
       <img class="arte-claro" src="/img/asa-mitaka.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
       <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
       <canvas aria-hidden="true"></canvas>
+      <img class="chapeu" src="/img/chapeu-natal.webp" width="300" height="253" alt="" aria-hidden="true" decoding="async" loading="lazy" />
     </div>
     <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/asa-mitaka.png</figcaption>
   </figure>
@@ -52,7 +53,7 @@ const t = textos(lang);
      fora do lugar, aparece a imagem nítida e o canvas fica vazio.
      ------------------------------------------------------------------ */
   const foto = document.querySelector<HTMLElement>('[data-eu-foto] .moldura');
-  const imgs = foto ? [...foto.querySelectorAll('img')] : [];
+  const imgs = foto ? [...foto.querySelectorAll('img:not(.chapeu)')] : [];
   const cv = foto?.querySelector('canvas');
 
   if (foto && imgs.length && cv && comMouse.matches && !semMovimento.matches) {
@@ -240,13 +241,31 @@ const t = textos(lang);
     pointer-events: none;
   }
 
+  /* Natal: chapéu sobre a cabeça, saindo um pouco do quadro. Não entra nas partículas. */
+  .moldura .chapeu {
+    display: none;
+    inset: auto;
+    top: -16%;
+    left: 21%;
+    width: 44%;
+    height: auto;
+    transform: rotate(-14deg);
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
+  }
+
+  :global(html[data-estacao='natal']) .moldura .chapeu {
+    display: block;
+  }
+
   /* Uma versão da arte por tema: tinta escura no claro, tinta clara no escuro. */
   :global(html[data-theme='dark']) .arte-claro,
   :global(html[data-theme='light']) .arte-escuro {
     display: none;
   }
 
-  .moldura.desfeita img {
+  .moldura.desfeita img:not(.chapeu) {
     transition: none;
     opacity: 0;
   }
