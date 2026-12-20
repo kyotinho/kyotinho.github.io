@@ -24,7 +24,7 @@ test('fora da época não há estação', () => {
 test('?estacao= força ou desliga; valor desconhecido é ignorado', () => {
   assert.equal(estacaoDe(d(2026, 3, 15), 'natal'), 'natal');
   assert.equal(estacaoDe(d(2026, 12, 20), 'nenhuma'), null);
-  assert.equal(estacaoDe(d(2026, 12, 20), 'pascoa'), 'natal');
+  assert.equal(estacaoDe(d(2026, 12, 20), 'carnaval'), 'natal');
   assert.equal(estacaoDe(d(2026, 3, 15), null), null);
   assert.equal(estacaoDe(d(2026, 3, 15), 'anonovo'), 'anonovo');
   assert.equal(estacaoDe(d(2027, 1, 2), 'natal'), 'natal');
@@ -36,4 +36,24 @@ test('serializável para o script inline do <head>', () => {
   assert.equal(copia(d(2026, 3, 15), 'natal'), 'natal');
   assert.equal(copia(d(2026, 3, 15), null), null);
   assert.equal(copia(d(2027, 1, 3), null), 'anonovo');
+});
+
+test('páscoa: domingo de ramos até a segunda depois', () => {
+  assert.equal(estacaoDe(new Date(2027, 2, 20)), null);
+  assert.equal(estacaoDe(new Date(2027, 2, 21)), 'pascoa');
+  assert.equal(estacaoDe(new Date(2027, 2, 28)), 'pascoa');
+  assert.equal(estacaoDe(new Date(2027, 2, 29, 23, 59)), 'pascoa');
+  assert.equal(estacaoDe(new Date(2027, 2, 30)), null);
+});
+
+test('páscoa em outros anos (gregoriana)', () => {
+  for (const [a, m, d] of [[2026, 3, 5], [2028, 3, 16], [2029, 3, 1], [2030, 3, 21], [2038, 3, 25], [2285, 2, 22]])
+    assert.equal(estacaoDe(new Date(a, m, d)), 'pascoa', `${a}-${m + 1}-${d}`);
+});
+
+test('?estacao=pascoa força', () => assert.equal(estacaoDe(new Date(2027, 6, 1), 'pascoa'), 'pascoa'));
+
+test('cópia serializada acha a páscoa', () => {
+  const f = new Function(`return (${estacaoDe.toString()})`)();
+  assert.equal(f(new Date(2027, 2, 25)), 'pascoa');
 });
