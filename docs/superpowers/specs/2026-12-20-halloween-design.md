@@ -25,9 +25,13 @@ navegador pelo script do `<head>` (`estacaoDe`, autossuficiente por causa do
 
 ### Fantasmas (no lugar do Papai Noel)
 - Dois ou três fantasmas em pixel art, no mesmo traço e escala do Papai Noel, passam
-  **uma vez por visita** pelo pé do topo da inicial, flutuando de leve (sobe e desce),
-  e somem atravessando a faixa de baixo (a faixa dos indicadores, ou a borda do topo
-  quando não há faixa), como o Papai Noel afunda.
+  pelo pé do topo da inicial, flutuando de leve (sobe e desce), e somem atravessando a
+  faixa de baixo (a faixa dos indicadores, ou a borda do topo quando não há faixa), como
+  o Papai Noel afunda.
+- **Quando passam** (decisão do usuário): **sozinhos, na primeira vez que a inicial
+  abre na visita** (sessionStorage; recarregar ou voltar à inicial na mesma visita não
+  repete), e **de novo sempre que o botão religa os enfeites**. Diferente do Papai Noel,
+  que só passa no clique. Com os enfeites desligados, não passam.
 - Só em tela grande (mesma regra do Papai Noel). Movimento reduzido: não passam.
 
 ### Teia no cabeçalho (no lugar das luzinhas)
