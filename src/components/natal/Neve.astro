@@ -72,8 +72,12 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const cv = document.querySelector<HTMLCanvasElement>('[data-neve]');
   const botao = document.querySelector<HTMLButtonElement>('[data-botao-neve]');
+  const natal = raiz.dataset.estacao === 'natal';
+  // Enfeites ligados? O script do <head> já marcou a escolha salva, antes de pintar.
+  const ligado = () => !raiz.hasAttribute('data-natal-desligado');
+  let aplicarNeve: ((on: boolean, comNoel: boolean) => void) | null = null;
 
-  if (cv && botao && raiz.dataset.estacao === 'natal' && !semMovimento.matches) {
+  if (cv && natal && !semMovimento.matches) {
     const g = cv.getContext('2d')!;
     type Floco = { x: number; y: number; t: number; v: number; fase: number };
     let flocos: Floco[] = [];
@@ -201,33 +205,37 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
 
     const aplicar = (on: boolean, comNoel: boolean) => {
       ligada = on;
-      botao.setAttribute('aria-pressed', String(on));
       if (on) {
         iniciar();
         if (comNoel) papaiNoel();
       } else parar();
     };
 
-    let salvo: string | null = null;
-    try {
-      salvo = localStorage.getItem('neve');
-    } catch {}
-    aplicar(salvo === '1', false);
-
-    botao.addEventListener('click', () => {
-      const on = !ligada;
-      try {
-        localStorage.setItem('neve', on ? '1' : '0');
-      } catch {}
-      aplicar(on, true);
-      window.dispatchEvent(new CustomEvent('neve-mudou', { detail: on }));
-    });
+    aplicarNeve = aplicar;
+    aplicar(ligado(), false);
     window.addEventListener('resize', () => ligada && dimensionar(), { passive: true });
     window.addEventListener('tema-mudou', montarSprites);
     document.addEventListener('visibilitychange', () => {
       if (!ligada) return;
       if (document.visibilityState === 'visible') iniciar();
       else parar();
+    });
+  }
+
+  /* O floco liga e desliga todos os enfeites: neve (com Papai Noel), luzes,
+     árvore e gorro; a Asa volta às cores originais. Funciona também com
+     movimento reduzido (aí só não há neve). */
+  if (botao && natal) {
+    botao.setAttribute('aria-pressed', String(ligado()));
+    botao.addEventListener('click', () => {
+      const on = !ligado();
+      raiz.toggleAttribute('data-natal-desligado', !on);
+      try {
+        localStorage.setItem('natal', on ? '1' : '0');
+      } catch {}
+      botao.setAttribute('aria-pressed', String(on));
+      aplicarNeve?.(on, true);
+      window.dispatchEvent(new CustomEvent('natal-mudou', { detail: on }));
     });
   }
 </script>

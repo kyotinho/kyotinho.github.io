@@ -22,7 +22,7 @@ test('textos do perfil (foto e música) existem nos 7 idiomas, traduzidos', () =
 test('textos do Natal existem nos 7 idiomas, traduzidos', () => {
   for (const [lang, x] of Object.entries(TODOS)) {
     const n = (x as { natal?: Record<string, string> }).natal;
-    for (const k of ['felizNatal', 'neve']) assert.ok((n?.[k] ?? '').trim().length >= 2, `${lang}: natal.${k}`);
+    for (const k of ['felizNatal', 'enfeites']) assert.ok((n?.[k] ?? '').trim().length >= 2, `${lang}: natal.${k}`);
     if (lang !== 'pt') assert.notEqual(n?.felizNatal, (pt as { natal?: Record<string, string> }).natal?.felizNatal, `${lang}: felizNatal sem traduzir`);
   }
 });

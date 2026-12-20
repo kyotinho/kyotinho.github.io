@@ -70,7 +70,7 @@ const svg = svgPixel(grade.map((l) => l.join('')), paleta, 4, { r: 'enfeite', a:
     pointer-events: none;
   }
 
-  :global(html[data-estacao='natal']) .arvore {
+  :global(html[data-estacao='natal']:not([data-natal-desligado])) .arvore {
     display: flex;
   }
 

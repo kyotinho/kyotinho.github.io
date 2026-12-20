@@ -25,7 +25,7 @@ export const pt = {
   },
   natal: {
     felizNatal: 'feliz natal',
-    neve: 'neve',
+    enfeites: 'enfeites de natal',
   },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',

@@ -20,7 +20,7 @@ export const de: Textos = {
   },
   natal: {
     felizNatal: 'frohe Weihnachten',
-    neve: 'Schnee',
+    enfeites: 'Weihnachtsschmuck',
   },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',

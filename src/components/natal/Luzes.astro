@@ -21,7 +21,7 @@ const svg = svgLuzes(2560);
     z-index: 5;
   }
 
-  :global(html[data-estacao='natal']) .luzes {
+  :global(html[data-estacao='natal']:not([data-natal-desligado])) .luzes {
     display: block;
   }
 

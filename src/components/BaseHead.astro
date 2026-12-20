@@ -73,6 +73,8 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
   try {
     var estacao = (${estacaoDe.toString()})(new Date(), new URLSearchParams(location.search).get('estacao'));
     if (estacao) raiz.setAttribute('data-estacao', estacao);
+    // O botão do floco desliga todos os enfeites; a escolha fica salva.
+    if (estacao && localStorage.getItem('natal') === '0') raiz.setAttribute('data-natal-desligado', '');
   } catch (e) {}
   raiz.classList.add('js');
 })();

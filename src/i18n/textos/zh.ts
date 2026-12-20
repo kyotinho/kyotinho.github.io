@@ -20,7 +20,7 @@ export const zh: Textos = {
   },
   natal: {
     felizNatal: '圣诞快乐',
-    neve: '下雪',
+    enfeites: '圣诞装饰',
   },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',

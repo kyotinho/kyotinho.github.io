@@ -321,16 +321,30 @@ const t = textos(lang);
       });
 
       // Troca as duas versões (claro e escuro) pela vermelha e limpa a tinta.
+      // (Se os enfeites foram desligados no meio, fica a original.)
+      await pintar(!document.documentElement.hasAttribute('data-natal-desligado'));
+      tinta.remove();
+      derretendo = false;
+    };
+
+    // Vermelha (gorro derretido) ou original, nas duas versões da arte.
+    const originais = new Map((imgs as HTMLImageElement[]).map((i) => [i, i.getAttribute('src')!]));
+    const pintar = async (vermelha: boolean) => {
       await Promise.all(
         (imgs as HTMLImageElement[]).map((i) => {
-          i.src = i.dataset.vermelha!;
+          const src = vermelha ? i.dataset.vermelha! : originais.get(i)!;
+          if (i.getAttribute('src') === src) return;
+          i.src = src;
           return i.decode().catch(() => {});
         }),
       );
-      tinta.remove();
       refazer();
-      derretendo = false;
     };
+
+    // Floco desligou os enfeites: a Asa volta ao original; ligou de novo: volta o vermelho.
+    window.addEventListener('natal-mudou', (e) => {
+      if (derretido && !derretendo) pintar((e as CustomEvent<boolean>).detail);
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -419,7 +433,7 @@ const t = textos(lang);
     filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
   }
 
-  :global(html[data-estacao='natal']) .moldura .chapeu {
+  :global(html[data-estacao='natal']:not([data-natal-desligado])) .moldura .chapeu {
     display: block;
   }
 

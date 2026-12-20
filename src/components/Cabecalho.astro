@@ -76,8 +76,8 @@ const itens = [
         </span>
       </button>
 
-      <!-- Natal: liga e desliga a neve. Só aparece na época (html[data-estacao]). -->
-      <button type="button" class="tema floco" data-botao-neve aria-pressed="false" aria-label={t.natal.neve}>
+      <!-- Natal: liga e desliga todos os enfeites (neve, luzes, árvore, gorro). Só aparece na época. -->
+      <button type="button" class="tema floco" data-botao-neve aria-pressed="true" aria-label={t.natal.enfeites}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.6 4.1 12 6.5l2.4-2.4M9.6 19.9 12 17.5l2.4 2.4M4 10.3l3.2-.9-.9-3.2M17.7 17.6l.9-3.2 3.2-.9M4 13.7l3.2.9-.9 3.2M17.7 6.4l.9 3.2 3.2.9" />
         </svg>
@@ -353,11 +353,9 @@ const itens = [
     color: #9fd3ff;
   }
 
-  /* Sem movimento, sem neve: o botão some. */
-  @media (prefers-reduced-motion: reduce) {
-    :global(html[data-estacao='natal']) .floco {
-      display: none;
-    }
+  /* Desligado: o floco fica apagado, como o resto dos enfeites. */
+  .floco[aria-pressed='false'] svg {
+    opacity: 0.55;
   }
 
   :global(html[data-theme='light']) .no-escuro,
