@@ -75,6 +75,13 @@ const itens = [
           </svg>
         </span>
       </button>
+
+      <!-- Natal: liga e desliga a neve. Só aparece na época (html[data-estacao]). -->
+      <button type="button" class="tema floco" data-botao-neve aria-pressed="false" aria-label={t.natal.neve}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.6 4.1 12 6.5l2.4-2.4M9.6 19.9 12 17.5l2.4 2.4M4 10.3l3.2-.9-.9-3.2M17.7 17.6l.9-3.2 3.2-.9M4 13.7l3.2.9-.9 3.2M17.7 6.4l.9 3.2 3.2.9" />
+        </svg>
+      </button>
     </div>
   </div>
   <Luzes />
@@ -327,6 +334,30 @@ const itens = [
 
   .tema:hover svg {
     color: var(--ambar);
+  }
+
+  .floco {
+    display: none;
+  }
+
+  :global(html[data-estacao='natal']) .floco {
+    display: grid;
+  }
+
+  .floco[aria-pressed='true'] {
+    color: #6fb6ef;
+    border-color: currentColor;
+  }
+
+  :global(html[data-theme='dark']) .floco[aria-pressed='true'] {
+    color: #9fd3ff;
+  }
+
+  /* Sem movimento, sem neve: o botão some. */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-estacao='natal']) .floco {
+      display: none;
+    }
   }
 
   :global(html[data-theme='light']) .no-escuro,
