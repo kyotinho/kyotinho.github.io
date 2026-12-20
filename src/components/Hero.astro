@@ -66,6 +66,9 @@ const frases = t.hero.frases;
 
 <style>
   .hero {
+    /* acima do céu dos fogos do Ano-Novo (z-index 0), que fica atrás do texto */
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.75rem, 4vw, 3rem);

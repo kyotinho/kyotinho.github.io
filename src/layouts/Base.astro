@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import Neve from '../components/natal/Neve.astro';
+import Fogos from '../components/anonovo/Fogos.astro';
 import { LOCALE, idiomaDe, textos } from '../i18n';
 
 type Props = import('../components/BaseHead.astro').Props;
@@ -25,6 +26,7 @@ const t = textos(lang);
     </main>
     <Rodape />
     <Neve />
+    <Fogos />
 
     <script>
       // Revelação sutil ao rolar. Sem movimento para quem pediu menos movimento.

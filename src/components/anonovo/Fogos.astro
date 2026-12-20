@@ -1,0 +1,133 @@
+---
+// Ano-Novo: fogos de artifício em pixel art no céu do topo da página inicial.
+// Um foguete sobe e estoura em faíscas quadradas, de tempos em tempos; clicar
+// num espaço vazio do topo solta um foguete ali. Decorativo (aria-hidden).
+---
+
+<canvas class="fogos" data-fogos aria-hidden="true"></canvas>
+
+<script>
+  import { CORES_FOGOS, avancar, explodir, type Faisca } from '../../lib/fogos';
+
+  const raiz = document.documentElement;
+  const cv = document.querySelector<HTMLCanvasElement>('[data-fogos]');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (cv && hero && raiz.dataset.estacao === 'anonovo' && !semMovimento.matches) {
+    const g = cv.getContext('2d')!;
+    const PIXEL = 3;
+    const MAX_EXPLOSOES = 6;
+    type Foguete = { x: number; y: number; alvo: number; vy: number; cor: string; rastro: [number, number][] };
+    let foguetes: Foguete[] = [];
+    let explosoes: Faisca[][] = [];
+    let quadro = 0;
+    let proximo = 0;
+    let largura = 0;
+    let altura = 0;
+    let dpr = 1;
+
+    const ligado = () => !raiz.hasAttribute('data-natal-desligado');
+    const claro = () => raiz.dataset.theme === 'light';
+
+    // O céu vai do topo da página até o fim do hero, na largura da janela (sem a barra de rolagem).
+    const dimensionar = () => {
+      const h = hero.getBoundingClientRect();
+      largura = document.documentElement.clientWidth;
+      altura = Math.round(h.bottom + scrollY);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.style.width = `${largura}px`;
+      cv.style.height = `${altura}px`;
+      cv.width = Math.round(largura * dpr);
+      cv.height = Math.round(altura * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const cor = () => CORES_FOGOS[Math.floor(Math.random() * CORES_FOGOS.length)];
+    const soltar = (x: number, alvo: number) => {
+      if (explosoes.length + foguetes.length >= MAX_EXPLOSOES) return false;
+      foguetes.push({ x, y: altura, alvo, vy: -(5 + Math.random() * 2), cor: cor(), rastro: [] });
+      return true;
+    };
+
+    const ponto = (x: number, y: number, c: string, alfa: number) => {
+      const px = Math.round(x / PIXEL) * PIXEL;
+      const py = Math.round(y / PIXEL) * PIXEL;
+      g.globalAlpha = alfa;
+      if (claro()) {
+        g.fillStyle = 'rgba(96,112,130,0.55)';
+        g.fillRect(px - 1, py - 1, PIXEL + 2, PIXEL + 2);
+      }
+      g.fillStyle = c;
+      g.fillRect(px, py, PIXEL, PIXEL);
+    };
+
+    const passo = (agora: number) => {
+      if (!proximo) proximo = agora + 600;
+      if (agora >= proximo) {
+        soltar(largura * (0.08 + Math.random() * 0.84), altura * (0.2 + Math.random() * 0.35));
+        proximo = agora + 1500 + Math.random() * 2500;
+      }
+      g.clearRect(0, 0, largura, altura);
+      foguetes = foguetes.filter((f) => {
+        f.rastro.unshift([f.x, f.y]);
+        f.rastro.length = Math.min(f.rastro.length, 4);
+        f.y += f.vy;
+        f.vy = Math.min(-2.2, f.vy * 0.985);
+        f.rastro.forEach(([x, y], i) => ponto(x, y, '#ffe9b0', 0.8 - i * 0.18));
+        ponto(f.x, f.y, '#fff7dc', 1);
+        if (f.y > f.alvo) return true;
+        explosoes.push(explodir(f.x, f.y, f.cor, Math.random, 64));
+        return false;
+      });
+      explosoes = explosoes.map((fs) => avancar(fs, 0.04, 0.985, 0.009)).filter((fs) => fs.length);
+      for (const fs of explosoes) for (const f of fs) ponto(f.x, f.y, f.cor, Math.min(1, f.vida * 1.4));
+      g.globalAlpha = 1;
+      quadro = requestAnimationFrame(passo);
+    };
+
+    const iniciar = () => {
+      if (quadro || !ligado() || document.visibilityState !== 'visible') return;
+      dimensionar();
+      proximo = 0;
+      quadro = requestAnimationFrame(passo);
+    };
+    const parar = () => {
+      cancelAnimationFrame(quadro);
+      quadro = 0;
+      foguetes = [];
+      explosoes = [];
+      g.clearRect(0, 0, largura, altura);
+    };
+
+    // Clique num espaço vazio do topo (fora de links, botões, foto e música).
+    hero.addEventListener('click', (e) => {
+      if (!ligado()) return;
+      const alvo = e.target as Element;
+      if (alvo.closest('a, button, input, [data-eu], [data-musica]')) return;
+      if (String(window.getSelection() ?? '').length) return;
+      if (soltar(e.pageX, e.pageY)) cv.dataset.cliques = String(Number(cv.dataset.cliques || 0) + 1);
+      iniciar();
+    });
+
+    window.addEventListener('natal-mudou', (e) => ((e as CustomEvent<boolean>).detail ? iniciar() : parar()));
+    window.addEventListener('resize', () => quadro && dimensionar(), { passive: true });
+    document.addEventListener('visibilitychange', () => (document.visibilityState === 'visible' ? iniciar() : parar()));
+    iniciar();
+  }
+</script>
+
+<style>
+  .fogos {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  :global(html[data-estacao='anonovo']:not([data-natal-desligado])) .fogos {
+    display: block;
+  }
+</style>
