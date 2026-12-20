@@ -14,15 +14,16 @@ const t = textos(idiomaDe(Astro.url));
 const linhas = ['$ sudo unlock tema-chocolate', `[ok] ${t.pascoa.ok}`, t.pascoa.dica];
 ---
 
-<div class:list={['premio', { embutido }]} data-premio={alvo} data-linhas={JSON.stringify(linhas)} hidden>
+<div class:list={['premio', { embutido }]} data-premio={alvo} data-linhas={JSON.stringify(linhas)} tabindex="-1" hidden>
   <div class="barra">
     <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="caminho">~/pascoa</span>
     {!embutido && <button type="button" class="fechar" data-fechar aria-label={t.pascoa.fechar}>×</button>}
   </div>
-  <p class="sr" role="status" aria-live="polite" data-premio-anuncio></p>
   <pre class="terminal" aria-hidden="true"><span data-linha></span>{'\n'}<span data-linha class="ok"></span>{'\n'}<span data-linha class="dica"></span><span class="cursor"></span></pre>
 </div>
+<!-- Fora do contêiner escondido: uma região aria-live precisa já existir na tela para ser anunciada. -->
+<p class="sr" role="status" aria-live="polite" data-premio-anuncio={alvo}></p>
 
 <script>
   const raiz = document.documentElement;
@@ -32,9 +33,14 @@ const linhas = ['$ sudo unlock tema-chocolate', `[ok] ${t.pascoa.ok}`, t.pascoa.
   const mostrar = async (el: HTMLElement, pronto: boolean) => {
     const linhas: string[] = JSON.parse(el.dataset.linhas!);
     const spans = [...el.querySelectorAll<HTMLElement>('[data-linha]')];
-    el.querySelector<HTMLElement>('[data-premio-anuncio]')!.textContent = linhas.join('. ');
+    const anuncio = document.querySelector<HTMLElement>(`[data-premio-anuncio="${el.dataset.premio}"]`);
+    if (anuncio) anuncio.textContent = '';
     el.hidden = false;
-    el.querySelector<HTMLButtonElement>('[data-fechar]')?.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (anuncio) anuncio.textContent = linhas.join('. ');
+    });
+    // Foco no fechar (janela) ou na própria caixa (embutida), para o teclado não se perder.
+    (el.querySelector<HTMLButtonElement>('[data-fechar]') ?? el).focus({ preventScroll: true });
     const animar = !pronto && !semMovimento.matches;
     const token = String(Math.random());
     el.dataset.token = token;
@@ -72,6 +78,8 @@ const linhas = ['$ sudo unlock tema-chocolate', `[ok] ${t.pascoa.ok}`, t.pascoa.
     const fechar = () => {
       el.hidden = true;
       el.dataset.token = '';
+      // O próximo passo é escolher o tema: o foco vai para o botão de tema.
+      document.querySelector<HTMLButtonElement>('[data-botao-tema]')?.focus();
     };
     el.querySelector('[data-fechar]')?.addEventListener('click', fechar);
     document.addEventListener('keydown', (e) => {
@@ -92,6 +100,15 @@ const linhas = ['$ sudo unlock tema-chocolate', `[ok] ${t.pascoa.ok}`, t.pascoa.
     border: 1px solid var(--linha-forte);
     border-radius: var(--raio);
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+
+  .premio:focus {
+    outline: none;
+  }
+
+  .premio:focus-visible {
+    outline: 2px solid var(--ambar);
+    outline-offset: 2px;
   }
 
   .premio[hidden] {

@@ -98,13 +98,27 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
           if (!antes && completa(caca)) window.dispatchEvent(new CustomEvent('liberar-chocolate', { detail: { alvo: 'caca' } }));
         });
         ancora.append(botao);
-        // Âncora colada na borda da tela (a faixa ocupa a largura toda): o ovo entra um pouco.
-        const r = botao.getBoundingClientRect();
-        if (r.left < 0 || r.right > document.documentElement.clientWidth) botao.classList.add('recolhido');
       }
+      recolher();
+    };
+
+    // Âncora colada na borda da tela (a faixa ocupa a largura toda): o ovo entra um pouco.
+    // Refeito ao redimensionar/girar a tela.
+    const recolher = () => {
+      const largura = document.documentElement.clientWidth;
+      document.querySelectorAll<HTMLElement>('.ovo-pascoa').forEach((o) => {
+        o.classList.remove('recolhido');
+        const r = o.getBoundingClientRect();
+        if (r.left < 0 || r.right > largura) o.classList.add('recolhido');
+      });
     };
 
     porOvos();
+    let quadro = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(recolher);
+    }, { passive: true });
     // Botão de enfeites: desligado, os ovos somem (o progresso fica); ligado, voltam.
     window.addEventListener('natal-mudou', porOvos);
   }
