@@ -245,11 +245,12 @@ const t = textos(lang);
   .moldura .chapeu {
     display: none;
     inset: auto;
-    top: -16%;
-    left: 21%;
-    width: 44%;
+    top: -25%;
+    left: -4%;
+    width: 76%;
     height: auto;
-    transform: rotate(-14deg);
+    /* espelhado: pompom caindo para a esquerda */
+    transform: scaleX(-1) rotate(1deg);
     pointer-events: none;
     z-index: 2;
     filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));

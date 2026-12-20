@@ -55,7 +55,7 @@ const svg = svgPixel(grade.map((l) => l.join('')), paleta, 4, { r: 'enfeite', a:
 
 <div class="arvore" aria-hidden="true">
   <Fragment set:html={svg} />
-  <span>{t.natal.felizNatal} ✦</span>
+  <span><span class="cmd">echo</span> "{t.natal.felizNatal}"</span>
 </div>
 
 <style>
@@ -87,6 +87,10 @@ const svg = svgPixel(grade.map((l) => l.join('')), paleta, 4, { r: 'enfeite', a:
     font-size: 0.8rem;
     color: var(--ambar);
     white-space: nowrap;
+  }
+
+  .arvore .cmd {
+    color: var(--texto-suave);
   }
 
   @media (max-width: 40rem) {
