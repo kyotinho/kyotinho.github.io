@@ -10,7 +10,7 @@ export const SITE = {
 // Widget de música no hero: lê do ListenBrainz (listenbrainz.org, ligado ao Spotify) o que está tocando.
 // Sem usuário, o widget mostra só o link do Spotify.
 export const MUSICA = {
-  listenbrainzUsuario: '',
+  listenbrainzUsuario: 'kyoto',
   spotify: 'https://open.spotify.com/user/buzucaxd',
 };
 
