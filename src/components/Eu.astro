@@ -260,6 +260,15 @@ const t = textos(lang);
     display: block;
   }
 
+  /* Quando a arte se desfaz em fragmentos, o chapéu some junto e volta com ela. */
+  .moldura .chapeu {
+    transition: opacity 0.25s;
+  }
+
+  .moldura.desfeita .chapeu {
+    opacity: 0;
+  }
+
   /* Uma versão da arte por tema: tinta escura no claro, tinta clara no escuro. */
   :global(html[data-theme='dark']) .arte-claro,
   :global(html[data-theme='light']) .arte-escuro {

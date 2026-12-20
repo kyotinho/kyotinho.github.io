@@ -75,52 +75,77 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
 
   if (cv && botao && raiz.dataset.estacao === 'natal' && !semMovimento.matches) {
     const g = cv.getContext('2d')!;
-    type Floco = { x: number; y: number; r: number; v: number; fase: number; a: number };
+    type Floco = { x: number; y: number; t: number; v: number; fase: number };
     let flocos: Floco[] = [];
     let ligada = false;
     let quadro = 0;
-    let cor = '#f2f6ff';
 
-    const lerCor = () => (cor = raiz.dataset.theme === 'light' ? '#8fa6c0' : '#f2f6ff');
+    /* Flocos em pixel art, brancos. No tema claro ganham um contorno cinza fino,
+       senão somem no fundo claro. Cada desenho vira um canvas pequeno, desenhado
+       sem suavização em posições inteiras para manter os pixels nítidos. */
+    const DESENHOS = [
+      ['.X.', 'XXX', '.X.'],
+      ['X.X.X', '.XXX.', 'XXXXX', '.XXX.', 'X.X.X'],
+      ['X..X..X', '.X.X.X.', '..XXX..', 'XXXXXXX', '..XXX..', '.X.X.X.', 'X..X..X'],
+    ];
+    const PIXEL = 2;
+    let sprites: HTMLCanvasElement[] = [];
+    const montarSprites = () => {
+      const claro = raiz.dataset.theme === 'light';
+      sprites = DESENHOS.map((d) => {
+        const n = d.length + 2; // borda de 1 pixel para o contorno
+        const c = document.createElement('canvas');
+        c.width = c.height = n * PIXEL;
+        const sg = c.getContext('2d')!;
+        const cheio = (x: number, y: number) => d[y - 1]?.[x - 1] === 'X';
+        for (let y = 0; y < n; y++)
+          for (let x = 0; x < n; x++) {
+            if (cheio(x, y)) sg.fillStyle = '#ffffff';
+            else if (claro && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => cheio(x + dx, y + dy))) sg.fillStyle = 'rgba(96, 112, 130, 0.55)';
+            else continue;
+            sg.fillRect(x * PIXEL, y * PIXEL, PIXEL, PIXEL);
+          }
+        return c;
+      });
+    };
 
+    let alturaPagina = 0;
     const dimensionar = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       cv.width = innerWidth * dpr;
       cv.height = innerHeight * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(220, Math.round((innerWidth * innerHeight) / 9000));
-      flocos = Array.from({ length: n }, () => ({
-        x: Math.random() * innerWidth,
-        y: Math.random() * innerHeight,
-        r: 0.8 + Math.random() * 2.2,
-        v: 0.4 + Math.random() * 0.8,
-        fase: Math.random() * Math.PI * 2,
-        a: 0.45 + Math.random() * 0.5,
-      }));
+      g.imageSmoothingEnabled = false;
+      // Os flocos vivem em coordenadas da PÁGINA (não da tela): ao rolar, ficam onde
+      // estão e sobem junto com o conteúdo. Espalhados pela altura toda do documento.
+      alturaPagina = document.documentElement.scrollHeight;
+      const n = Math.min(600, Math.round((innerWidth * alturaPagina) / 11000));
+      flocos = Array.from({ length: n }, () => {
+        const r = Math.random();
+        const t = r < 0.6 ? 0 : r < 0.9 ? 1 : 2; // mais flocos pequenos que grandes
+        return { x: Math.random() * innerWidth, y: Math.random() * alturaPagina, t, v: 0.35 + t * 0.25 + Math.random() * 0.35, fase: Math.random() * Math.PI * 2 };
+      });
     };
 
-    const passo = (t: number) => {
+    const passo = (tempo: number) => {
       g.clearRect(0, 0, innerWidth, innerHeight);
-      g.fillStyle = cor;
       for (const f of flocos) {
         f.y += f.v;
-        f.x += Math.sin(t / 1400 + f.fase) * 0.35;
-        if (f.y > innerHeight + 4) {
-          f.y = -4;
+        f.x += Math.sin(tempo / 1400 + f.fase) * 0.35;
+        if (f.y > alturaPagina + 20) {
+          f.y = -20;
           f.x = Math.random() * innerWidth;
         }
-        g.globalAlpha = f.a;
-        g.beginPath();
-        g.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        g.fill();
+        const y = f.y - scrollY; // posição na tela
+        if (y < -20 || y > innerHeight + 20) continue;
+        g.drawImage(sprites[f.t], Math.round(f.x / PIXEL) * PIXEL, Math.round(y / PIXEL) * PIXEL);
       }
-      g.globalAlpha = 1;
       quadro = requestAnimationFrame(passo);
     };
 
     const iniciar = () => {
       if (quadro || document.visibilityState !== 'visible') return;
-      lerCor();
+      montarSprites();
       if (!flocos.length) dimensionar();
       quadro = requestAnimationFrame(passo);
     };
@@ -198,7 +223,7 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
       window.dispatchEvent(new CustomEvent('neve-mudou', { detail: on }));
     });
     window.addEventListener('resize', () => ligada && dimensionar(), { passive: true });
-    window.addEventListener('tema-mudou', lerCor);
+    window.addEventListener('tema-mudou', montarSprites);
     document.addEventListener('visibilitychange', () => {
       if (!ligada) return;
       if (document.visibilityState === 'visible') iniciar();
