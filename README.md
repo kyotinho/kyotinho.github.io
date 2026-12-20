@@ -1,6 +1,5 @@
-# kyotinho.github.io
+Notas sobre quant, finanças, economia, computação e o resto.
 
-Blog do William: notas sobre quant, finanças, economia, computação e o resto.
 Feito com [Astro](https://astro.build) e publicado no GitHub Pages pelo GitHub Actions
 a cada push na `main` (e nos dias úteis à noite, para atualizar a faixa do Banco Central).
 
