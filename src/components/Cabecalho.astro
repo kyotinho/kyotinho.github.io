@@ -356,6 +356,11 @@ const itens = [
     display: grid;
   }
 
+  /* Ano-Novo: o cabeçalho fica acima do céu dos fogos (canvas z-index 0, depois no DOM). */
+  :global(html[data-estacao='anonovo']) .topo {
+    z-index: 2;
+  }
+
   /* Ícone da época: floco no Natal, faísca de fogos no Ano-Novo. */
   .floco .icone-anonovo,
   :global(html[data-estacao='anonovo']) .floco .icone-natal {

@@ -106,12 +106,15 @@
       const alvo = e.target as Element;
       if (alvo.closest('a, button, input, [data-eu], [data-musica]')) return;
       if (String(window.getSelection() ?? '').length) return;
+      if (e.pageY > altura) dimensionar(); // o hero cresceu desde a última medida
       if (soltar(e.pageX, e.pageY)) cv.dataset.cliques = String(Number(cv.dataset.cliques || 0) + 1);
       iniciar();
     });
 
     window.addEventListener('natal-mudou', (e) => ((e as CustomEvent<boolean>).detail ? iniciar() : parar()));
     window.addEventListener('resize', () => quadro && dimensionar(), { passive: true });
+    // O hero muda de altura depois de carregar (fonte, frase quebrando em 2 linhas, imagens).
+    new ResizeObserver(() => quadro && dimensionar()).observe(hero);
     document.addEventListener('visibilitychange', () => (document.visibilityState === 'visible' ? iniciar() : parar()));
     iniciar();
   }

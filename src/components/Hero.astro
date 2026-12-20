@@ -28,10 +28,14 @@ const frases = t.hero.frases;
 
   if (alvo && !semMovimento) {
     const frases: string[] = JSON.parse(alvo.dataset.frases || '[]');
-    // Ano-Novo com enfeites ligados: a primeira frase digitada é echo "feliz {ano}".
+    // Ano-Novo com enfeites ligados: logo depois da primeira frase vem echo "feliz {ano}".
+    // A sequência é montada a cada troca, então segue o botão no meio da visita.
     const raiz = document.documentElement;
-    if (raiz.dataset.estacao === 'anonovo' && !raiz.hasAttribute('data-natal-desligado') && alvo.dataset.feliz)
-      frases.splice(1, 0, `echo "${alvo.dataset.feliz.replace('{ano}', String(new Date().getFullYear()))}"`);
+    const echo = alvo.dataset.feliz ? `echo "${alvo.dataset.feliz.replace('{ano}', String(new Date().getFullYear()))}"` : '';
+    const sequencia = () =>
+      echo && raiz.dataset.estacao === 'anonovo' && !raiz.hasAttribute('data-natal-desligado')
+        ? [frases[0], echo, ...frases.slice(1)]
+        : frases;
     const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const visivel = () =>
       document.visibilityState === 'visible'
@@ -46,17 +50,20 @@ const frases = t.hero.frases;
           );
 
     (async () => {
-      let i = 0;
+      let texto = frases[0];
       await espera(2200);
       for (;;) {
-        const atual = [...frases[i]];
+        const atual = [...texto];
         for (let n = atual.length; n >= 0; n--) {
           alvo.textContent = atual.slice(0, n).join('');
           await espera(22);
         }
         await espera(300);
-        i = (i + 1) % frases.length;
-        const prox = [...frases[i]];
+        const seq = sequencia();
+        const i = seq.indexOf(texto);
+        // a frase atual saiu da sequência (echo com enfeites desligados): segue para a 2ª
+        texto = i === -1 ? seq[1 % seq.length] : seq[(i + 1) % seq.length];
+        const prox = [...texto];
         for (let n = 1; n <= prox.length; n++) {
           await visivel();
           alvo.textContent = prox.slice(0, n).join('');
