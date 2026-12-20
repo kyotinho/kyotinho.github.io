@@ -30,6 +30,9 @@ export const en: Textos = {
     enfeites: 'easter decorations',
     ovo: 'hidden easter egg',
     contador: 'eggs: {n}/{total}',
+    ok: 'chocolate theme unlocked',
+    dica: 'tip: the theme button now has a third option',
+    fechar: 'close',
   },
   eu: {
     fotoAlt: 'Asa Mitaka from Chainsaw Man, in manga ink',

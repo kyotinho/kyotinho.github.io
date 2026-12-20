@@ -1,0 +1,198 @@
+---
+// Prêmio da Páscoa: janelinha de terminal que libera o tema chocolate. Aparece ao
+// fim da caça aos ovos (alvo "caca", janela no canto) e na página /easter-egg
+// (alvo "pagina", embutido). Quem dispara manda o evento `liberar-chocolate`
+// com { alvo, pronto? }; pronto = sem digitar (já liberado antes).
+import { idiomaDe, textos } from '../../i18n';
+
+interface Props {
+  alvo: 'caca' | 'pagina';
+  embutido?: boolean;
+}
+const { alvo, embutido = false } = Astro.props;
+const t = textos(idiomaDe(Astro.url));
+const linhas = ['$ sudo unlock tema-chocolate', `[ok] ${t.pascoa.ok}`, t.pascoa.dica];
+---
+
+<div class:list={['premio', { embutido }]} data-premio={alvo} data-linhas={JSON.stringify(linhas)} hidden>
+  <div class="barra">
+    <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="caminho">~/pascoa</span>
+    {!embutido && <button type="button" class="fechar" data-fechar aria-label={t.pascoa.fechar}>×</button>}
+  </div>
+  <p class="sr" role="status" aria-live="polite" data-premio-anuncio></p>
+  <pre class="terminal" aria-hidden="true"><span data-linha></span>{'\n'}<span data-linha class="ok"></span>{'\n'}<span data-linha class="dica"></span><span class="cursor"></span></pre>
+</div>
+
+<script>
+  const raiz = document.documentElement;
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  const mostrar = async (el: HTMLElement, pronto: boolean) => {
+    const linhas: string[] = JSON.parse(el.dataset.linhas!);
+    const spans = [...el.querySelectorAll<HTMLElement>('[data-linha]')];
+    el.querySelector<HTMLElement>('[data-premio-anuncio]')!.textContent = linhas.join('. ');
+    el.hidden = false;
+    el.querySelector<HTMLButtonElement>('[data-fechar]')?.focus({ preventScroll: true });
+    const animar = !pronto && !semMovimento.matches;
+    const token = String(Math.random());
+    el.dataset.token = token;
+    spans.forEach((s) => (s.textContent = ''));
+    for (let i = 0; i < linhas.length; i++) {
+      // Só o "$" do comando ganha a cor do prompt.
+      const texto = linhas[i];
+      if (i === 0) spans[i].innerHTML = '<span class="cifrao">$</span>';
+      if (!animar) {
+        spans[i].append(i === 0 ? texto.slice(1) : texto);
+        continue;
+      }
+      for (let k = i === 0 ? 1 : 0; k < texto.length; k++) {
+        if (el.dataset.token !== token) return;
+        spans[i].append(texto[k]);
+        await espera(i === 0 ? 38 : 16);
+      }
+      await espera(220);
+    }
+    el.classList.add('pronto');
+  };
+
+  window.addEventListener('liberar-chocolate', (e) => {
+    const { alvo, pronto } = (e as CustomEvent<{ alvo: string; pronto?: boolean }>).detail ?? {};
+    const el = document.querySelector<HTMLElement>(`[data-premio="${alvo}"]`);
+    if (!el) return;
+    try {
+      localStorage.setItem('tema-chocolate', '1');
+    } catch {}
+    raiz.setAttribute('data-chocolate', '');
+    mostrar(el, !!pronto);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-premio]').forEach((el) => {
+    const fechar = () => {
+      el.hidden = true;
+      el.dataset.token = '';
+    };
+    el.querySelector('[data-fechar]')?.addEventListener('click', fechar);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !el.hidden && !el.classList.contains('embutido')) fechar();
+    });
+  });
+</script>
+
+<style>
+  .premio {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 70;
+    width: min(27rem, calc(100vw - 2rem));
+    font-family: var(--mono);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+
+  .premio[hidden] {
+    display: none;
+  }
+
+  .premio.embutido {
+    position: static;
+    width: auto;
+    max-width: 34rem;
+    margin: 1.5rem 0;
+    box-shadow: none;
+  }
+
+  .barra {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .pontos {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .pontos i {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--linha-forte);
+    border-radius: 50%;
+  }
+
+  .caminho {
+    flex: 1;
+  }
+
+  .fechar {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--texto-suave);
+    cursor: pointer;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--raio);
+  }
+
+  .fechar:hover,
+  .fechar:focus-visible {
+    color: var(--texto);
+    border-color: var(--linha-forte);
+  }
+
+  .terminal {
+    margin: 0;
+    padding: 0.8rem 0.9rem 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--texto);
+    white-space: pre-wrap;
+  }
+
+  .terminal :global(.cifrao) {
+    color: var(--ambar);
+  }
+
+  .ok {
+    color: var(--sobe);
+  }
+
+  .dica {
+    color: var(--texto-suave);
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.15em;
+    vertical-align: text-bottom;
+    background: var(--ambar);
+    animation: piscar-premio 1s steps(1) infinite;
+  }
+
+  @keyframes piscar-premio {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
+  }
+</style>

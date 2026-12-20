@@ -30,6 +30,9 @@ export const zh: Textos = {
     enfeites: '复活节装饰',
     ovo: '隐藏的复活节彩蛋',
     contador: '彩蛋：{n}/{total}',
+    ok: '巧克力主题已解锁',
+    dica: '提示：主题按钮现在有第三个选项',
+    fechar: '关闭',
   },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',

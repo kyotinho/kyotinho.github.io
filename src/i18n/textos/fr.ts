@@ -30,6 +30,9 @@ export const fr: Textos = {
     enfeites: 'décorations de pâques',
     ovo: 'œuf de pâques caché',
     contador: 'œufs : {n}/{total}',
+    ok: 'thème chocolat débloqué',
+    dica: 'astuce : le bouton de thème a maintenant une troisième option',
+    fechar: 'fermer',
   },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',

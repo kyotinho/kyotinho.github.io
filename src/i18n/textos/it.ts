@@ -30,6 +30,9 @@ export const it: Textos = {
     enfeites: 'decorazioni pasquali',
     ovo: 'uovo di pasqua nascosto',
     contador: 'uova: {n}/{total}',
+    ok: 'tema cioccolato sbloccato',
+    dica: 'suggerimento: il pulsante del tema ora ha una terza opzione',
+    fechar: 'chiudi',
   },
   eu: {
     fotoAlt: 'Asa Mitaka di Chainsaw Man, a tratto manga',

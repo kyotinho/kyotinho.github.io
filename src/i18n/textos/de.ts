@@ -30,6 +30,9 @@ export const de: Textos = {
     enfeites: 'Osterschmuck',
     ovo: 'verstecktes Osterei',
     contador: 'Eier: {n}/{total}',
+    ok: 'Schokoladen-Theme freigeschaltet',
+    dica: 'Tipp: Der Theme-Knopf hat jetzt eine dritte Option',
+    fechar: 'schließen',
   },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',
