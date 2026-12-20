@@ -47,7 +47,7 @@ test('páscoa: domingo de ramos até a segunda depois', () => {
 });
 
 test('páscoa em outros anos (gregoriana)', () => {
-  for (const [a, m, d] of [[2026, 3, 5], [2028, 3, 16], [2029, 3, 1], [2030, 3, 21], [2038, 3, 25], [2285, 2, 22]])
+  for (const [a, m, d] of [[2026, 3, 5], [2028, 3, 16], [2029, 2, 31], [2030, 3, 21], [2038, 3, 25], [2285, 2, 22]])
     assert.equal(estacaoDe(new Date(a, m, d)), 'pascoa', `${a}-${m + 1}-${d}`);
 });
 
@@ -57,3 +57,17 @@ test('cópia serializada acha a páscoa', () => {
   const f = new Function(`return (${estacaoDe.toString()})`)();
   assert.equal(f(new Date(2027, 2, 25)), 'pascoa');
 });
+
+test('1º de abril, só no dia', () => {
+  assert.equal(estacaoDe(new Date(2027, 3, 1)), 'abril');
+  assert.equal(estacaoDe(new Date(2027, 3, 2)), null);
+  assert.equal(estacaoDe(new Date(2027, 2, 31)), null);
+});
+
+test('2029: 1º de abril vence a Páscoa só no dia', () => {
+  assert.equal(estacaoDe(new Date(2029, 3, 1)), 'abril');
+  assert.equal(estacaoDe(new Date(2029, 2, 31)), 'pascoa');
+  assert.equal(estacaoDe(new Date(2029, 3, 2)), 'pascoa');
+});
+
+test('?estacao=abril força', () => assert.equal(estacaoDe(new Date(2027, 6, 1), 'abril'), 'abril'));
