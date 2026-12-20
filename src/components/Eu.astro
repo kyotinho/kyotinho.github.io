@@ -21,8 +21,7 @@ const t = textos(lang);
     href={MUSICA.spotify}
     rel="noopener"
     data-musica
-    data-usuario={MUSICA.lastfmUsuario}
-    data-chave={MUSICA.lastfmChave}
+    data-usuario={MUSICA.listenbrainzUsuario}
     data-txt-tocando={t.eu.tocando}
     data-txt-ultima={t.eu.ultima}
   >
@@ -39,7 +38,7 @@ const t = textos(lang);
 </aside>
 
 <script>
-  import { lerRecente, urlRecentes } from '../lib/lastfm';
+  import { lerOuvindo, urlOuvindo, urlUltima } from '../lib/listenbrainz';
 
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -144,12 +143,13 @@ const t = textos(lang);
   }
 
   /* ------------------------------------------------------------------
-     Música: última faixa do Last.fm. Sem chave ou com erro, fica o link
-     do Spotify que já veio no HTML. Dados da API entram só como texto.
+     Música: o que está tocando (ou a última ouvida) no ListenBrainz. Sem
+     usuário ou com erro, fica o link do Spotify que já veio no HTML.
+     Dados da API entram só como texto.
      ------------------------------------------------------------------ */
   const w = document.querySelector<HTMLAnchorElement>('[data-musica]');
-  const chave = w?.dataset.chave;
-  if (w && chave) {
+  const usuario = w?.dataset.usuario;
+  if (w && usuario) {
     const capa = w.querySelector<HTMLImageElement>('[data-musica-capa]')!;
     const rotulo = w.querySelector('[data-musica-rotulo]')!;
     const nome = w.querySelector('[data-musica-nome]')!;
@@ -157,8 +157,11 @@ const t = textos(lang);
     const atualizar = async () => {
       if (document.visibilityState !== 'visible') return;
       try {
-        const r = await fetch(urlRecentes(w.dataset.usuario!, chave), { signal: AbortSignal.timeout(8000) });
-        const f = r.ok ? lerRecente(await r.json()) : null;
+        const ler = async (u: string) => {
+          const r = await fetch(u, { signal: AbortSignal.timeout(8000) });
+          return r.ok ? lerOuvindo(await r.json()) : null;
+        };
+        const f = (await ler(urlOuvindo(usuario))) ?? (await ler(urlUltima(usuario)));
         if (!f) return;
         rotulo.textContent = f.tocando ? w.dataset.txtTocando! : w.dataset.txtUltima!;
         nome.textContent = f.musica;

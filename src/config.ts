@@ -7,11 +7,10 @@ export const SITE = {
   readme: 'https://github.com/kyotinho/kyotinho',
 };
 
-// Widget de música no hero. A chave é a de leitura do Last.fm (last.fm/api): pode ficar no site.
-// Sem chave, o widget mostra só o link do Spotify.
+// Widget de música no hero: lê do ListenBrainz (listenbrainz.org, ligado ao Spotify) o que está tocando.
+// Sem usuário, o widget mostra só o link do Spotify.
 export const MUSICA = {
-  lastfmUsuario: 'BUZUCA1337',
-  lastfmChave: '',
+  listenbrainzUsuario: '',
   spotify: 'https://open.spotify.com/user/buzucaxd',
 };
 
