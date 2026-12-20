@@ -34,6 +34,7 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
   atualizado={updated}
   canonico={outraLingua ? url(idioma, `/notas/${nota.id}/`) : undefined}
 >
+  <div class="progresso" aria-hidden="true" data-progresso></div>
   <article class={`recipiente nota ${temSumario ? 'com-sumario' : ''}`}>
     <header class="cabeca">
       <p class="trilha"><a href={url(lang, '/timeline/')}>~/notas</a>/{nota.id}</p>
@@ -120,6 +121,29 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 </Base>
 
 <script>
+  // Barra de progresso de leitura: quanto do corpo da nota já passou pelo topo da tela.
+  const barra = document.querySelector<HTMLElement>('[data-progresso]');
+  const corpoNota = document.querySelector<HTMLElement>('.corpo');
+  if (barra && corpoNota) {
+    let quadro = 0;
+    const medir = () => {
+      quadro = 0;
+      const r = corpoNota.getBoundingClientRect();
+      const percurso = r.height - window.innerHeight;
+      // Nota que cabe inteira na tela: não há o que acompanhar, a barra fica vazia.
+      const p = percurso > 0 ? -r.top / percurso : 0;
+      barra.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+    };
+    const pedir = () => {
+      if (!quadro) quadro = requestAnimationFrame(medir);
+    };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    medir();
+  }
+</script>
+
+<script>
   // Sumário: aberto no computador, recolhido no celular; marca a seção visível (scrollspy).
   const sumario = document.querySelector<HTMLElement>('[data-sumario]');
   if (sumario) {
@@ -173,6 +197,19 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 </script>
 
 <style>
+  .progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--ambar);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
   .nota {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

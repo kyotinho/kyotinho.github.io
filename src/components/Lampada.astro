@@ -1,0 +1,253 @@
+---
+// Lâmpada pendurada que alterna o tema. Acesa = claro, apagada = escuro.
+// O clique em si é tratado pelo script do cabeçalho ([data-botao-tema]); aqui só o balanço.
+import { idiomaDe, textos } from '../i18n';
+
+const t = textos(idiomaDe(Astro.url));
+---
+
+<button type="button" class="lampada" data-botao-tema data-lampada>
+  <!-- Nome acessível: o tema para o qual o clique leva. -->
+  <span class="sr rotulo-escuro">{t.nav.tema}: {t.nav.temas.claro}</span>
+  <span class="sr rotulo-claro">{t.nav.tema}: {t.nav.temas.escuro}</span>
+  <span class="pendulo" aria-hidden="true">
+    <svg class="bulbo" viewBox="-6 -4 36 40" focusable="false">
+      <rect class="alvo" x="-6" y="-4" width="36" height="40" />
+      <circle class="anel" cx="12" cy="20" r="13" />
+      <rect class="soquete" x="8" y="0" width="8" height="7" rx="1.2" />
+      <path class="vidro" d="M8.5 7h7c0 4 5.5 6 5.5 13a9 9 0 0 1-18 0c0-7 5.5-9 5.5-13z" />
+      <path class="filamento" d="M10 8.5 10.5 18q1.5-3 3 0l.5-9.5" />
+    </svg>
+  </span>
+</button>
+<!-- Lanterna: brilho âmbar fraco que segue o cursor, só no escuro e só com mouse. -->
+<div class="lanterna" aria-hidden="true" data-lanterna></div>
+
+<script>
+  // Balanço do cordão: reinicia a cada clique; nada de movimento para quem pediu menos.
+  const lampada = document.querySelector<HTMLButtonElement>('[data-lampada]');
+  const pendulo = lampada?.querySelector<HTMLElement>('.pendulo');
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (lampada && pendulo) {
+    lampada.addEventListener('click', () => {
+      if (semMovimento.matches) return;
+      pendulo.classList.remove('balancando');
+      void pendulo.offsetWidth; // força o recomeço da animação
+      pendulo.classList.add('balancando');
+    });
+    pendulo.addEventListener('animationend', () => pendulo.classList.remove('balancando'));
+  }
+
+  const lanterna = document.querySelector<HTMLElement>('[data-lanterna]');
+  const comMouse = window.matchMedia('(pointer: fine)').matches;
+
+  if (lanterna && comMouse && !semMovimento.matches) {
+    let x = 0;
+    let y = 0;
+    let quadro = 0;
+    const mover = () => {
+      quadro = 0;
+      lanterna.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        x = e.clientX;
+        y = e.clientY;
+        lanterna.classList.add('ligada');
+        if (!quadro) quadro = requestAnimationFrame(mover);
+      },
+      { passive: true },
+    );
+    // Mouse saiu da janela.
+    document.addEventListener('mouseout', (e) => {
+      if (!e.relatedTarget) lanterna.classList.remove('ligada');
+    });
+  }
+</script>
+
+<style>
+  .lampada {
+    --queda: 5.9rem; /* do topo do botão até o pé do bulbo */
+    position: relative;
+    width: 2.25rem;
+    height: 1.9rem;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* Alvo de clique parado na posição de repouso do bulbo: o bulbo balança,
+     o alvo não (senão um segundo clique rápido erra a lâmpada). */
+  .lampada::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--queda) - 1.25rem - 1.375rem);
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -1.375rem;
+  }
+
+  /* O anel em volta do bulbo faz o papel do contorno de foco. */
+  .lampada:focus-visible {
+    outline: none;
+  }
+
+  .lampada:focus-visible .anel {
+    opacity: 1;
+  }
+
+  :global(html[data-theme='light']) .rotulo-escuro,
+  :global(html[data-theme='dark']) .rotulo-claro {
+    display: none;
+  }
+
+  /* O topo do cordão fica acima da tela: a borda corta, sem precisar medir. */
+  .pendulo {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    width: 1.9rem;
+    height: calc(2rem + var(--queda));
+    margin-left: -0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+
+  .pendulo::before {
+    content: '';
+    flex: 1;
+    width: 1px;
+    background: var(--linha-forte);
+  }
+
+  .bulbo {
+    flex: none;
+    width: 1.9rem;
+    height: 2.5rem;
+    margin-top: -1px;
+    overflow: visible;
+    transition: filter 0.25s ease;
+  }
+
+  .alvo {
+    fill: transparent;
+  }
+
+  .anel {
+    fill: none;
+    stroke: var(--ambar);
+    stroke-width: 2.5;
+    opacity: 0;
+  }
+
+  .soquete {
+    fill: var(--linha-forte);
+  }
+
+  .vidro {
+    fill: var(--superficie);
+    stroke: var(--texto-suave);
+    stroke-width: 1.2;
+    transition:
+      fill 0.25s ease,
+      stroke 0.25s ease;
+  }
+
+  .filamento {
+    fill: none;
+    stroke: var(--linha-forte);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Acesa (tema claro). */
+  :global(html[data-theme='light']) .bulbo {
+    filter: drop-shadow(0 0 5px rgb(255 176 0 / 0.75)) drop-shadow(0 0 14px rgb(255 176 0 / 0.4));
+  }
+
+  :global(html[data-theme='light']) .vidro {
+    fill: #ffd75e;
+    stroke: #b57a00;
+  }
+
+  :global(html[data-theme='light']) .filamento {
+    stroke: #fff6d5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pendulo.balancando {
+      animation: balanco 0.9s ease-out;
+    }
+  }
+
+  @keyframes balanco {
+    15% {
+      transform: rotate(12deg);
+    }
+    35% {
+      transform: rotate(-8deg);
+    }
+    55% {
+      transform: rotate(5deg);
+    }
+    75% {
+      transform: rotate(-2.5deg);
+    }
+    90% {
+      transform: rotate(1deg);
+    }
+  }
+
+  /* Lanterna: movida só por transform (sem repintar a página). */
+  .lanterna {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 36rem;
+    height: 36rem;
+    margin: -18rem 0 0 -18rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 176 0 / 0.07), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-100vw, -100vh, 0);
+    transition: opacity 0.3s ease;
+    will-change: transform;
+  }
+
+  .lanterna.ligada {
+    opacity: 1;
+  }
+
+  :global(html[data-theme='light']) .lanterna {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .lanterna {
+      display: none;
+    }
+  }
+
+  /* Cabeçalho em 3 linhas: cordão curto, lâmpada inteira na primeira linha; alvo de 44 px. */
+  @media (max-width: 64rem) {
+    .lampada {
+      --queda: 2.7rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      /* 44 px de alvo sem deixar a linha do cabeçalho mais alta que o seletor de idioma. */
+      margin-block: -0.42rem;
+    }
+  }
+</style>

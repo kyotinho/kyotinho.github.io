@@ -20,6 +20,7 @@ export const it: Textos = {
   },
   hero: {
     titulo: 'Il blog di Kyoto',
+    imagemAlt: "Disegno in stile manga di Asa Mitaka, con lunghi capelli neri e frangia, che mastica con un pezzo di cibo in mano.",
     subtitulo: [
       { t: 'Di William, studente di ' },
       { t: 'Economia', a: 'economia' },
@@ -48,6 +49,17 @@ export const it: Textos = {
       'smanetto con l’homelab',
       'mi diverto',
     ],
+  },
+  natal: {
+    botao: "Modalità Natale",
+    comando: "natale --conto-alla-rovescia",
+    contagem: "mancano {tempo} a Natale",
+    feliz: "buon natale!",
+    dia: "g",
+  },
+  console: {
+    ola: "Ciao! Se hai aperto la console, andremo d'accordo.",
+    codigo: 'Il codice di questo blog è aperto:',
   },
   faixa: {
     rotulo: 'Indicatori della Banca centrale del Brasile',

@@ -61,7 +61,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
                 <time class="data" datetime={n.data.date.toISOString()}>
                   {formatarData(lang, n.data.date, 'curta')}
                 </time>
-                <a href={linkNota(n)} lang={n.data.idioma}>
+                <a class="seta-hover" href={linkNota(n)} lang={n.data.idioma}>
                   {n.data.title}
                 </a>
               </li>
@@ -301,6 +301,11 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     text-decoration-color: var(--ambar);
   }
 
+  /* contém o ">" da classe global .seta-hover (cai no respiro do bloco) */
+  .lista-recentes li {
+    position: relative;
+  }
+
   .nada {
     margin: 0;
     font-style: italic;
@@ -365,6 +370,16 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
 
   .arvore li:last-child::before {
     content: '└─';
+  }
+
+  /* No hover/foco o ramo vira seta: ├> / └> (mesma largura em mono). */
+  .arvore li:has(a:is(:hover, :focus-visible))::before {
+    content: '├>';
+    color: var(--ambar);
+  }
+
+  .arvore li:last-child:has(a:is(:hover, :focus-visible))::before {
+    content: '└>';
   }
 
   .arvore a {
