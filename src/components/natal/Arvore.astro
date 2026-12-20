@@ -32,23 +32,23 @@ for (const [ini, linhas] of camadas) {
     grade.push(linha);
   }
 }
-// Base: tronco livre no meio, presentes dos lados e, à direita, cookies com leite.
+// Base: tronco livre no meio, presentes dos lados e, à direita, um prato de cookies.
 // Tudo termina na mesma última linha, que encosta na linha do rodapé.
 const base = [
-  ['...........TTT...........', '............'],
-  ['..cRc......TTT......kBk..', '.........gg.'],
-  ['.RRWRR.....TTT.....BBWBB.', '........gMMg'],
-  ['.RRWRR.pW..TTT..yy.BBWBB.', '..CCC...gMMg'],
-  ['.WWWWW.pp..TTT..yW.WWWWW.', '.ChCCCC.gMMg'],
-  ['.RRWRR.pp..TTT..yy.BBWBB.', 'CCCChCCCgMMg'],
-  ['.RRWRR.pp..TTT..yy.BBWBB.', 'PPPPPPPP.gg.'],
+  ['...........TTT...........', '........'],
+  ['..cRc......TTT......kBk..', '........'],
+  ['.RRWRR.....TTT.....BBWBB.', '........'],
+  ['.RRWRR.pW..TTT..yy.BBWBB.', '..CCC...'],
+  ['.WWWWW.pp..TTT..yW.WWWWW.', '.ChCCCC.'],
+  ['.RRWRR.pp..TTT..yy.BBWBB.', 'CCCChCCC'],
+  ['.RRWRR.pp..TTT..yy.BBWBB.', 'PPPPPPPP'],
 ];
 for (const [arv, cookies] of base) grade.push([...arv, '.', ...cookies]);
 
 const paleta = {
   Y: '#ffd84a', d: '#1d5c33', G: '#2a8a4b', H: '#33a058', l: '#f3d27a',
   r: '#ff4d4d', a: '#ffb648', b: '#5aa8ff', p: '#d48cff',
-  T: '#7a4a28', C: '#c8873e', h: '#5a3418', P: '#dfe6ee', M: '#ffffff', g: '#a9b4c2', R: '#d63b3b', W: '#f3efe6', B: '#3d7be0', c: '#ff8a80', k: '#9cc7ff', y: '#e8b52e',
+  T: '#7a4a28', C: '#c8873e', h: '#5a3418', P: '#dfe6ee', R: '#d63b3b', W: '#f3efe6', B: '#3d7be0', c: '#ff8a80', k: '#9cc7ff', y: '#e8b52e',
 };
 const svg = svgPixel(grade.map((l) => l.join('')), paleta, 4, { r: 'enfeite', a: 'enfeite', b: 'enfeite', p: 'enfeite', Y: 'estrela' });
 ---
