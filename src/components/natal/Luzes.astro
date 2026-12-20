@@ -1,0 +1,77 @@
+---
+// Fio de luzes coloridas logo abaixo da linha do cabeçalho. Só aparece com
+// html[data-estacao="natal"]; decorativo (não lido por leitor de tela nem clicável).
+import { svgLuzes } from '../../lib/natal';
+const svg = svgLuzes(2560);
+---
+
+<div class="luzes" aria-hidden="true" set:html={svg} />
+
+<style>
+  .luzes {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 40px;
+    margin-top: -1px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  :global(html[data-estacao='natal']) .luzes {
+    display: block;
+  }
+
+  .luzes :global(svg) {
+    display: block;
+  }
+
+  .luzes :global(.fio) {
+    stroke: #2b2a26;
+  }
+
+  .luzes :global(.soquete) {
+    fill: #1d2a1f;
+  }
+
+  .luzes :global(.halo) {
+    opacity: 0.5;
+  }
+
+  :global(html[data-theme='light']) .luzes :global(.fio) {
+    stroke: #4a4740;
+  }
+
+  :global(html[data-theme='light']) .luzes :global(.soquete) {
+    fill: #2c3a2e;
+  }
+
+  :global(html[data-theme='light']) .luzes :global(.halo) {
+    opacity: 0.28;
+  }
+
+  /* Piscam devagar, cada uma no seu tempo. Paradas com movimento reduzido. */
+  @media (prefers-reduced-motion: no-preference) {
+    .luzes :global(.lampada) {
+      animation: piscar 3.1s ease-in-out infinite alternate;
+      animation-delay: calc(var(--i) * -0.37s);
+    }
+
+    .luzes :global(.lampada:nth-child(3n)) {
+      animation-duration: 2.4s;
+    }
+
+    .luzes :global(.lampada:nth-child(4n)) {
+      animation-duration: 4s;
+    }
+  }
+
+  @keyframes piscar {
+    to {
+      opacity: 0.55;
+    }
+  }
+</style>
