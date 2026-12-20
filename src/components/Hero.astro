@@ -7,37 +7,15 @@ const frases = t.hero.frases;
 ---
 
 <section class="hero recipiente">
-  <div class="hero-texto">
-    <p class="prompt">
-      <span class="usuario">sudo@kyotinho</span><span class="sep">:</span><span class="dir">~</span><span class="cifrao">$</span>{' '}
-      <span class="sr">{frases.join('; ')}</span>
-      <span class="digitando" aria-hidden="true" data-digitando data-frases={JSON.stringify(frases)}>{frases[0]}</span><span class="cursor" aria-hidden="true"></span>
-    </p>
-    <p class="contagem" data-contagem data-modelo={t.natal.contagem} data-dia={t.natal.dia}>
-      <span class="usuario">sudo@kyotinho</span><span class="sep">:</span><span class="dir">~</span><span class="cifrao">$</span> {t.natal.comando}<br />
-      <span class="saida" aria-hidden="true">&gt;</span>
-      <!-- Os dois textos já saem do build com o tamanho final; html.pos-natal (no <head>) escolhe qual aparece. -->
-      <span class="valor"><span class="contando" data-contagem-valor>{t.natal.contagem.replace('{tempo}', `00${t.natal.dia} 00:00:00`)}</span><span class="feliz">{t.natal.feliz}</span></span>
-    </p>
-    <h1 class="manchete">{t.hero.titulo}</h1>
-    <p class="linha-fina">
-      {t.hero.subtitulo.map((p) => (p.a ? <a href={url(lang, `/assuntos/${p.a}/`)}>{p.t}</a> : p.t))}
-    </p>
-  </div>
-  <figure class="hero-arte" data-arte>
-    <div class="arte-camada" data-parallax style="--arte: url(/img/asa.webp)">
-      <img
-        src="/img/asa-440.webp"
-        srcset="/img/asa-440.webp 440w, /img/asa.webp 872w"
-        sizes="26rem"
-        width="872"
-        height="872"
-        alt={t.hero.imagemAlt}
-        decoding="async"
-        loading="lazy"
-      />
-    </div>
-  </figure>
+  <p class="prompt">
+    <span class="usuario">sudo@kyotinho</span><span class="sep">:</span><span class="dir">~</span><span class="cifrao">$</span>{' '}
+    <span class="sr">{frases.join('; ')}</span>
+    <span class="digitando" aria-hidden="true" data-digitando data-frases={JSON.stringify(frases)}>{frases[0]}</span><span class="cursor" aria-hidden="true"></span>
+  </p>
+  <h1 class="manchete">{t.hero.titulo}</h1>
+  <p class="linha-fina">
+    {t.hero.subtitulo.map((p) => (p.a ? <a href={url(lang, `/assuntos/${p.a}/`)}>{p.t}</a> : p.t))}
+  </p>
 </section>
 
 <script>
@@ -79,56 +57,6 @@ const frases = t.hero.frases;
         await espera(2400);
       }
     })();
-  }
-</script>
-
-<script>
-  // Parallax leve da ilustração: só com mouse e para quem aceita movimento.
-  const camada = document.querySelector<HTMLElement>('[data-parallax]');
-  const hero = camada?.closest<HTMLElement>('.hero');
-  const podeMover =
-    window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (camada && hero && podeMover) {
-    let quadro = 0;
-    let px = 0;
-    let py = 0;
-    const aplicar = () => {
-      quadro = 0;
-      camada.style.setProperty('--px', px.toFixed(3));
-      camada.style.setProperty('--py', py.toFixed(3));
-    };
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-      py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      if (!quadro) quadro = requestAnimationFrame(aplicar);
-    });
-    hero.addEventListener('pointerleave', () => {
-      px = 0;
-      py = 0;
-      if (!quadro) quadro = requestAnimationFrame(aplicar);
-    });
-  }
-</script>
-
-<script>
-  // Contagem do modo Natal (só aparece com html.natal, marcado no <head>).
-  import { faltaParaNatal, formatarTempo } from '../lib/natal';
-
-  const caixa = document.querySelector<HTMLElement>('[data-contagem]');
-  const valor = caixa?.querySelector<HTMLElement>('[data-contagem-valor]');
-  if (caixa && valor && document.documentElement.classList.contains('temporada')) {
-    const { modelo = '', dia = 'd' } = caixa.dataset;
-    const atualizar = () => {
-      if (!document.documentElement.classList.contains('natal')) return;
-      const falta = faltaParaNatal(new Date());
-      if (falta) valor.textContent = modelo.replace('{tempo}', formatarTempo(falta, dia));
-      else document.documentElement.classList.add('pos-natal'); // virou 25/dez com a página aberta
-    };
-    atualizar();
-    setInterval(atualizar, 1000);
-    window.addEventListener('natal-mudou', atualizar);
   }
 </script>
 
@@ -186,165 +114,5 @@ const frases = t.hero.frases;
 
   .linha-fina a:hover {
     color: var(--ambar);
-  }
-  /* Contagem do Natal: linha de terminal abaixo do prompt. */
-  .contagem {
-    display: none;
-    margin: -1rem 0 1.75rem;
-    font-family: var(--mono);
-    font-size: clamp(0.875rem, 1.6vw, 1rem);
-    color: var(--texto);
-    overflow-wrap: anywhere;
-  }
-
-  :global(html.natal) .contagem {
-    display: block;
-  }
-
-  .saida {
-    color: var(--ambar);
-  }
-
-  .feliz,
-  :global(html.pos-natal) .contando {
-    display: none;
-  }
-
-  :global(html.pos-natal) .feliz {
-    display: inline;
-  }
-
-  /* ---------------------------------------------------------------
-     Ilustração. O blend fica na <figure> (a raiz do grupo): o
-     transform do parallax e a opacidade isolam os filhos, e um blend
-     no <img> mostraria o fundo preto da imagem invertida.
-     --------------------------------------------------------------- */
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-  }
-
-  /* Só aparece com espaço para a coluna ao lado do título; no celular some
-     (com loading="lazy", a imagem escondida nem é baixada). */
-  .hero-arte {
-    display: none;
-    margin: 0;
-    mix-blend-mode: multiply;
-  }
-
-  :global(html[data-theme='dark']) .hero-arte {
-    mix-blend-mode: screen;
-  }
-
-  .arte-camada {
-    position: relative;
-    transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px), 0);
-    transition: transform 0.4s ease-out;
-  }
-
-  .arte-camada img,
-  .arte-camada::after {
-    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  }
-
-  .arte-camada img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Escuro: o cabelo preto vira massa branca; escurece e esquenta para não brilhar mais que o título. */
-  :global(html[data-theme='dark']) .arte-camada img {
-    filter: invert(1) brightness(0.85) sepia(0.2);
-  }
-
-  /* Cópia âmbar usada só no glitch. */
-  .arte-camada::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--arte) center / cover no-repeat;
-    filter: sepia(1) saturate(4);
-    mix-blend-mode: multiply;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  :global(html[data-theme='dark']) .arte-camada::after {
-    filter: invert(1) sepia(1) saturate(4) hue-rotate(-10deg);
-    mix-blend-mode: screen;
-  }
-
-  @media (min-width: 56rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr) clamp(18rem, 30vw, 26rem);
-      align-items: center;
-    }
-
-    .hero-arte {
-      display: block;
-      width: 100%;
-    }
-
-    /* Coluna mais estreita: frases longas quebram em 2 linhas; reservar as 2 evita o título pular. */
-    .prompt {
-      min-height: 3.2em;
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .hero-arte:hover .arte-camada::after {
-      animation: glitch-copia 0.42s steps(1, end) 1;
-    }
-
-    .hero-arte:hover .arte-camada img {
-      animation: glitch-tremor 0.42s steps(1, end) 1;
-    }
-  }
-
-  @keyframes glitch-copia {
-    0% {
-      opacity: 0.7;
-      clip-path: inset(12% 0 70% 0);
-      transform: translateX(-5px);
-    }
-    20% {
-      clip-path: inset(48% 0 34% 0);
-      transform: translateX(4px);
-    }
-    40% {
-      clip-path: inset(72% 0 10% 0);
-      transform: translateX(-3px);
-    }
-    60% {
-      clip-path: inset(30% 0 52% 0);
-      transform: translateX(5px);
-    }
-    80% {
-      clip-path: inset(60% 0 22% 0);
-      transform: translateX(-2px);
-    }
-    100% {
-      opacity: 0;
-      clip-path: inset(0);
-      transform: none;
-    }
-  }
-
-  @keyframes glitch-tremor {
-    0%,
-    40% {
-      transform: translateX(2px);
-    }
-    20%,
-    60% {
-      transform: translateX(-2px);
-    }
-    80%,
-    100% {
-      transform: none;
-    }
   }
 </style>

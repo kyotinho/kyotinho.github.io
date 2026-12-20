@@ -20,7 +20,6 @@ export const zh: Textos = {
   },
   hero: {
     titulo: 'Kyoto 的博客',
-    imagemAlt: "漫画风格的三鹰朝（Asa Mitaka）插画：黑色长发、留着刘海，手里拿着食物，正在咀嚼。",
     subtitulo: [
       { t: '作者 William，在读' },
       { t: '经济学', a: 'economia' },
@@ -49,17 +48,6 @@ export const zh: Textos = {
       '折腾家庭实验室',
       '享受乐趣',
     ],
-  },
-  natal: {
-    botao: "圣诞模式",
-    comando: "christmas --countdown",
-    contagem: "距圣诞节还有 {tempo}",
-    feliz: "圣诞快乐！",
-    dia: "天",
-  },
-  console: {
-    ola: '你好！既然你打开了控制台，我们应该会很合得来。',
-    codigo: '本博客的代码是公开的：',
   },
   faixa: {
     rotulo: '巴西央行指标',

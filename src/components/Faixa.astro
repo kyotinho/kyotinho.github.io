@@ -14,8 +14,8 @@ const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 const num = (v: number, casas: number) =>
   v.toLocaleString(LOCALE[lang], { minimumFractionDigits: casas, maximumFractionDigits: casas });
-const sufixo = (i: Indicador) => (i.unidade === 'aa' ? `% ${t.faixa.aa}` : i.unidade === 'pct' ? '%' : '');
-const valor = (i: Indicador) => num(i.valor, i.casas) + sufixo(i);
+const valor = (i: Indicador) =>
+  num(i.valor, i.casas) + (i.unidade === 'aa' ? `% ${t.faixa.aa}` : i.unidade === 'pct' ? '%' : '');
 const variacao = (i: Indicador) =>
   i.variacao === null ? null : num(i.variacao, 2) + (i.tipo === 'cambio' ? '%' : ` ${t.faixa.pp}`);
 const ind = await getIndicadoresDoBuild();
@@ -25,11 +25,7 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
 
 {
   modo && (
-    <section
-      class="faixa"
-      aria-label={modo === 'bcb' ? t.faixa.rotulo : t.faixa.ultimas}
-      data-locale={modo === 'bcb' ? LOCALE[lang] : undefined}
-    >
+    <section class="faixa" aria-label={modo === 'bcb' ? t.faixa.rotulo : t.faixa.ultimas}>
       <div class="janela">
         <div class="trilho" style={`--duracao: ${modo === 'bcb' ? 45 : Math.max(30, manchetes.length * 9)}s`}>
           {[false, true].map((copia) => (
@@ -38,13 +34,7 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
                 ind!.itens.map((i) => (
                   <li>
                     <span class="codigo">{i.rotulo}</span>
-                    <span
-                      class="valor"
-                      data-alvo={i.valor}
-                      data-casas={i.casas}
-                      data-sufixo={sufixo(i)}
-                      data-final={valor(i)}
-                    >{valor(i)}</span>
+                    <span class="valor">{valor(i)}</span>
                     {variacao(i) && (
                       <span class={`var ${i.direcao}`}>
                         <span aria-hidden="true">{setas[i.direcao]}</span>
@@ -74,50 +64,6 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
     </section>
   )
 }
-
-<script>
-  // Os números da faixa sobem de zero até o valor uma vez, quando a faixa aparece.
-  // Sem JS ou com menos movimento, fica o valor do build.
-  const faixa = document.querySelector<HTMLElement>('.faixa[data-locale]');
-  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (faixa && !semMovimento && 'IntersectionObserver' in window) {
-    const valores = [...faixa.querySelectorAll<HTMLElement>('.valor[data-alvo]')];
-    const locale = faixa.dataset.locale;
-    const pintar = (k: number) => {
-      for (const v of valores) {
-        const casas = Number(v.dataset.casas);
-        const n = Number(v.dataset.alvo) * k;
-        v.textContent =
-          n.toLocaleString(locale, { minimumFractionDigits: casas, maximumFractionDigits: casas }) + v.dataset.sufixo;
-      }
-    };
-    const DURACAO = 700;
-    const obs = new IntersectionObserver((entradas) => {
-      if (!entradas.some((e) => e.isIntersecting)) return;
-      obs.disconnect();
-      // Trava a largura no valor final só enquanto conta (medida agora, com a fonte já em uso),
-      // para o letreiro não tremer.
-      for (const v of valores) v.style.minWidth = `${v.getBoundingClientRect().width}px`;
-      pintar(0);
-      const inicio = performance.now();
-      const passo = (agora: number) => {
-        // O primeiro quadro pode ter carimbo anterior a `inicio`: sem o piso, pintaria um valor negativo.
-        const x = Math.min(1, Math.max(0, (agora - inicio) / DURACAO));
-        if (x < 1) {
-          pintar(1 - (1 - x) ** 3);
-          requestAnimationFrame(passo);
-        } else {
-          for (const v of valores) {
-            v.textContent = v.dataset.final ?? v.textContent;
-            v.style.minWidth = '';
-          }
-        }
-      };
-      requestAnimationFrame(passo);
-    });
-    obs.observe(faixa);
-  }
-</script>
 
 <style>
   .faixa {
@@ -176,7 +122,6 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
   .valor {
     color: var(--texto);
     font-weight: 600;
-    text-align: right; /* a largura fica travada no valor final enquanto conta */
   }
 
   .var.sobe {

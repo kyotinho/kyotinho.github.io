@@ -40,7 +40,7 @@ const nomeAssunto = (n: string) => t.assuntos[n as keyof typeof t.assuntos]?.nom
                   {formatarData(lang, n.data.date, 'diaMes')}
                 </time>
                 <div class="corpo">
-                  <a class="titulo seta-hover" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
+                  <a class="titulo" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
                     {n.data.title}
                   </a>
                   <p class="resumo" lang={n.data.idioma}>
@@ -141,11 +141,6 @@ const nomeAssunto = (n: string) => t.assuntos[n as keyof typeof t.assuntos]?.nom
   .titulo:hover {
     text-decoration: underline;
     text-decoration-color: var(--ambar);
-  }
-
-  /* contém o ">" da classe global .seta-hover */
-  .corpo {
-    position: relative;
   }
 
   .resumo {

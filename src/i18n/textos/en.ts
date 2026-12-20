@@ -20,7 +20,6 @@ export const en: Textos = {
   },
   hero: {
     titulo: "Kyoto's Blog",
-    imagemAlt: "Manga-style drawing of Asa Mitaka, with long black hair and bangs, chewing with a piece of food in her hand.",
     subtitulo: [
       { t: 'By William, a student of ' },
       { t: 'Economics', a: 'economia' },
@@ -49,17 +48,6 @@ export const en: Textos = {
       'tinkering with the homelab',
       'having fun',
     ],
-  },
-  natal: {
-    botao: "Christmas mode",
-    comando: "christmas --countdown",
-    contagem: "{tempo} until Christmas",
-    feliz: "merry christmas!",
-    dia: "d",
-  },
-  console: {
-    ola: "Hi! If you opened the console, we'll get along just fine.",
-    codigo: "This blog's code is open:",
   },
   faixa: {
     rotulo: 'Central Bank of Brazil indicators',

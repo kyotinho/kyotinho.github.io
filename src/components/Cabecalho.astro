@@ -1,8 +1,6 @@
 ---
 import { IDIOMAS, NOME_IDIOMA, idiomaDe, semIdioma, textos, url } from '../i18n';
 import { REDES, ICONE_INICIO } from '../data/redes';
-import Lampada from './Lampada.astro';
-import Natal from './Natal.astro';
 
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
@@ -60,8 +58,11 @@ const itens = [
         </ul>
       </details>
 
-      <Natal />
-      <Lampada />
+      <!-- Mostra o tema para o qual o clique leva: no escuro aparece "claro", no claro aparece "escuro". -->
+      <button type="button" class="tema" data-botao-tema>
+        <span class="no-escuro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.claro}</span>
+        <span class="no-claro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.escuro}</span>
+      </button>
     </div>
   </div>
 </header>
@@ -101,7 +102,6 @@ const itens = [
 
 <style>
   .topo {
-    position: relative;
     border-bottom: 1px solid var(--linha);
     font-family: var(--mono);
     font-size: 0.8125rem;
@@ -150,7 +150,6 @@ const itens = [
 
   .menu a[aria-current='page']::before {
     content: '>';
-    content: '>' / '';
     margin-right: 0.35em;
     color: var(--ambar);
   }
@@ -185,10 +184,7 @@ const itens = [
     fill: currentColor;
   }
 
-  /* Acima das luzes do modo Natal (o anel de foco não fica coberto). */
   .controles {
-    position: relative;
-    z-index: 1;
     grid-area: controles;
     display: flex;
     align-items: center;
@@ -256,6 +252,29 @@ const itens = [
   .cod {
     width: 1.4rem;
     color: var(--texto-suave);
+  }
+
+  /* Tema */
+  .tema {
+    padding: 0.25rem 0.6rem;
+    font: inherit;
+    color: var(--texto);
+    background: none;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tema:hover {
+    color: var(--sobre-ambar);
+    background: var(--ambar);
+    border-color: var(--ambar);
+  }
+
+  :global(html[data-theme='light']) .no-escuro,
+  :global(html[data-theme='dark']) .no-claro {
+    display: none;
   }
 
   @media (max-width: 64rem) {

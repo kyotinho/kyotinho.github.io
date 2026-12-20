@@ -68,18 +68,6 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
   sistema.addEventListener('change', function () {
     if (!temaSalvo()) { aplicar(); window.dispatchEvent(new CustomEvent('tema-mudou')); }
   });
-  // Modo Natal (mesmas regras de src/lib/natal.ts): marca antes da primeira pintura,
-  // para a contagem do hero não empurrar a página depois.
-  try {
-    var hoje = new Date(), mes = hoje.getMonth();
-    if (mes === 11 || (mes === 0 && hoje.getDate() <= 6)) {
-      raiz.classList.add('temporada');
-      if (mes === 0 || hoje.getDate() >= 25) raiz.classList.add('pos-natal');
-      var ano = mes === 0 ? hoje.getFullYear() - 1 : hoje.getFullYear();
-      var escolha = /^(\\d{4}):(on|off)$/.exec(localStorage.getItem('natal') || '');
-      if (!(escolha && +escolha[1] === ano && escolha[2] === 'off')) raiz.classList.add('natal');
-    }
-  } catch (e) {}
   raiz.classList.add('js');
 })();
 `} />

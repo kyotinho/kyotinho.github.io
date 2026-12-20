@@ -17,14 +17,14 @@ const ultimas = (await getNotas()).slice(0, 5);
     <p>{t.acompanhar.intro}</p>
   </div>
 
-  <div class="feed" data-revelar>
+  <div class="feed">
     <span class="rotulo">RSS</span>
     <code class="endereco" data-feed>{feed}</code>
     <button type="button" class="copiar" data-copiar data-copiado={t.acompanhar.copiado}>{t.acompanhar.copiar}</button>
   </div>
 
   <h2 class="subtitulo">{t.acompanhar.redes}</h2>
-  <ul class="redes" data-revelar style="--atraso: 80ms">
+  <ul class="redes">
     {
       REDES.map((r) => (
         <li>
@@ -43,7 +43,7 @@ const ultimas = (await getNotas()).slice(0, 5);
     ultimas.length > 0 && (
       <>
         <h2 class="subtitulo">{t.acompanhar.ultimas}</h2>
-        <ul class="ultimas" data-revelar style="--atraso: 120ms">
+        <ul class="ultimas">
           {ultimas.map((n) => (
             <li>
               <time datetime={n.data.date.toISOString()}>{formatarData(lang, n.data.date, 'curta')}</time>
