@@ -43,3 +43,12 @@ aria-label, contraste), claro/escuro, celular, textos novos nos 7 idiomas.
 ## Fica para quem constrói
 Desenho final dos sprites (Papai Noel, presentes) com mais capricho que na prévia;
 densidade e velocidade da neve; tons exatos das lâmpadas no tema claro.
+
+## Adendo: chapéu que derrete (pedido de 20/12)
+Na primeira vez que o mouse passa sobre o traço da Asa, o chapéu derrete em tinta
+vermelha que escorre do topo; por onde a tinta passa, o traço fica com a cor do
+gorro (vermelho; olhos mantêm a cor). Dura ~1,6 s. **Fica assim até recarregar**
+(decisão do usuário); o chapéu não volta. Depois disso as partículas funcionam
+normalmente sobre a versão vermelha. Só com mouse e sem movimento reduzido (mesma
+regra das partículas). Versões vermelhas da arte são imagens estáticas
+(`asa-mitaka-vermelha.webp`, `asa-mitaka-escuro-vermelha.webp`); a animação é canvas.
