@@ -47,8 +47,8 @@ const t = textos(lang);
   /* ------------------------------------------------------------------
      Partículas: a arte (fundo transparente) vira uma grade de pontos.
      Só reage com o cursor EM CIMA do traço (pixel visível), não no
-     quadrado em volta. Os pontos perto do cursor se soltam, ficam âmbar
-     e fogem; sem o cursor, voltam por mola. Enquanto nenhum ponto está
+     quadrado em volta. Os pontos perto do cursor se soltam com a cor do
+     próprio pixel e fogem; sem o cursor, voltam por mola. Enquanto nenhum ponto está
      fora do lugar, aparece a imagem nítida e o canvas fica vazio.
      ------------------------------------------------------------------ */
   const foto = document.querySelector<HTMLElement>('[data-eu-foto] .moldura');
@@ -65,18 +65,9 @@ const t = textos(lang);
     let alfa: Uint8Array = new Uint8Array(0);
     let mouse: [number, number] | null = null;
     let rodando = false;
-    let ambar = [255, 176, 0];
 
     // A imagem que o tema está mostrando agora.
     const visivel = () => imgs.find((i) => getComputedStyle(i).display !== 'none') ?? imgs[0];
-
-    const lerAmbar = () => {
-      // O navegador normaliza a cor da variável; um canvas 1×1 devolve os números.
-      const c = document.createElement('canvas').getContext('2d')!;
-      c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ambar').trim() || '#ffb000';
-      c.fillRect(0, 0, 1, 1);
-      ambar = [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-    };
 
     const montar = (img: HTMLImageElement) => {
       const L = Math.round(foto.getBoundingClientRect().width);
@@ -145,9 +136,8 @@ const t = textos(lang);
         for (const p of soltos) g.clearRect(p.hx, p.hy, passo, passo);
         for (const p of soltos) {
           const fora = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
-          const k = Math.min(1, fora * 1.4);
-          const al = p.a + (1 - p.a) * k;
-          g.fillStyle = `rgba(${(p.r + (ambar[0] - p.r) * k) | 0},${(p.g + (ambar[1] - p.g) * k) | 0},${(p.b + (ambar[2] - p.b) * k) | 0},${al.toFixed(2)})`;
+          // Cada fragmento leva a cor do pixel de onde saiu.
+          g.fillStyle = `rgba(${p.r},${p.g},${p.b},${p.a.toFixed(2)})`;
           const tam = 3.1 - fora * 1.2;
           g.fillRect(p.x, p.y, tam, tam);
         }
@@ -167,7 +157,6 @@ const t = textos(lang);
       mouse = sobreArte(x, y) ? [x, y] : null;
       if (mouse && !rodando) {
         rodando = true;
-        lerAmbar();
         requestAnimationFrame(quadro);
       }
     });
