@@ -250,3 +250,15 @@ pre.astro-code {
 html[lang^='zh'] {
   font-synthesis-style: none;
 }
+
+/* Troca de página: um crossfade curto entre documentos (navegadores sem suporte só navegam). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+}

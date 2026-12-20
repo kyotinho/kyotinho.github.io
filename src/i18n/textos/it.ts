@@ -57,6 +57,10 @@ export const it: Textos = {
     feliz: "buon natale!",
     dia: "g",
   },
+  console: {
+    ola: "Ciao! Se hai aperto la console, andremo d'accordo.",
+    codigo: 'Il codice di questo blog è aperto:',
+  },
   faixa: {
     rotulo: 'Indicatori della Banca centrale del Brasile',
     fonte: 'Banca centrale del Brasile',

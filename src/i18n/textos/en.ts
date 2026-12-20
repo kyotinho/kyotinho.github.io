@@ -57,6 +57,10 @@ export const en: Textos = {
     feliz: "merry christmas!",
     dia: "d",
   },
+  console: {
+    ola: "Hi! If you opened the console, we'll get along just fine.",
+    codigo: "This blog's code is open:",
+  },
   faixa: {
     rotulo: 'Central Bank of Brazil indicators',
     fonte: 'Central Bank of Brazil',

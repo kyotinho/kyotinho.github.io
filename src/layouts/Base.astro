@@ -3,11 +3,13 @@ import BaseHead from '../components/BaseHead.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import { LOCALE, idiomaDe, textos } from '../i18n';
+import { GISCUS } from '../config';
 
 type Props = import('../components/BaseHead.astro').Props;
 const props = Astro.props;
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
+const recado = { ola: t.console.ola, codigo: t.console.codigo, repo: `https://github.com/${GISCUS.repo}` };
 ---
 
 <!doctype html>
@@ -49,6 +51,15 @@ const t = textos(lang);
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
       }
+    </script>
+
+    <!-- Recado para quem abre o DevTools. -->
+    <script is:inline define:vars={recado}>
+      console.log(
+        '%c┌─────────────────┐\n│ $ cd ~/kyotinho │\n└─────────────────┘%c\n\n' + ola + '\n' + codigo + ' ' + repo,
+        'color:#e0a000;font-family:monospace;font-weight:600',
+        '',
+      );
     </script>
 
     <style>

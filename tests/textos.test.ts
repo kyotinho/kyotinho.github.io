@@ -35,3 +35,12 @@ test('alt da imagem do hero existe em todos', () => {
     assert.ok(alt.trim().length > 20, `${lang}: alt ausente ou curto`);
   }
 });
+
+test('recado do console existe em todos', () => {
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const c = (x as { console?: { ola?: string; codigo?: string } }).console;
+    assert.ok((c?.ola ?? '').trim().length > 5, `${lang}: console.ola ausente`);
+    assert.ok((c?.codigo ?? '').trim().length > 5, `${lang}: console.codigo ausente`);
+  }
+  assert.notEqual(en.console.ola, pt.console.ola);
+});

@@ -62,6 +62,10 @@ export const pt = {
     feliz: "feliz natal!",
     dia: "d",
   },
+  console: {
+    ola: 'Olá! Se você abriu o console, a gente vai se dar bem.',
+    codigo: 'O código deste blog é aberto:',
+  },
   faixa: {
     rotulo: 'Indicadores do Banco Central',
     fonte: 'Banco Central do Brasil',

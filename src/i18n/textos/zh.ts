@@ -57,6 +57,10 @@ export const zh: Textos = {
     feliz: "圣诞快乐！",
     dia: "天",
   },
+  console: {
+    ola: '你好！既然你打开了控制台，我们应该会很合得来。',
+    codigo: '本博客的代码是公开的：',
+  },
   faixa: {
     rotulo: '巴西央行指标',
     fonte: '巴西中央银行',

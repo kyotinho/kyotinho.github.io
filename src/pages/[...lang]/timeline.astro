@@ -143,6 +143,36 @@ const nomeAssunto = (n: string) => t.assuntos[n as keyof typeof t.assuntos]?.nom
     text-decoration-color: var(--ambar);
   }
 
+  /* Mesmo ">" do item ativo do menu, fora do fluxo para o título não andar. */
+  .corpo {
+    position: relative;
+  }
+
+  .titulo::before {
+    content: '>';
+    position: absolute;
+    left: -0.95em;
+    font-family: var(--mono);
+    font-size: 0.8em;
+    line-height: 1.6;
+    color: var(--ambar);
+    opacity: 0;
+    transform: translateX(-0.3em);
+    transition: opacity 0.15s, transform 0.15s;
+    pointer-events: none;
+  }
+
+  .titulo:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titulo::before {
+      transition: none;
+    }
+  }
+
   .resumo {
     margin: 0.25rem 0 0;
     font-size: 1.0625rem;

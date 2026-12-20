@@ -301,6 +301,36 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     text-decoration-color: var(--ambar);
   }
 
+  /* ">" âmbar no hover/foco, fora do fluxo (cai no respiro do bloco). */
+  .lista-recentes li {
+    position: relative;
+  }
+
+  .lista-recentes a::before {
+    content: '>';
+    position: absolute;
+    left: -0.95em;
+    font-family: var(--mono);
+    font-size: 0.8em;
+    line-height: 1.6;
+    color: var(--ambar);
+    opacity: 0;
+    transform: translateX(-0.3em);
+    transition: opacity 0.15s, transform 0.15s;
+    pointer-events: none;
+  }
+
+  .lista-recentes a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lista-recentes a::before {
+      transition: none;
+    }
+  }
+
   .nada {
     margin: 0;
     font-style: italic;
@@ -365,6 +395,16 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
 
   .arvore li:last-child::before {
     content: '└─';
+  }
+
+  /* No hover/foco o ramo vira seta: ├> / └> (mesma largura em mono). */
+  .arvore li:has(a:is(:hover, :focus-visible))::before {
+    content: '├>';
+    color: var(--ambar);
+  }
+
+  .arvore li:last-child:has(a:is(:hover, :focus-visible))::before {
+    content: '└>';
   }
 
   .arvore a {

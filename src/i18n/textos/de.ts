@@ -57,6 +57,10 @@ export const de: Textos = {
     feliz: "frohe weihnachten!",
     dia: "d",
   },
+  console: {
+    ola: 'Hallo! Wer die Konsole öffnet, ist hier genau richtig.',
+    codigo: 'Der Code dieses Blogs ist offen:',
+  },
   faixa: {
     rotulo: 'Kennzahlen der brasilianischen Zentralbank',
     fonte: 'Brasilianische Zentralbank',
