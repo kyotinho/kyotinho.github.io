@@ -1,5 +1,6 @@
 ---
 import { idiomaDe, textos, url } from '../i18n';
+import Eu from './Eu.astro';
 
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
@@ -7,6 +8,7 @@ const frases = t.hero.frases;
 ---
 
 <section class="hero recipiente">
+  <div class="hero-texto">
   <p class="prompt">
     <span class="usuario">sudo@kyotinho</span><span class="sep">:</span><span class="dir">~</span><span class="cifrao">$</span>{' '}
     <span class="sr">{frases.join('; ')}</span>
@@ -16,6 +18,8 @@ const frases = t.hero.frases;
   <p class="linha-fina">
     {t.hero.subtitulo.map((p) => (p.a ? <a href={url(lang, `/assuntos/${p.a}/`)}>{p.t}</a> : p.t))}
   </p>
+  </div>
+  <Eu />
 </section>
 
 <script>
@@ -62,8 +66,32 @@ const frases = t.hero.frases;
 
 <style>
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
     padding-top: clamp(3rem, 9vw, 6.5rem);
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  /* Foto e música numa coluna à direita do título. */
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) clamp(15rem, 22vw, 17.5rem);
+      /* Topo alinhado: com centro, quando a coluna da foto é a mais alta, a frase digitada mexeria no título. */
+      align-items: start;
+    }
+
+    /* Coluna mais estreita: frases longas quebram em 2 linhas; reservar as 2 evita o título pular. */
+    .hero .prompt {
+      min-height: 3.2em;
+    }
+  }
+
+  /* Coluna de texto ainda mais estreita: as frases mais longas (fr, de) chegam a 3 linhas. */
+  @media (min-width: 56rem) and (max-width: 72rem) {
+    .hero .prompt {
+      min-height: 4.8em;
+    }
   }
 
   .prompt {

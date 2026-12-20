@@ -221,3 +221,10 @@ pre.astro-code {
 html[lang^='zh'] {
   font-synthesis-style: none;
 }
+
+/* Troca de tema: o círculo é animado pelo script do cabeçalho; aqui só se desliga o crossfade padrão. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

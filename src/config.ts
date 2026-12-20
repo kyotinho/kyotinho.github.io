@@ -7,6 +7,14 @@ export const SITE = {
   readme: 'https://github.com/kyotinho/kyotinho',
 };
 
+// Widget de música no hero. A chave é a de leitura do Last.fm (last.fm/api): pode ficar no site.
+// Sem chave, o widget mostra só o link do Spotify.
+export const MUSICA = {
+  lastfmUsuario: 'BUZUCA1337',
+  lastfmChave: '',
+  spotify: 'https://open.spotify.com/user/buzucaxd',
+};
+
 // Assuntos possíveis de uma nota (campo `assunto`), na ordem em que aparecem.
 // O nome é a chave usada nas notas; os nomes traduzidos ficam nos textos de cada idioma.
 export const ASSUNTOS = [

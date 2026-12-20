@@ -18,6 +18,13 @@ export const en: Textos = {
     redes: 'Links',
     inicio: 'Blog home',
   },
+  eu: {
+    fotoAlt: 'Placeholder illustration standing in for a photo of William',
+    ouvindo: "what I'm listening to",
+    tocando: 'now playing',
+    ultima: 'last played',
+    perfilSpotify: 'my Spotify profile',
+  },
   hero: {
     titulo: "Kyoto's Blog",
     subtitulo: [

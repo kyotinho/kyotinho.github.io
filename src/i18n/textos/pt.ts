@@ -23,6 +23,13 @@ export const pt = {
     redes: 'Redes',
     inicio: 'Início do blog',
   },
+  eu: {
+    fotoAlt: 'Ilustração provisória no lugar da foto de William',
+    ouvindo: 'o que ando ouvindo',
+    tocando: 'tocando agora',
+    ultima: 'ouvido por último',
+    perfilSpotify: 'meu perfil no Spotify',
+  },
   hero: {
     titulo: 'Blog do Kyoto',
     subtitulo: [

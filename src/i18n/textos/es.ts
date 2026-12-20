@@ -18,6 +18,13 @@ export const es: Textos = {
     redes: 'Enlaces',
     inicio: 'Inicio del blog',
   },
+  eu: {
+    fotoAlt: 'Ilustración provisional en lugar de una foto de William',
+    ouvindo: 'lo que estoy escuchando',
+    tocando: 'sonando ahora',
+    ultima: 'escuchado por última vez',
+    perfilSpotify: 'mi perfil de Spotify',
+  },
   hero: {
     titulo: 'Blog de Kyoto',
     subtitulo: [

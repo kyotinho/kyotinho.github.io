@@ -18,6 +18,13 @@ export const de: Textos = {
     redes: 'Links',
     inicio: 'Startseite',
   },
+  eu: {
+    fotoAlt: 'Platzhalter-Illustration anstelle eines Fotos von William',
+    ouvindo: 'was ich gerade höre',
+    tocando: 'läuft gerade',
+    ultima: 'zuletzt gehört',
+    perfilSpotify: 'mein Spotify-Profil',
+  },
   hero: {
     titulo: 'Kyotos Blog',
     subtitulo: [

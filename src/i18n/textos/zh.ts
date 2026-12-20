@@ -18,6 +18,13 @@ export const zh: Textos = {
     redes: '链接',
     inicio: '博客首页',
   },
+  eu: {
+    fotoAlt: '威廉照片的临时占位插图',
+    ouvindo: '我在听什么',
+    tocando: '正在播放',
+    ultima: '最近播放',
+    perfilSpotify: '我的 Spotify 主页',
+  },
   hero: {
     titulo: 'Kyoto 的博客',
     subtitulo: [

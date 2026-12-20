@@ -80,13 +80,29 @@ const itens = [
 
 <script>
   // Tema: um clique alterna entre claro e escuro (até o primeiro clique, segue o sistema).
-  document.querySelector<HTMLButtonElement>('[data-botao-tema]')?.addEventListener('click', () => {
+  // O tema novo se espalha em círculo a partir do botão; sem suporte ou com menos movimento, troca direto.
+  const botaoTema = document.querySelector<HTMLButtonElement>('[data-botao-tema]');
+  botaoTema?.addEventListener('click', () => {
     const escuro = document.documentElement.getAttribute('data-theme') !== 'light';
-    try {
-      localStorage.setItem('tema', escuro ? 'claro' : 'escuro');
-    } catch {}
-    (window as any).__aplicarTema?.();
-    window.dispatchEvent(new CustomEvent('tema-mudou'));
+    const trocar = () => {
+      try {
+        localStorage.setItem('tema', escuro ? 'claro' : 'escuro');
+      } catch {}
+      (window as any).__aplicarTema?.();
+      window.dispatchEvent(new CustomEvent('tema-mudou'));
+    };
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || semMovimento) return trocar();
+    const r = botaoTema.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(trocar).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    }).catch(() => {});
   });
 
   // Idioma escolhido à mão vale para as próximas visitas.
