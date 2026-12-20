@@ -98,6 +98,9 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
           if (!antes && completa(caca)) window.dispatchEvent(new CustomEvent('liberar-chocolate', { detail: { alvo: 'caca' } }));
         });
         ancora.append(botao);
+        // Âncora colada na borda da tela (a faixa ocupa a largura toda): o ovo entra um pouco.
+        const r = botao.getBoundingClientRect();
+        if (r.left < 0 || r.right > document.documentElement.clientWidth) botao.classList.add('recolhido');
       }
     };
 
@@ -139,6 +142,11 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
   .ovo-pascoa.ovo-se { top: 0; left: 0; transform: translate(-40%, -40%) rotate(-14deg); }
   .ovo-pascoa.ovo-id { right: 0; bottom: 0; transform: translate(40%, 30%) rotate(-12deg); }
   .ovo-pascoa.ovo-ie { bottom: 0; left: 0; transform: translate(-30%, 30%) rotate(12deg); }
+
+  .ovo-pascoa.recolhido.ovo-sd,
+  .ovo-pascoa.recolhido.ovo-id { right: 12px; }
+  .ovo-pascoa.recolhido.ovo-se,
+  .ovo-pascoa.recolhido.ovo-ie { left: 12px; }
 
   .ovo-pascoa:hover,
   .ovo-pascoa:focus-visible {
