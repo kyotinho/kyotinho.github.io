@@ -28,6 +28,8 @@ export const zh: Textos = {
   },
   pascoa: {
     enfeites: '复活节装饰',
+    ovo: '隐藏的复活节彩蛋',
+    contador: '彩蛋：{n}/{total}',
   },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',

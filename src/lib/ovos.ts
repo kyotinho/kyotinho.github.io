@@ -1,6 +1,6 @@
 // Caça aos ovos da Páscoa: lógica pura (sorteio, progresso, esconderijos).
 // O componente pascoa/Ovos.astro liga isso ao DOM e ao sessionStorage.
-export type TipoPagina = 'inicio' | 'timeline' | 'certificados' | 'acompanhar' | 'sobre' | 'nota' | 'assunto' | 'tag';
+export type TipoPagina = 'inicio' | 'timeline' | 'certificados' | 'acompanhar' | 'sobre' | 'secao' | 'nota' | 'assunto' | 'tag';
 export type Canto = 'se' | 'sd' | 'ie' | 'id'; // superior/inferior + esquerdo/direito
 export type Esconderijo = { id: string; pagina: TipoPagina | 'todas'; seletores: string[]; canto: Canto };
 export type Caca = { ovos: string[]; achados: string[] };
@@ -18,13 +18,21 @@ export const ESCONDERIJOS: Esconderijo[] = [
   { id: 'timeline', pagina: 'timeline', seletores: ['.pagina .cabeca'], canto: 'sd' },
   { id: 'certificados', pagina: 'certificados', seletores: ['.pagina .cabeca'], canto: 'ie' },
   { id: 'acompanhar', pagina: 'acompanhar', seletores: ['.feed', '.pagina .cabeca'], canto: 'sd' },
+  { id: 'prompt', pagina: 'inicio', seletores: ['.hero .prompt'], canto: 'se' },
   { id: 'sobre', pagina: 'sobre', seletores: ['.pagina .cabeca'], canto: 'id' },
+  { id: 'secao', pagina: 'secao', seletores: ['.pagina .cabeca'], canto: 'se' },
   { id: 'nota', pagina: 'nota', seletores: ['.pe', '.corpo'], canto: 'id' },
   { id: 'assunto', pagina: 'assunto', seletores: ['.pagina .cabeca'], canto: 'sd' },
   { id: 'tag', pagina: 'tag', seletores: ['.pagina .cabeca'], canto: 'ie' },
 ];
 
-const IDS = new Set(ESCONDERIJOS.map((e) => e.id));
+const TODOS = ESCONDERIJOS.map((e) => e.id);
+
+// Esconderijos que existem neste build: páginas de nota e de tag só existem
+// com notas publicadas (e com tags nelas).
+export function disponiveis(site: { notas: boolean; tags: boolean }): string[] {
+  return TODOS.filter((id) => (id !== 'nota' || site.notas) && (id !== 'tag' || site.tags));
+}
 
 export function tipoDePagina(caminho: string): TipoPagina | null {
   const c = caminho.replace(/^\/(en|es|fr|de|it|zh)(?=\/)/, '');
@@ -35,12 +43,12 @@ export function tipoDePagina(caminho: string): TipoPagina | null {
   if (sec === 'notas') return sub ? 'nota' : null;
   if (sec === 'assuntos') return sub ? 'assunto' : null;
   if (sec === 'tags') return sub ? 'tag' : null;
-  if (sec === 'sobre') return 'sobre';
+  if (sec === 'sobre') return sub ? 'secao' : 'sobre';
   return sub ? null : (sec as TipoPagina);
 }
 
-export function sortear(aleatorio: () => number): Caca {
-  const ids = ESCONDERIJOS.map((e) => e.id);
+export function sortear(aleatorio: () => number, possiveis: string[] = TODOS): Caca {
+  const ids = [...possiveis];
   for (let i = 0; i < TOTAL_OVOS; i++) {
     const j = i + Math.min(ids.length - i - 1, Math.floor(aleatorio() * (ids.length - i)));
     [ids[i], ids[j]] = [ids[j], ids[i]];
@@ -48,18 +56,18 @@ export function sortear(aleatorio: () => number): Caca {
   return { ovos: ids.slice(0, TOTAL_OVOS), achados: [] };
 }
 
-export function lerCaca(json: string | null, aleatorio: () => number): Caca {
+export function lerCaca(json: string | null, aleatorio: () => number, possiveis: string[] = TODOS): Caca {
   try {
     const c = JSON.parse(json ?? '');
     const ovos = c?.ovos, achados = c?.achados;
     if (
       Array.isArray(ovos) && Array.isArray(achados) &&
-      ovos.length === TOTAL_OVOS && new Set(ovos).size === TOTAL_OVOS && ovos.every((id) => IDS.has(id)) &&
+      ovos.length === TOTAL_OVOS && new Set(ovos).size === TOTAL_OVOS && ovos.every((id) => possiveis.includes(id)) &&
       new Set(achados).size === achados.length && achados.every((id) => ovos.includes(id))
     )
       return { ovos: [...ovos], achados: [...achados] };
   } catch {}
-  return sortear(aleatorio);
+  return sortear(aleatorio, possiveis);
 }
 
 export function achar(c: Caca, id: string): Caca {

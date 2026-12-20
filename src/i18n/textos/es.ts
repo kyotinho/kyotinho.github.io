@@ -28,6 +28,8 @@ export const es: Textos = {
   },
   pascoa: {
     enfeites: 'adornos de pascua',
+    ovo: 'huevo de pascua escondido',
+    contador: 'huevos: {n}/{total}',
   },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, en trazo de manga',

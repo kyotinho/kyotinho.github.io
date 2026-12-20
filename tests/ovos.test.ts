@@ -1,16 +1,29 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ESCONDERIJOS, TOTAL_OVOS, OVO_LINHAS, PALETAS_OVO,
+  ESCONDERIJOS, TOTAL_OVOS, disponiveis, OVO_LINHAS, PALETAS_OVO,
   achar, completa, daPagina, esconderijoNaPagina, lerCaca, sortear, tipoDePagina,
 } from '../src/lib/ovos.ts';
 
 const seq = (...v: number[]) => { let i = 0; return () => v[i++ % v.length]; };
 
-test('12 esconderijos com ids únicos e 5 ovos', () => {
-  assert.equal(ESCONDERIJOS.length, 12);
-  assert.equal(new Set(ESCONDERIJOS.map((e) => e.id)).size, 12);
+test('14 esconderijos com ids únicos; 12 sempre existem (nota e tag dependem de haver notas)', () => {
+  assert.equal(ESCONDERIJOS.length, 14);
+  assert.equal(new Set(ESCONDERIJOS.map((e) => e.id)).size, 14);
+  assert.equal(disponiveis({ notas: false, tags: false }).length, 12);
+  assert.deepEqual(disponiveis({ notas: true, tags: true }).length, 14);
+  assert.ok(!disponiveis({ notas: false, tags: false }).includes('nota'));
+  assert.ok(!disponiveis({ notas: false, tags: false }).includes('tag'));
+  assert.deepEqual(disponiveis({ notas: true, tags: false }).filter((id) => id === 'tag'), []);
   assert.equal(TOTAL_OVOS, 5);
+});
+
+test('sortear e lerCaca respeitam os disponíveis', () => {
+  const ids = disponiveis({ notas: false, tags: false });
+  for (let k = 0; k < 200; k++) assert.ok(sortear(Math.random, ids).ovos.every((id) => ids.includes(id)));
+  const comNota = JSON.stringify({ ovos: ['nota', 'titulo', 'foto', 'faixa', 'bento'], achados: [] });
+  assert.ok(!lerCaca(comNota, Math.random, ids).ovos.includes('nota'));
+  assert.ok(lerCaca(comNota, Math.random).ovos.includes('nota'));
 });
 
 test('tipoDePagina', () => {
@@ -18,7 +31,7 @@ test('tipoDePagina', () => {
   assert.equal(tipoDePagina('/en/'), 'inicio');
   assert.equal(tipoDePagina('/zh/notas/abc/'), 'nota');
   assert.equal(tipoDePagina('/sobre/'), 'sobre');
-  assert.equal(tipoDePagina('/sobre/carreira/'), 'sobre');
+  assert.equal(tipoDePagina('/sobre/carreira/'), 'secao');
   assert.equal(tipoDePagina('/de/tags/x/'), 'tag');
   assert.equal(tipoDePagina('/assuntos/y/'), 'assunto');
   assert.equal(tipoDePagina('/fr/timeline/'), 'timeline');

@@ -28,6 +28,8 @@ export const de: Textos = {
   },
   pascoa: {
     enfeites: 'Osterschmuck',
+    ovo: 'verstecktes Osterei',
+    contador: 'Eier: {n}/{total}',
   },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',

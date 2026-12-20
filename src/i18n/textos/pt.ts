@@ -33,6 +33,8 @@ export const pt = {
   },
   pascoa: {
     enfeites: 'enfeites de páscoa',
+    ovo: 'ovo de páscoa escondido',
+    contador: 'ovos: {n}/{total}',
   },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
