@@ -72,7 +72,8 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const cv = document.querySelector<HTMLCanvasElement>('[data-neve]');
   const botao = document.querySelector<HTMLButtonElement>('[data-botao-neve]');
-  const natal = raiz.dataset.estacao === 'natal';
+  const estacao = raiz.dataset.estacao;
+  const natal = estacao === 'natal';
   // Enfeites ligados? O script do <head> já marcou a escolha salva, antes de pintar.
   const ligado = () => !raiz.hasAttribute('data-natal-desligado');
   let aplicarNeve: ((on: boolean, comNoel: boolean) => void) | null = null;
@@ -222,9 +223,9 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
     });
   }
 
-  /* O floco liga e desliga todos os enfeites: neve (com Papai Noel), luzes,
-     árvore e gorro; a Asa volta às cores originais. Funciona também com
-     movimento reduzido (aí só não há neve). */
+  /* O botão liga e desliga os enfeites da época. No Natal: neve (com Papai Noel),
+     luzes, árvore e gorro, e a Asa volta às cores originais. No Ano-Novo: fogos,
+     taças e o echo do terminal. Funciona também com movimento reduzido. */
   /* A montagem (luzes acendendo, gorro caindo) roda uma vez por visita: depois
      que ela acaba, marca a sessão e o html, e nada repete. */
   const marcarMontado = () => {
@@ -235,14 +236,17 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
     setTimeout(() => raiz.setAttribute('data-montado', ''), 1800);
   };
 
-  if (botao && natal) {
+  if (botao && estacao) {
     if (ligado()) marcarMontado();
+    // Rótulo da época (o HTML vem com o do Natal).
+    const rotulo = botao.getAttribute(`data-rotulo-${estacao}`);
+    if (rotulo) botao.setAttribute('aria-label', rotulo);
     botao.setAttribute('aria-pressed', String(ligado()));
     botao.addEventListener('click', () => {
       const on = !ligado();
       raiz.toggleAttribute('data-natal-desligado', !on);
       try {
-        localStorage.setItem('natal', on ? '1' : '0');
+        localStorage.setItem(`enfeites-${estacao}`, on ? '1' : '0');
       } catch {}
       botao.setAttribute('aria-pressed', String(on));
       aplicarNeve?.(on, true);

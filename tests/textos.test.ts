@@ -26,3 +26,14 @@ test('textos do Natal existem nos 7 idiomas, traduzidos', () => {
     if (lang !== 'pt') assert.notEqual(n?.felizNatal, (pt as { natal?: Record<string, string> }).natal?.felizNatal, `${lang}: felizNatal sem traduzir`);
   }
 });
+
+test('textos do Ano-Novo existem nos 7 idiomas, traduzidos', () => {
+  const ptA = (pt as { anonovo?: Record<string, string> }).anonovo;
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const a = (x as { anonovo?: Record<string, string> }).anonovo;
+    assert.ok((a?.feliz ?? '').includes('{ano}'), `${lang}: anonovo.feliz com {ano}`);
+    assert.ok((a?.enfeites ?? '').trim().length >= 2, `${lang}: anonovo.enfeites`);
+    if (['en', 'fr', 'de', 'it', 'zh'].includes(lang)) assert.notEqual(a?.feliz, ptA?.feliz, `${lang}: feliz sem traduzir`);
+    if (lang !== 'pt') assert.notEqual(a?.enfeites, ptA?.enfeites, `${lang}: enfeites sem traduzir`);
+  }
+});

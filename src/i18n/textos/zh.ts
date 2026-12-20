@@ -22,6 +22,10 @@ export const zh: Textos = {
     felizNatal: '圣诞快乐',
     enfeites: '圣诞装饰',
   },
+  anonovo: {
+    feliz: '{ano}新年快乐',
+    enfeites: '新年装饰',
+  },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',

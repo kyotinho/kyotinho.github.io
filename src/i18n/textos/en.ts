@@ -22,6 +22,10 @@ export const en: Textos = {
     felizNatal: 'merry christmas',
     enfeites: 'christmas decorations',
   },
+  anonovo: {
+    feliz: 'happy {ano}',
+    enfeites: 'new year decorations',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka from Chainsaw Man, in manga ink',
     ouvindo: "what I'm listening to",

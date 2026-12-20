@@ -73,8 +73,14 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
   try {
     var estacao = (${estacaoDe.toString()})(new Date(), new URLSearchParams(location.search).get('estacao'));
     if (estacao) raiz.setAttribute('data-estacao', estacao);
-    // O botão do floco desliga todos os enfeites; a escolha fica salva.
-    if (estacao && localStorage.getItem('natal') === '0') raiz.setAttribute('data-natal-desligado', '');
+    // O botão ao lado do tema desliga os enfeites da época; a escolha fica salva por
+    // época (enfeites-natal, enfeites-anonovo). A chave antiga "natal" vira enfeites-natal.
+    var antiga = localStorage.getItem('natal');
+    if (antiga !== null) {
+      if (localStorage.getItem('enfeites-natal') === null) localStorage.setItem('enfeites-natal', antiga);
+      localStorage.removeItem('natal');
+    }
+    if (estacao && localStorage.getItem('enfeites-' + estacao) === '0') raiz.setAttribute('data-natal-desligado', '');
     // A montagem das luzes (e a queda do gorro) só acontece uma vez por visita.
     if (estacao && sessionStorage.getItem('enfeites-montados')) raiz.setAttribute('data-montado', '');
   } catch (e) {}

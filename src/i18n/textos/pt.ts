@@ -27,6 +27,10 @@ export const pt = {
     felizNatal: 'feliz natal',
     enfeites: 'enfeites de natal',
   },
+  anonovo: {
+    feliz: 'feliz {ano}',
+    enfeites: 'enfeites de ano novo',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',
