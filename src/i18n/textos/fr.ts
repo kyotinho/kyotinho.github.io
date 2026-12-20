@@ -19,7 +19,7 @@ export const fr: Textos = {
     inicio: 'Accueil du blog',
   },
   eu: {
-    fotoAlt: "Illustration provisoire à la place d'une photo de William",
+    fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',
     ouvindo: "ce que j'écoute",
     tocando: 'en écoute',
     ultima: 'dernière écoute',

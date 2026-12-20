@@ -19,7 +19,7 @@ export const de: Textos = {
     inicio: 'Startseite',
   },
   eu: {
-    fotoAlt: 'Platzhalter-Illustration anstelle eines Fotos von William',
+    fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',
     ouvindo: 'was ich gerade höre',
     tocando: 'läuft gerade',
     ultima: 'zuletzt gehört',

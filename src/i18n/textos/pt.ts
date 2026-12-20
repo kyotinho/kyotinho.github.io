@@ -24,7 +24,7 @@ export const pt = {
     inicio: 'Início do blog',
   },
   eu: {
-    fotoAlt: 'Ilustração provisória no lugar da foto de William',
+    fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',
     tocando: 'tocando agora',
     ultima: 'ouvido por último',

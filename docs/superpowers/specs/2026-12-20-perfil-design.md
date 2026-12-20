@@ -5,7 +5,7 @@ Pedido do William, a partir das prévias aprovadas na conversa.
 ## O que entra
 1. **Troca de tema em círculo.** Ao clicar no sol/lua, o tema novo se espalha em círculo a partir do botão (~0,55 s),
    com a View Transitions API. Sem suporte ou com menos movimento: troca direto, como hoje.
-2. **Foto à direita do título** (≥ 56rem), num quadro com a legenda `$ cat ~/eu.png`. No celular, pequena, ao lado do widget.
+2. **Foto à direita do título** (≥ 56rem), num quadro com a legenda `$ cat ~/asa-mitaka.png` (arte com fundo transparente; partículas só com o cursor sobre o traço). No celular, pequena, ao lado do widget.
    Por enquanto um **placeholder** original (busto estilizado com fundo transparente); a foto real entra depois, recortada.
 3. **Partículas no hover.** A foto vira uma grade de partículas (canvas 2D). Perto do cursor elas se soltam e fogem, ganhando
    a cor âmbar do tema; ao tirar o mouse, voltam por mola e a foto se refaz. Parada, mostra a imagem nítida.

@@ -19,7 +19,7 @@ export const zh: Textos = {
     inicio: '博客首页',
   },
   eu: {
-    fotoAlt: '威廉照片的临时占位插图',
+    fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',
     tocando: '正在播放',
     ultima: '最近播放',

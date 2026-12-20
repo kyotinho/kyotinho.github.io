@@ -10,10 +10,11 @@ const t = textos(lang);
 <aside class="eu" data-eu>
   <figure class="foto" data-eu-foto>
     <div class="moldura">
-      <img src="/img/eu.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-claro" src="/img/asa-mitaka.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
       <canvas aria-hidden="true"></canvas>
     </div>
-    <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/eu.png</figcaption>
+    <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/asa-mitaka.png</figcaption>
   </figure>
 
   <a
@@ -44,22 +45,30 @@ const t = textos(lang);
   const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   /* ------------------------------------------------------------------
-     Partículas: a foto vira uma grade de pontos; perto do cursor eles se
-     soltam, ficam âmbar e fogem; sem o cursor, voltam por mola e a foto
-     se refaz. Parada, aparece a imagem nítida (o canvas fica vazio).
+     Partículas: a arte (fundo transparente) vira uma grade de pontos.
+     Só reage com o cursor EM CIMA do traço (pixel visível), não no
+     quadrado em volta. Os pontos perto do cursor se soltam, ficam âmbar
+     e fogem; sem o cursor, voltam por mola. Enquanto nenhum ponto está
+     fora do lugar, aparece a imagem nítida e o canvas fica vazio.
      ------------------------------------------------------------------ */
   const foto = document.querySelector<HTMLElement>('[data-eu-foto] .moldura');
-  const img = foto?.querySelector('img');
+  const imgs = foto ? [...foto.querySelectorAll('img')] : [];
   const cv = foto?.querySelector('canvas');
 
-  if (foto && img && cv && comMouse.matches && !semMovimento.matches) {
+  if (foto && imgs.length && cv && comMouse.matches && !semMovimento.matches) {
     const g = cv.getContext('2d')!;
-    type P = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; r: number; g: number; b: number; s: number };
+    type P = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; r: number; g: number; b: number; a: number; s: number };
     let ps: P[] = [];
     let lado = 0;
+    let passo = 3;
+    let atual: HTMLImageElement | null = null;
+    let alfa: Uint8Array = new Uint8Array(0);
     let mouse: [number, number] | null = null;
     let rodando = false;
     let ambar = [255, 176, 0];
+
+    // A imagem que o tema está mostrando agora.
+    const visivel = () => imgs.find((i) => getComputedStyle(i).display !== 'none') ?? imgs[0];
 
     const lerAmbar = () => {
       // O navegador normaliza a cor da variável; um canvas 1×1 devolve os números.
@@ -69,30 +78,44 @@ const t = textos(lang);
       ambar = [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)];
     };
 
-    const montar = () => {
+    const montar = (img: HTMLImageElement) => {
       const L = Math.round(foto.getBoundingClientRect().width);
       if (!L || (L === lado && ps.length)) return;
       lado = L;
+      atual = img;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       cv.width = L * dpr;
       cv.height = L * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const off = document.createElement('canvas');
       off.width = off.height = L;
-      const og = off.getContext('2d')!;
+      const og = off.getContext('2d', { willReadFrequently: true })!;
       og.drawImage(img, 0, 0, L, L);
       const d = og.getImageData(0, 0, L, L).data;
-      const passo = L > 220 ? 3 : 2;
+      alfa = new Uint8Array(L * L);
+      for (let i = 0; i < L * L; i++) alfa[i] = d[i * 4 + 3];
+      passo = L > 220 ? 3 : 2;
       ps = [];
       for (let y = 0; y < L; y += passo)
         for (let x = 0; x < L; x += passo) {
           const i = (y * L + x) * 4;
-          if (d[i + 3] > 90) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: d[i], g: d[i + 1], b: d[i + 2], s: Math.random() });
+          if (d[i + 3] > 40) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: d[i], g: d[i + 1], b: d[i + 2], a: d[i + 3] / 255, s: Math.random() });
         }
     };
 
+    // Há traço visível perto deste ponto? (raio pequeno, para não falhar entre linhas)
+    const sobreArte = (x: number, y: number) => {
+      const R = 6;
+      for (let dy = -R; dy <= R; dy += 3)
+        for (let dx = -R; dx <= R; dx += 3) {
+          const px = Math.round(x + dx);
+          const py = Math.round(y + dy);
+          if (px >= 0 && py >= 0 && px < lado && py < lado && alfa[py * lado + px] > 70) return true;
+        }
+      return false;
+    };
+
     const quadro = () => {
-      g.clearRect(0, 0, lado, lado);
       const raio = lado * 0.21;
       let mexendo = 0;
       for (const p of ps) {
@@ -110,36 +133,51 @@ const t = textos(lang);
         p.vy = (p.vy + (p.hy - p.y) * 0.045) * 0.86;
         p.x += p.vx;
         p.y += p.vy;
-        const fora = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
-        if (fora > 0.02 || Math.abs(p.vx) + Math.abs(p.vy) > 0.05) mexendo++;
-        const k = Math.min(1, fora * 1.4);
-        g.fillStyle = `rgb(${(p.r + (ambar[0] - p.r) * k) | 0},${(p.g + (ambar[1] - p.g) * k) | 0},${(p.b + (ambar[2] - p.b) * k) | 0})`;
-        const tam = 2.6 - fora * 0.9;
-        g.fillRect(p.x, p.y, tam, tam);
+        if (Math.hypot(p.x - p.hx, p.y - p.hy) > 0.4 || Math.abs(p.vx) + Math.abs(p.vy) > 0.05) mexendo++;
       }
-      if (mouse || mexendo > 0) requestAnimationFrame(quadro);
-      else {
-        rodando = false;
-        g.clearRect(0, 0, lado, lado);
-        foto.classList.remove('desfeita');
-      }
+      g.clearRect(0, 0, lado, lado);
+      if (mexendo) {
+        // A imagem nítida vai pro canvas; só os pontos que saíram do lugar
+        // deixam um buraco e são desenhados soltos. O resto continua nítido.
+        foto.classList.add('desfeita');
+        if (atual) g.drawImage(atual, 0, 0, lado, lado);
+        const soltos = ps.filter((p) => Math.hypot(p.x - p.hx, p.y - p.hy) > 0.4 || Math.abs(p.vx) + Math.abs(p.vy) > 0.05);
+        for (const p of soltos) g.clearRect(p.hx, p.hy, passo, passo);
+        for (const p of soltos) {
+          const fora = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
+          const k = Math.min(1, fora * 1.4);
+          const al = p.a + (1 - p.a) * k;
+          g.fillStyle = `rgba(${(p.r + (ambar[0] - p.r) * k) | 0},${(p.g + (ambar[1] - p.g) * k) | 0},${(p.b + (ambar[2] - p.b) * k) | 0},${al.toFixed(2)})`;
+          const tam = 3.1 - fora * 1.2;
+          g.fillRect(p.x, p.y, tam, tam);
+        }
+      } else foto.classList.remove('desfeita');
+      if (mouse || mexendo) requestAnimationFrame(quadro);
+      else rodando = false;
     };
 
     foto.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
+      const img = visivel();
       if (!img.complete || !img.naturalWidth) return;
-      montar();
+      montar(img);
       const r = foto.getBoundingClientRect();
-      mouse = [e.clientX - r.left, e.clientY - r.top];
-      if (!rodando) {
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      mouse = sobreArte(x, y) ? [x, y] : null;
+      if (mouse && !rodando) {
         rodando = true;
         lerAmbar();
-        foto.classList.add('desfeita');
         requestAnimationFrame(quadro);
       }
     });
     foto.addEventListener('pointerleave', () => (mouse = null));
-    window.addEventListener('resize', () => (lado = 0), { passive: true });
+    const refazer = () => {
+      lado = 0;
+      ps = [];
+    };
+    window.addEventListener('resize', refazer, { passive: true });
+    window.addEventListener('tema-mudou', refazer);
   }
 
   /* ------------------------------------------------------------------
@@ -199,10 +237,6 @@ const t = textos(lang);
   .moldura {
     position: relative;
     aspect-ratio: 1;
-    border: 1px solid var(--linha);
-    border-radius: 10px;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--ambar) 14%, var(--superficie)), var(--superficie));
-    overflow: hidden;
   }
 
   .moldura img,
@@ -217,7 +251,14 @@ const t = textos(lang);
     pointer-events: none;
   }
 
+  /* Uma versão da arte por tema: tinta escura no claro, tinta clara no escuro. */
+  :global(html[data-theme='dark']) .arte-claro,
+  :global(html[data-theme='light']) .arte-escuro {
+    display: none;
+  }
+
   .moldura.desfeita img {
+    transition: none;
     opacity: 0;
   }
 
