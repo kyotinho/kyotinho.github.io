@@ -70,15 +70,17 @@
             vis.append(pedaco);
             continue;
           }
-          const palavra = document.createElement('span');
-          palavra.className = 'palavra';
+          // chinês (sem espaços): as letras ficam soltas, para a linha poder quebrar entre elas
+          const cjk = /[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(pedaco);
+          const palavra = cjk ? vis : document.createElement('span');
+          if (!cjk) palavra.className = 'palavra';
           for (const ch of partes(pedaco)) {
             const l = document.createElement('span');
             l.className = 'letra';
             l.textContent = ch;
             palavra.append(l);
           }
-          vis.append(palavra);
+          if (!cjk) vis.append(palavra);
         }
         caixa.append(sr, vis);
         no.replaceWith(caixa);
