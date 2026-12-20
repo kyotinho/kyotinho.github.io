@@ -18,7 +18,7 @@ export function svgLuzes(largura: number): string {
   });
   let d = 'M0 1';
   for (let x = 2; x <= largura; x += 2) d += ` L${x} ${yFio(x).toFixed(2)}`;
-  let corpo = `<path class="fio" d="${d}" fill="none" stroke-width="1.4"/>`;
+  let corpo = `<path class="fio" d="${d}" fill="none" stroke-width="1.4" pathLength="1"/>`;
   let i = 0;
   for (let x = PASSO / 2; x < largura; x += PASSO, i++) {
     const inclinacao = (FLECHA * 4 * (1 - 2 * ((x % VAO) / VAO))) / VAO;

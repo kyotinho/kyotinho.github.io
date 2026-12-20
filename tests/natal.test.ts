@@ -37,3 +37,7 @@ test('svgPixel: classe opcional por caractere (enfeites que piscam)', () => {
   const s = svgPixel(['ar'], { a: '#f00', r: '#00f' }, 1, { r: 'enfeite' });
   assert.equal(conta(s, 'class="enfeite"'), 1);
 });
+
+test('svgLuzes: fio com pathLength 1 (para ser desenhado da esquerda para a direita)', () => {
+  assert.match(svgLuzes(320), /<path[^>]+class="fio"[^>]+pathLength="1"/);
+});

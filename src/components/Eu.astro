@@ -184,7 +184,12 @@ const t = textos(lang);
        traço da Asa com a cor do gorro. Fica assim até recarregar.
        -------------------------------------------------------------- */
     const chapeuNaTela = () =>
-      !!chapeu && chapeu.complete && chapeu.naturalWidth > 0 && getComputedStyle(chapeu).display !== 'none';
+      !!chapeu &&
+      chapeu.complete &&
+      chapeu.naturalWidth > 0 &&
+      getComputedStyle(chapeu).display !== 'none' &&
+      // ainda caindo na cabeça? espera pousar
+      chapeu.getAnimations().every((an) => an.playState === 'finished');
 
     // Versões vermelhas já carregadas, para a troca no fim não piscar.
     const vermelhas = new Map<HTMLImageElement, HTMLImageElement>();
@@ -444,6 +449,30 @@ const t = textos(lang);
 
   .moldura.desfeita .chapeu {
     opacity: 0;
+  }
+
+  /* Quando as luzes terminam de acender, o chapéu cai na cabeça com um quique. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-estacao='natal']:not([data-natal-desligado])) .moldura .chapeu {
+      animation: chapeu-cai 0.7s 0.85s cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+    }
+  }
+
+  @keyframes chapeu-cai {
+    from {
+      translate: 0 -80%;
+      opacity: 0;
+    }
+    55% {
+      translate: 0 3%;
+      opacity: 1;
+    }
+    75% {
+      translate: 0 -4%;
+    }
+    to {
+      translate: 0 0;
+    }
   }
 
   /* Depois de derreter, o chapéu não volta (até recarregar). */

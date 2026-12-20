@@ -69,6 +69,35 @@ const svg = svgLuzes(2560);
     }
   }
 
+  /* Montagem: ao aparecer (página abrindo ou floco religado), o fio corre e as
+     lâmpadas acendem da esquerda para a direita, rápido (~1600px/s). */
+  @media (prefers-reduced-motion: no-preference) {
+    .luzes :global(.fio) {
+      stroke-dasharray: 1;
+      animation: estender 1.6s linear backwards;
+    }
+
+    .luzes :global(.lampada > *) {
+      animation: acender 0.3s ease-out backwards;
+      animation-delay: calc(var(--i) * 0.02s);
+    }
+  }
+
+  @keyframes estender {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes acender {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes piscar {
     to {
       opacity: 0.55;
