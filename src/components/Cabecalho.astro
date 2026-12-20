@@ -58,10 +58,21 @@ const itens = [
         </ul>
       </details>
 
-      <!-- Mostra o tema para o qual o clique leva: no escuro aparece "claro", no claro aparece "escuro". -->
+      <!-- Mostra o tema para o qual o clique leva: no escuro aparece o sol (claro), no claro aparece a lua (escuro). -->
       <button type="button" class="tema" data-botao-tema>
-        <span class="no-escuro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.claro}</span>
-        <span class="no-claro"><span class="sr">{t.nav.tema}: </span>{t.nav.temas.escuro}</span>
+        <span class="no-escuro">
+          <span class="sr">{t.nav.tema}: {t.nav.temas.claro}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+          </svg>
+        </span>
+        <span class="no-claro">
+          <span class="sr">{t.nav.tema}: {t.nav.temas.escuro}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" />
+          </svg>
+        </span>
       </button>
     </div>
   </div>
@@ -256,20 +267,47 @@ const itens = [
 
   /* Tema */
   .tema {
-    padding: 0.25rem 0.6rem;
-    font: inherit;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
     color: var(--texto);
     background: none;
     border: 1px solid var(--linha);
     border-radius: var(--raio);
     cursor: pointer;
-    white-space: nowrap;
+  }
+
+  .tema > span {
+    display: grid;
+  }
+
+  .tema svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Sol em âmbar no escuro, lua no claro. */
+  .no-escuro svg {
+    color: var(--ambar);
+  }
+
+  .no-escuro svg circle {
+    fill: currentColor;
   }
 
   .tema:hover {
-    color: var(--sobre-ambar);
-    background: var(--ambar);
     border-color: var(--ambar);
+  }
+
+  .tema:hover svg {
+    color: var(--ambar);
   }
 
   :global(html[data-theme='light']) .no-escuro,
