@@ -75,6 +75,8 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
     if (estacao) raiz.setAttribute('data-estacao', estacao);
     // O botão do floco desliga todos os enfeites; a escolha fica salva.
     if (estacao && localStorage.getItem('natal') === '0') raiz.setAttribute('data-natal-desligado', '');
+    // A montagem das luzes (e a queda do gorro) só acontece uma vez por visita.
+    if (estacao && sessionStorage.getItem('enfeites-montados')) raiz.setAttribute('data-montado', '');
   } catch (e) {}
   raiz.classList.add('js');
 })();

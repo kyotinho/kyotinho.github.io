@@ -172,7 +172,12 @@ const t = textos(lang);
       }
     });
     foto.addEventListener('pointerleave', () => (mouse = null));
+    // Recomeça do zero (outra imagem, tamanho ou tema): limpa o canvas inteiro
+    // antes de zerar o tamanho, senão os fragmentos antigos ficam por cima.
     const refazer = () => {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height);
+      foto.classList.remove('desfeita');
       lado = 0;
       ps = [];
     };
@@ -335,6 +340,7 @@ const t = textos(lang);
     // Vermelha (gorro derretido) ou original, nas duas versões da arte.
     const originais = new Map((imgs as HTMLImageElement[]).map((i) => [i, i.getAttribute('src')!]));
     const pintar = async (vermelha: boolean) => {
+      refazer();
       await Promise.all(
         (imgs as HTMLImageElement[]).map((i) => {
           const src = vermelha ? i.dataset.vermelha! : originais.get(i)!;
@@ -453,7 +459,7 @@ const t = textos(lang);
 
   /* Quando as luzes terminam de acender, o chapéu cai na cabeça com um quique. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html[data-estacao='natal']:not([data-natal-desligado])) .moldura .chapeu {
+    :global(html[data-estacao='natal']:not([data-natal-desligado]):not([data-montado])) .moldura .chapeu {
       animation: chapeu-cai 0.7s 0.85s cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
     }
   }

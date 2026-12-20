@@ -69,15 +69,16 @@ const svg = svgLuzes(2560);
     }
   }
 
-  /* Montagem: ao aparecer (página abrindo ou floco religado), o fio corre e as
-     lâmpadas acendem da esquerda para a direita, rápido (~1600px/s). */
+  /* Montagem: na primeira vez que aparecem na visita, o fio corre e as lâmpadas
+     acendem da esquerda para a direita, rápido (~1600px/s). Depois disso
+     html[data-montado] desliga a montagem (outras páginas, cliques no floco). */
   @media (prefers-reduced-motion: no-preference) {
-    .luzes :global(.fio) {
+    :global(html:not([data-montado])) .luzes :global(.fio) {
       stroke-dasharray: 1;
       animation: estender 1.6s linear backwards;
     }
 
-    .luzes :global(.lampada > *) {
+    :global(html:not([data-montado])) .luzes :global(.lampada > *) {
       animation: acender 0.3s ease-out backwards;
       animation-delay: calc(var(--i) * 0.02s);
     }

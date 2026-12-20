@@ -225,7 +225,18 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
   /* O floco liga e desliga todos os enfeites: neve (com Papai Noel), luzes,
      árvore e gorro; a Asa volta às cores originais. Funciona também com
      movimento reduzido (aí só não há neve). */
+  /* A montagem (luzes acendendo, gorro caindo) roda uma vez por visita: depois
+     que ela acaba, marca a sessão e o html, e nada repete. */
+  const marcarMontado = () => {
+    if (raiz.hasAttribute('data-montado')) return;
+    try {
+      sessionStorage.setItem('enfeites-montados', '1');
+    } catch {}
+    setTimeout(() => raiz.setAttribute('data-montado', ''), 1800);
+  };
+
   if (botao && natal) {
+    if (ligado()) marcarMontado();
     botao.setAttribute('aria-pressed', String(ligado()));
     botao.addEventListener('click', () => {
       const on = !ligado();
@@ -235,6 +246,7 @@ const quadroB = svgPixel(quadro(pernasB), paleta, 3);
       } catch {}
       botao.setAttribute('aria-pressed', String(on));
       aplicarNeve?.(on, true);
+      if (on) marcarMontado();
       window.dispatchEvent(new CustomEvent('natal-mudou', { detail: on }));
     });
   }
