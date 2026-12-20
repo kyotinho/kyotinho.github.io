@@ -29,11 +29,12 @@ const frases = t.hero.frases;
       <img
         src="/img/asa-440.webp"
         srcset="/img/asa-440.webp 440w, /img/asa.webp 872w"
-        sizes="(min-width: 56rem) 26rem, 15rem"
+        sizes="26rem"
         width="872"
         height="872"
         alt={t.hero.imagemAlt}
         decoding="async"
+        loading="lazy"
       />
     </div>
   </figure>
@@ -224,11 +225,11 @@ const frases = t.hero.frases;
     gap: clamp(1.5rem, 4vw, 3rem);
   }
 
+  /* Só aparece com espaço para a coluna ao lado do título; no celular some
+     (com loading="lazy", a imagem escondida nem é baixada). */
   .hero-arte {
-    justify-self: end;
-    width: min(15rem, 60vw);
+    display: none;
     margin: 0;
-    opacity: 0.55;
     mix-blend-mode: multiply;
   }
 
@@ -283,8 +284,8 @@ const frases = t.hero.frases;
     }
 
     .hero-arte {
+      display: block;
       width: 100%;
-      opacity: 1;
     }
 
     /* Coluna mais estreita: frases longas quebram em 2 linhas; reservar as 2 evita o título pular. */
