@@ -26,6 +26,9 @@ export const zh: Textos = {
     feliz: '{ano}新年快乐',
     enfeites: '新年装饰',
   },
+  pascoa: {
+    enfeites: '复活节装饰',
+  },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',

@@ -10,12 +10,12 @@ const t = textos(lang);
 <aside class="eu" data-eu>
   <figure class="foto" data-eu-foto>
     <div class="moldura">
-      <img class="arte-claro" src="/img/asa-mitaka.webp" data-vermelha="/img/asa-mitaka-vermelha.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
-      <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" data-vermelha="/img/asa-mitaka-escuro-vermelha.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-claro" src="/img/asa-mitaka.webp" data-vermelha="/img/asa-mitaka-vermelha.webp" data-coelhinha="/img/asa-coelhinha.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" data-vermelha="/img/asa-mitaka-escuro-vermelha.webp" data-coelhinha="/img/asa-coelhinha-escuro.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
       <canvas aria-hidden="true"></canvas>
       <img class="chapeu" src="/img/chapeu-natal.webp" width="300" height="253" alt="" aria-hidden="true" decoding="async" loading="lazy" />
     </div>
-    <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/asa-mitaka.png</figcaption>
+    <figcaption aria-hidden="true"><span class="cifrao">$</span> cat ~/<span data-eu-arquivo>asa-mitaka</span>.png</figcaption>
   </figure>
 
   <a
@@ -53,6 +53,29 @@ const t = textos(lang);
      fora do lugar, aparece a imagem nítida e o canvas fica vazio.
      ------------------------------------------------------------------ */
   const foto = document.querySelector<HTMLElement>('[data-eu-foto] .moldura');
+  /* Páscoa: com os enfeites ligados, a Asa vira a coelhinha (as duas versões).
+     Desligou, volta a original. As partículas recomeçam com a imagem nova. */
+  const raizEu = document.documentElement;
+  const artes = foto ? [...foto.querySelectorAll<HTMLImageElement>('img[data-coelhinha]')] : [];
+  const srcOriginal = new Map(artes.map((i) => [i, i.getAttribute('src')!]));
+  const arquivo = document.querySelector<HTMLElement>('[data-eu-arquivo]');
+  const coelhinha = async () => {
+    const ligada = raizEu.dataset.estacao === 'pascoa' && !raizEu.hasAttribute('data-natal-desligado');
+    await Promise.all(
+      artes.map((i) => {
+        const src = ligada ? i.dataset.coelhinha! : srcOriginal.get(i)!;
+        if (i.getAttribute('src') !== src) i.src = src;
+        return i.decode().catch(() => {});
+      }),
+    );
+    artes.forEach((i) => i.toggleAttribute('data-coelhinha-ativa', ligada));
+    if (arquivo) arquivo.textContent = ligada ? 'asa-coelhinha' : 'asa-mitaka';
+    window.dispatchEvent(new CustomEvent('arte-mudou'));
+  };
+  if (raizEu.dataset.estacao === 'pascoa') {
+    coelhinha();
+    window.addEventListener('natal-mudou', coelhinha);
+  }
   const imgs = foto ? [...foto.querySelectorAll('img:not(.chapeu)')] : [];
   const cv = foto?.querySelector('canvas');
 
@@ -183,6 +206,7 @@ const t = textos(lang);
     };
     window.addEventListener('resize', refazer, { passive: true });
     window.addEventListener('tema-mudou', refazer);
+    window.addEventListener('arte-mudou', refazer);
 
     /* --------------------------------------------------------------
        Natal: o chapéu derrete em tinta vermelha que escorre e pinta o
@@ -444,6 +468,10 @@ const t = textos(lang);
     filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
   }
 
+  /* Páscoa: esconde a Asa original até a coelhinha carregar (sem piscar). */
+  :global(html[data-estacao='pascoa']:not([data-natal-desligado])) .moldura img[data-coelhinha]:not([data-coelhinha-ativa]) {
+    visibility: hidden;
+  }
   :global(html[data-estacao='natal']:not([data-natal-desligado])) .moldura .chapeu {
     display: block;
   }

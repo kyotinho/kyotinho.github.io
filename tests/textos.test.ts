@@ -37,3 +37,14 @@ test('textos do Ano-Novo existem nos 7 idiomas, traduzidos', () => {
     if (lang !== 'pt') assert.notEqual(a?.enfeites, ptA?.enfeites, `${lang}: enfeites sem traduzir`);
   }
 });
+
+test('textos da Páscoa existem nos 7 idiomas, traduzidos', () => {
+  const ptP = (pt as { pascoa?: Record<string, string> }).pascoa;
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const p = (x as { pascoa?: Record<string, string> }).pascoa;
+    for (const k of ['enfeites']) {
+      assert.ok((p?.[k] ?? '').trim().length >= 2, `${lang}: pascoa.${k}`);
+      if (lang !== 'pt') assert.notEqual(p?.[k], ptP?.[k], `${lang}: pascoa.${k} sem traduzir`);
+    }
+  }
+});

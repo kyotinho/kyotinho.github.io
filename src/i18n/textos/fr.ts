@@ -26,6 +26,9 @@ export const fr: Textos = {
     feliz: 'bonne année {ano}',
     enfeites: 'décorations du nouvel an',
   },
+  pascoa: {
+    enfeites: 'décorations de pâques',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',
     ouvindo: "ce que j'écoute",

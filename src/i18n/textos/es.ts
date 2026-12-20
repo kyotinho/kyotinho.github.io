@@ -26,6 +26,9 @@ export const es: Textos = {
     feliz: 'feliz {ano}',
     enfeites: 'adornos de año nuevo',
   },
+  pascoa: {
+    enfeites: 'adornos de pascua',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, en trazo de manga',
     ouvindo: 'lo que estoy escuchando',

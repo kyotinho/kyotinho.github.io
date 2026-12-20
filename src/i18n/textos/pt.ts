@@ -31,6 +31,9 @@ export const pt = {
     feliz: 'feliz {ano}',
     enfeites: 'enfeites de ano novo',
   },
+  pascoa: {
+    enfeites: 'enfeites de páscoa',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',
