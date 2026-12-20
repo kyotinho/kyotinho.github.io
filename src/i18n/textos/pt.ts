@@ -23,6 +23,10 @@ export const pt = {
     redes: 'Redes',
     inicio: 'Início do blog',
   },
+  natal: {
+    felizNatal: 'feliz natal',
+    neve: 'neve',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',

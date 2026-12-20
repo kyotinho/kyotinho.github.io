@@ -18,6 +18,10 @@ export const en: Textos = {
     redes: 'Links',
     inicio: 'Blog home',
   },
+  natal: {
+    felizNatal: 'merry christmas',
+    neve: 'snow',
+  },
   eu: {
     fotoAlt: 'Asa Mitaka from Chainsaw Man, in manga ink',
     ouvindo: "what I'm listening to",

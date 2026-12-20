@@ -18,6 +18,10 @@ export const zh: Textos = {
     redes: '链接',
     inicio: '博客首页',
   },
+  natal: {
+    felizNatal: '圣诞快乐',
+    neve: '下雪',
+  },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',
