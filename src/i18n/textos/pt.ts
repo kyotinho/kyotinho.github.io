@@ -19,7 +19,7 @@ export const pt = {
     pular: 'Pular para o conteúdo',
     idioma: 'Idioma',
     tema: 'Tema',
-    temas: { claro: 'claro', escuro: 'escuro', auto: 'auto' },
+    temas: { claro: 'claro', escuro: 'escuro', auto: 'auto', chocolate: 'chocolate' },
     redes: 'Redes',
     inicio: 'Início do blog',
   },

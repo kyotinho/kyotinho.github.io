@@ -28,6 +28,27 @@
   color-scheme: dark;
 }
 
+/* Tema chocolate (liberado na caça aos ovos da Páscoa): uma paleta sobre o
+   escuro (data-theme='dark' continua), marrom com dourado e verde. */
+html[data-paleta='chocolate'][data-theme='dark'] {
+  --fundo: #1c120b;
+  --superficie: #26190f;
+  --superficie-2: #2f2015;
+  --linha: #3f2c1c;
+  --linha-forte: #5c4330;
+  --texto: #f2e6d2;
+  --texto-suave: #bba383;
+  --ambar: #e6b84a;
+  --ambar-suave: #e6b84a26;
+  --sobre-ambar: #1c120b;
+  --sobe: #86c97f;
+  --desce: #ff8f7a;
+  --info: #9cc0ff;
+  --dica: #86c97f;
+  --aviso: #e6b84a;
+  --perigo: #ff8f7a;
+}
+
 :root[data-theme='light'] {
   --fundo: #ebeae5;
   --superficie: #f6f5f1;

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../config';
 import { estacaoDe } from '../lib/estacoes';
+import { temaEfetivo } from '../lib/tema';
 import { IDIOMAS, LOCALE, OG_LOCALE, idiomaDe, textos, url } from '../i18n';
 
 export interface Props {
@@ -57,17 +58,23 @@ const outrosIdiomas = JSON.stringify(IDIOMAS.filter((l) => l !== 'pt'));
     }
   } catch (e) {}
 
-  // Tema: "claro", "escuro" ou nada (segue o sistema).
+  // Tema: "claro", "escuro", "chocolate" (só com a liberação da Páscoa) ou nada (segue o sistema).
+  // O chocolate é uma paleta sobre o escuro: data-theme="dark" + data-paleta="chocolate".
   var sistema = window.matchMedia('(prefers-color-scheme: dark)');
-  function temaSalvo() { try { return localStorage.getItem('tema'); } catch (e) { return null; } }
+  function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function aplicar() {
-    var t = temaSalvo();
-    raiz.setAttribute('data-theme', (t ? t === 'escuro' : sistema.matches) ? 'dark' : 'light');
+    var liberado = ler('tema-chocolate') === '1';
+    var t = (${temaEfetivo.toString()})(ler('tema'), liberado, sistema.matches);
+    raiz.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark');
+    if (t === 'chocolate') raiz.setAttribute('data-paleta', 'chocolate'); else raiz.removeAttribute('data-paleta');
+    if (liberado) raiz.setAttribute('data-chocolate', ''); else raiz.removeAttribute('data-chocolate');
   }
   aplicar();
   window.__aplicarTema = aplicar;
   sistema.addEventListener('change', function () {
-    if (!temaSalvo()) { aplicar(); window.dispatchEvent(new CustomEvent('tema-mudou')); }
+    var antes = raiz.getAttribute('data-theme');
+    aplicar();
+    if (raiz.getAttribute('data-theme') !== antes) window.dispatchEvent(new CustomEvent('tema-mudou'));
   });
   // Estação (decorações sazonais): pela data de quem visita; ?estacao=natal|nenhuma força.
   try {

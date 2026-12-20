@@ -48,3 +48,9 @@ test('textos da Páscoa existem nos 7 idiomas, traduzidos', () => {
     }
   }
 });
+
+test('nome do tema chocolate nos 7 idiomas', () => {
+  const esperado = { pt: 'chocolate', en: 'chocolate', es: 'chocolate', fr: 'chocolat', de: 'Schokolade', it: 'cioccolato', zh: '巧克力' };
+  for (const [lang, x] of Object.entries(TODOS))
+    assert.equal((x as { nav: { temas: Record<string, string> } }).nav.temas.chocolate, esperado[lang as keyof typeof esperado], lang);
+});

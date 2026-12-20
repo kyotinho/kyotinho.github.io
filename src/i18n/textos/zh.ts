@@ -14,7 +14,7 @@ export const zh: Textos = {
     pular: '跳到正文',
     idioma: '语言',
     tema: '主题',
-    temas: { claro: '浅色', escuro: '深色', auto: '自动' },
+    temas: { claro: '浅色', escuro: '深色', auto: '自动', chocolate: '巧克力' },
     redes: '链接',
     inicio: '博客首页',
   },

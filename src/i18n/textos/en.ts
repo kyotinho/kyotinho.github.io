@@ -14,7 +14,7 @@ export const en: Textos = {
     pular: 'Skip to content',
     idioma: 'Language',
     tema: 'Theme',
-    temas: { claro: 'light', escuro: 'dark', auto: 'auto' },
+    temas: { claro: 'light', escuro: 'dark', auto: 'auto', chocolate: 'chocolate' },
     redes: 'Links',
     inicio: 'Blog home',
   },

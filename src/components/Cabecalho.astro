@@ -59,7 +59,8 @@ const itens = [
         </ul>
       </details>
 
-      <!-- Mostra o tema para o qual o clique leva: no escuro aparece o sol (claro), no claro aparece a lua (escuro). -->
+      <!-- Mostra o tema para o qual o clique leva: no escuro aparece o sol (claro), no claro aparece a lua (escuro).
+           Com o tema chocolate liberado: no escuro aparece o tablete (chocolate) e no chocolate, o sol. -->
       <button type="button" class="tema" data-botao-tema>
         <span class="no-escuro">
           <span class="sr">{t.nav.tema}: {t.nav.temas.claro}</span>
@@ -72,6 +73,13 @@ const itens = [
           <span class="sr">{t.nav.tema}: {t.nav.temas.escuro}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z" />
+          </svg>
+        </span>
+        <span class="no-chocolate">
+          <span class="sr">{t.nav.tema}: {t.nav.temas.chocolate}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="5" y="3.5" width="14" height="17" rx="1.5" />
+            <path d="M5 9.2h14M5 14.8h14M12 3.5v17" />
           </svg>
         </span>
       </button>
@@ -105,14 +113,17 @@ const itens = [
 </header>
 
 <script>
-  // Tema: um clique alterna entre claro e escuro (até o primeiro clique, segue o sistema).
-  // O tema novo se espalha em círculo a partir do botão; sem suporte ou com menos movimento, troca direto.
+  import { proximoTema, type Tema } from '../lib/tema';
+  // Tema: um clique leva ao próximo (claro → escuro → chocolate, se liberado → claro).
+  // Até o primeiro clique, segue o sistema. O tema novo se espalha em círculo a partir
+  // do botão; sem suporte ou com menos movimento, troca direto.
   const botaoTema = document.querySelector<HTMLButtonElement>('[data-botao-tema]');
   botaoTema?.addEventListener('click', () => {
-    const escuro = document.documentElement.getAttribute('data-theme') !== 'light';
+    const raiz = document.documentElement;
+    const atual: Tema = raiz.hasAttribute('data-paleta') ? 'chocolate' : raiz.getAttribute('data-theme') === 'light' ? 'claro' : 'escuro';
     const trocar = () => {
       try {
-        localStorage.setItem('tema', escuro ? 'claro' : 'escuro');
+        localStorage.setItem('tema', proximoTema(atual, raiz.hasAttribute('data-chocolate')));
       } catch {}
       (window as any).__aplicarTema?.();
       window.dispatchEvent(new CustomEvent('tema-mudou'));
@@ -394,8 +405,14 @@ const itens = [
   }
 
   :global(html[data-theme='light']) .no-escuro,
-  :global(html[data-theme='dark']) .no-claro {
+  :global(html[data-theme='dark']) .no-claro,
+  .tema > .no-chocolate,
+  :global(html[data-chocolate][data-theme='dark']:not([data-paleta])) .no-escuro {
     display: none;
+  }
+
+  :global(html[data-chocolate][data-theme='dark']:not([data-paleta])) .tema > .no-chocolate {
+    display: grid;
   }
 
   @media (max-width: 64rem) {
