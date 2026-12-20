@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { svgLuzes } from '../src/lib/natal.ts';
+import { svgLuzes, svgPixel } from '../src/lib/natal.ts';
 
 const conta = (s: string, sub: string) => s.split(sub).length - 1;
 
@@ -19,4 +19,21 @@ test('svgLuzes: determinístico e com cores em ciclo', () => {
   assert.equal(svgLuzes(500), svgLuzes(500));
   assert.match(svgLuzes(320), /#ff5a4e/);
   assert.match(svgLuzes(320), /#5aa8ff/);
+});
+
+test('svgPixel: um rect por pixel com cor, escala no tamanho', () => {
+  const s = svgPixel(['ab', '.a'], { a: '#f00', b: '#0f0' }, 4);
+  assert.equal(conta(s, '<rect'), 3);
+  assert.match(s, /width="8"/);
+  assert.match(s, /height="8"/);
+  assert.match(s, /shape-rendering="crispEdges"/);
+});
+
+test('svgPixel: caractere fora da paleta não desenha nada', () => {
+  assert.equal(conta(svgPixel(['xyz'], { a: '#f00' }, 2), '<rect'), 0);
+});
+
+test('svgPixel: classe opcional por caractere (enfeites que piscam)', () => {
+  const s = svgPixel(['ar'], { a: '#f00', r: '#00f' }, 1, { r: 'enfeite' });
+  assert.equal(conta(s, 'class="enfeite"'), 1);
 });

@@ -33,3 +33,28 @@ export function svgLuzes(largura: number): string {
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="40" viewBox="0 0 ${largura} 40" aria-hidden="true" focusable="false"><defs>${defs}</defs>${corpo}</svg>`;
 }
+
+/**
+ * Pixel art a partir de uma grade de caracteres: cada caractere da `paleta` vira
+ * um quadrado; os outros ficam transparentes. `classes` marca caracteres que
+ * precisam de animação (ex.: enfeites que piscam).
+ */
+export function svgPixel(
+  linhas: string[],
+  paleta: Record<string, string>,
+  escala: number,
+  classes: Record<string, string> = {},
+): string {
+  const altura = linhas.length;
+  const largura = Math.max(0, ...linhas.map((l) => l.length));
+  let rects = '';
+  linhas.forEach((linha, y) =>
+    [...linha].forEach((ch, x) => {
+      const cor = paleta[ch];
+      if (!cor) return;
+      const cls = classes[ch] ? ` class="${classes[ch]}" style="--i:${x + y}"` : '';
+      rects += `<rect${cls} x="${x}" y="${y}" width="1.02" height="1.02" fill="${cor}"/>`;
+    }),
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura * escala}" height="${altura * escala}" viewBox="0 0 ${largura} ${altura}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${rects}</svg>`;
+}

@@ -1,0 +1,115 @@
+---
+// Árvore de Natal em pixel art apoiada na linha do rodapé, com presentes e
+// "feliz natal" no idioma da página. Só aparece com html[data-estacao="natal"].
+import { idiomaDe, textos } from '../../i18n';
+import { svgPixel } from '../../lib/natal';
+
+const t = textos(idiomaDe(Astro.url));
+
+const L = 25; // colunas
+const meio = 12;
+const vazia = () => Array.from({ length: L }, () => '.');
+const grade: string[][] = [];
+// Estrela
+for (const l of ['............Y............', '..........YYYYY..........', '...........YYY...........', '...........Y.Y...........'])
+  grade.push([...l]);
+// Três camadas de galhos: [meia-largura inicial, linhas]
+const camadas: [number, number][] = [[1, 5], [2, 6], [3, 7]];
+const ENFEITES = 'rabp';
+let n = 0;
+for (const [ini, linhas] of camadas) {
+  for (let k = 0; k < linhas; k++) {
+    const linha = vazia();
+    const meia = ini + k * 1.5;
+    for (let x = Math.ceil(meio - meia); x <= Math.floor(meio + meia); x++) {
+      const borda = x <= meio - meia + 1 || x >= meio + meia - 1;
+      const y = grade.length;
+      let ch = borda ? 'd' : x < meio ? 'G' : 'H';
+      if (!borda && (x - y * 2 + 60) % 9 === 0 && y % 2 === 0) ch = 'l'; // festão
+      else if (!borda && (x * 7 + y * 5) % 11 === 0) ch = ENFEITES[n++ % ENFEITES.length]; // bolas
+      linha[x] = ch;
+    }
+    grade.push(linha);
+  }
+}
+for (const l of [
+  '..........TTTTT..........',
+  '..cRc.....TTTTT....kBk...',
+  '..RRWRR............BBWBB.',
+  '..RRWRR...pppWp....BBWBB.',
+  '..WWWWW...pppWp.yy.WWWWW.',
+  '..RRWRR...WWWWW.yW.BBWBB.',
+  '..RRWRR...pppWp.yy.BBWBB.',
+])
+  grade.push([...l]);
+
+const paleta = {
+  Y: '#ffd84a', d: '#1d5c33', G: '#2a8a4b', H: '#33a058', l: '#f3d27a',
+  r: '#ff4d4d', a: '#ffb648', b: '#5aa8ff', p: '#d48cff',
+  T: '#7a4a28', R: '#d63b3b', W: '#f3efe6', B: '#3d7be0', c: '#ff8a80', k: '#9cc7ff', y: '#e8b52e',
+};
+const svg = svgPixel(grade.map((l) => l.join('')), paleta, 4, { r: 'enfeite', a: 'enfeite', b: 'enfeite', p: 'enfeite', Y: 'estrela' });
+---
+
+<div class="arvore" aria-hidden="true">
+  <Fragment set:html={svg} />
+  <span>{t.natal.felizNatal} ✦</span>
+</div>
+
+<style>
+  .arvore {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: var(--margem-lateral);
+    margin-bottom: -1px;
+    align-items: flex-end;
+    gap: 0.8rem;
+    pointer-events: none;
+  }
+
+  :global(html[data-estacao='natal']) .arvore {
+    display: flex;
+  }
+
+  .arvore :global(svg) {
+    display: block;
+    width: auto;
+    height: 92px;
+  }
+
+  .arvore span {
+    margin-bottom: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ambar);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 40rem) {
+    .arvore :global(svg) {
+      height: 68px;
+    }
+
+    .arvore span {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arvore :global(.enfeite) {
+      animation: brilho 1.8s steps(2, jump-none) infinite;
+      animation-delay: calc(var(--i) * -0.29s);
+    }
+
+    .arvore :global(.estrela) {
+      animation: brilho 2.6s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes brilho {
+    50% {
+      opacity: 0.45;
+    }
+  }
+</style>

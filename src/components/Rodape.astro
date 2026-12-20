@@ -1,12 +1,14 @@
 ---
 import { SITE } from '../config';
 import { idiomaDe, textos, url } from '../i18n';
+import Arvore from './natal/Arvore.astro';
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 ---
 
 <footer class="rodape">
   <div class="recipiente rodape-linha">
+    <Arvore />
     <p class="links">
       <a href={url(lang, '/acompanhar/')}>{t.nav.acompanhar}</a>
       <a href="/rss.xml">rss</a>
@@ -25,6 +27,7 @@ const t = textos(lang);
   }
 
   .rodape-linha {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
