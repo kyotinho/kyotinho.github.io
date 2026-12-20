@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lerOuvindo, urlOuvindo, urlUltima } from '../src/lib/listenbrainz.ts';
+import { juntar, lerOuvindo, urlOuvindo, urlUltima } from '../src/lib/listenbrainz.ts';
 
 const escuta = (extra: Record<string, unknown> = {}, meta: Record<string, unknown> = {}) => ({
   track_metadata: {
@@ -44,4 +44,22 @@ test('vazio ou formato inesperado vira null', () => {
 test('urls da API com o usuário codificado', () => {
   assert.equal(urlOuvindo('meu usuario'), 'https://api.listenbrainz.org/1/user/meu%20usuario/playing-now');
   assert.equal(urlUltima('kyoto'), 'https://api.listenbrainz.org/1/user/kyoto/listens?count=1');
+});
+
+test('juntar: tocando agora sem capa pega capa e link da última escuta igual', () => {
+  const agora = { musica: 'National Anthem', artista: 'Lana Del Rey', capa: null, url: null, tocando: true };
+  const ultima = { musica: 'national anthem', artista: 'Lana Del Rey', capa: 'https://c/x.jpg', url: 'https://open.spotify.com/track/1', tocando: false };
+  assert.deepEqual(juntar(agora, ultima), { ...agora, capa: 'https://c/x.jpg', url: 'https://open.spotify.com/track/1' });
+});
+
+test('juntar: música diferente não herda capa nem link', () => {
+  const agora = { musica: 'A', artista: 'X', capa: null, url: null, tocando: true };
+  const ultima = { musica: 'B', artista: 'X', capa: 'https://c/x.jpg', url: 'https://u', tocando: false };
+  assert.deepEqual(juntar(agora, ultima), agora);
+});
+
+test('juntar: sem tocando agora usa a última; sem nada devolve null', () => {
+  const ultima = { musica: 'B', artista: 'X', capa: null, url: null, tocando: false };
+  assert.deepEqual(juntar(null, ultima), ultima);
+  assert.equal(juntar(null, null), null);
 });

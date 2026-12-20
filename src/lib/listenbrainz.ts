@@ -45,3 +45,17 @@ export function lerOuvindo(json: unknown): Ouvindo | null {
 
   return { musica, artista, capa, url, tocando: e?.playing_now === true || payload?.playing_now === true };
 }
+
+const mesma = (a: Ouvindo, b: Ouvindo) =>
+  a.musica.trim().toLowerCase() === b.musica.trim().toLowerCase() &&
+  a.artista.trim().toLowerCase() === b.artista.trim().toLowerCase();
+
+/**
+ * O "tocando agora" que vem do importador do Last.fm não traz capa nem link;
+ * a última escuta (do Spotify) traz. Se for a mesma música, completa uma com a outra.
+ */
+export function juntar(agora: Ouvindo | null, ultima: Ouvindo | null): Ouvindo | null {
+  if (!agora) return ultima;
+  if (!ultima || !mesma(agora, ultima)) return agora;
+  return { ...agora, capa: agora.capa ?? ultima.capa, url: agora.url ?? ultima.url };
+}

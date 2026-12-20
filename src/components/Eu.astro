@@ -38,7 +38,7 @@ const t = textos(lang);
 </aside>
 
 <script>
-  import { lerOuvindo, urlOuvindo, urlUltima } from '../lib/listenbrainz';
+  import { juntar, lerOuvindo, urlOuvindo, urlUltima } from '../lib/listenbrainz';
 
   const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -154,20 +154,22 @@ const t = textos(lang);
     const rotulo = w.querySelector('[data-musica-rotulo]')!;
     const nome = w.querySelector('[data-musica-nome]')!;
     const artista = w.querySelector('[data-musica-artista]')!;
+    const perfil = w.href;
     const atualizar = async () => {
       if (document.visibilityState !== 'visible') return;
       try {
         const ler = async (u: string) => {
-          const r = await fetch(u, { signal: AbortSignal.timeout(8000) });
-          return r.ok ? lerOuvindo(await r.json()) : null;
+          const r = await fetch(u, { signal: AbortSignal.timeout(8000) }).catch(() => null);
+          return r?.ok ? lerOuvindo(await r.json()) : null;
         };
-        const f = (await ler(urlOuvindo(usuario))) ?? (await ler(urlUltima(usuario)));
+        const [agora, ultima] = await Promise.all([ler(urlOuvindo(usuario)), ler(urlUltima(usuario))]);
+        const f = juntar(agora, ultima);
         if (!f) return;
         rotulo.textContent = f.tocando ? w.dataset.txtTocando! : w.dataset.txtUltima!;
         nome.textContent = f.musica;
         artista.textContent = f.artista;
         w.classList.toggle('tocando', f.tocando);
-        if (f.url) w.href = f.url;
+        w.href = f.url ?? perfil;
         if (f.capa) {
           capa.src = f.capa;
           capa.hidden = false;
