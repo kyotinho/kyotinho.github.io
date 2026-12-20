@@ -25,6 +25,8 @@
   --dica: #73d08f;
   --aviso: #ffb000;
   --perigo: #ff7a6b;
+  /* Grain: ruído claro e bem fraco, por baixo de todo o conteúdo. */
+  --grao: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .022 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   color-scheme: dark;
 }
 
@@ -45,6 +47,7 @@
   --dica: #1d7a3d;
   --aviso: #8f5200;
   --perigo: #b3261e;
+  --grao: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .022 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   color-scheme: light;
 }
 
@@ -70,7 +73,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--fundo);
+  background: var(--grao) var(--fundo);
 }
 
 body {
@@ -78,7 +81,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--fundo);
+  /* Transparente: o fundo (com o grain) é o do <html>. */
+  background: transparent;
   color: var(--texto);
   font-family: var(--serifa);
   font-size: 1.1875rem;
@@ -107,6 +111,22 @@ a {
 
 a:hover {
   text-decoration-color: var(--ambar);
+}
+
+/* Links de texto (notas e subtítulo do hero): no hover, uma linha âmbar corre por cima do sublinhado. */
+.prosa a:not([data-footnote-ref]),
+.linha-fina a {
+  background: linear-gradient(var(--ambar), var(--ambar)) 0 calc(100% - 0.04em) / 0 0.09em no-repeat;
+  transition:
+    background-size 0.25s ease,
+    text-decoration-color 0.15s,
+    color 0.15s;
+}
+
+.prosa a:not([data-footnote-ref]):hover,
+.linha-fina a:hover {
+  background-size: 100% 0.09em;
+  text-decoration-color: transparent;
 }
 
 :focus-visible {
