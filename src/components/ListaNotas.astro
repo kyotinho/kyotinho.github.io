@@ -34,7 +34,7 @@ for (const n of notas) {
                 {formatarData(lang, n.data.date, 'curta')}
               </time>
               <div class="texto">
-                <a class="titulo" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
+                <a class="titulo seta-hover" href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>
                   {n.data.title}
                 </a>
                 <p class="resumo" lang={n.data.idioma}>{n.data.description}</p>
@@ -132,34 +132,9 @@ for (const n of notas) {
     text-decoration-color: var(--ambar);
   }
 
-  /* Mesmo ">" do item ativo do menu, fora do fluxo para o título não andar. */
+  /* contém o ">" da classe global .seta-hover */
   .texto {
     position: relative;
-  }
-
-  .titulo::before {
-    content: '>';
-    position: absolute;
-    left: -0.95em;
-    font-family: var(--mono);
-    font-size: 0.8em;
-    line-height: 1.6;
-    color: var(--ambar);
-    opacity: 0;
-    transform: translateX(-0.3em);
-    transition: opacity 0.15s, transform 0.15s;
-    pointer-events: none;
-  }
-
-  .titulo:is(:hover, :focus-visible)::before {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .titulo::before {
-      transition: none;
-    }
   }
 
   .resumo {

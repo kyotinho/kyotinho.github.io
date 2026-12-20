@@ -251,6 +251,34 @@ html[lang^='zh'] {
   font-synthesis-style: none;
 }
 
+/* ">" âmbar no hover/foco de um link de lista, igual ao do item ativo do menu.
+   Fica fora do fluxo (o pai precisa de position: relative) e fora do nome acessível (/ ''). */
+.seta-hover::before {
+  content: '>';
+  content: '>' / '';
+  position: absolute;
+  left: -0.85em;
+  font-family: var(--mono);
+  font-size: 0.8em;
+  line-height: 1.6;
+  color: var(--ambar);
+  opacity: 0;
+  transform: translateX(-0.3em);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+.seta-hover:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seta-hover::before {
+    transition: none;
+  }
+}
+
 /* Troca de página: um crossfade curto entre documentos (navegadores sem suporte só navegam). */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

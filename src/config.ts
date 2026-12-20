@@ -5,6 +5,7 @@ export const SITE = {
   autor: 'William',
   url: 'https://kyotinho.github.io',
   readme: 'https://github.com/kyotinho/kyotinho',
+  codigo: 'https://github.com/kyotinho/kyotinho.github.io',
 };
 
 // Assuntos possíveis de uma nota (campo `assunto`), na ordem em que aparecem.

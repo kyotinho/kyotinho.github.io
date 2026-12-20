@@ -59,7 +59,7 @@ export const de: Textos = {
   },
   console: {
     ola: 'Hallo! Wer die Konsole öffnet, ist hier genau richtig.',
-    codigo: 'Der Code dieses Blogs ist offen:',
+    codigo: 'Der Code dieses Blogs ist öffentlich:',
   },
   faixa: {
     rotulo: 'Kennzahlen der brasilianischen Zentralbank',

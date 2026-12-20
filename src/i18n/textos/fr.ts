@@ -59,7 +59,7 @@ export const fr: Textos = {
   },
   console: {
     ola: "Salut ! Si tu as ouvert la console, on va bien s'entendre.",
-    codigo: 'Le code de ce blog est ouvert :',
+    codigo: 'Le code de ce blog est public :',
   },
   faixa: {
     rotulo: 'Indicateurs de la Banque centrale du Brésil',
