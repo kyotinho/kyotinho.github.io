@@ -1,0 +1,83 @@
+---
+// Névoa de cemitério no lugar da neve: camadas de gradiente que deslizam devagar,
+// atrás do conteúdo (mais densa embaixo). Só CSS; parada com movimento reduzido.
+---
+
+<div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<style is:global>
+  .nevoa {
+    display: none;
+  }
+
+  /* O body fica transparente para a névoa (z-index -1) aparecer entre o fundo e o conteúdo. */
+  html[data-estacao='halloween']:not([data-natal-desligado]) body {
+    background: transparent;
+  }
+
+  html[data-estacao='halloween']:not([data-natal-desligado]) .nevoa {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    --cor-nevoa: rgba(120, 120, 132, 0.16);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+  }
+
+  html[data-estacao='halloween'][data-theme='dark'] .nevoa {
+    --cor-nevoa: rgba(200, 230, 215, 0.075);
+  }
+
+  .nevoa i {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 70%;
+    bottom: -10%;
+    background:
+      radial-gradient(ellipse 22% 38% at 12% 70%, var(--cor-nevoa), transparent 70%),
+      radial-gradient(ellipse 28% 30% at 38% 80%, var(--cor-nevoa), transparent 70%),
+      radial-gradient(ellipse 20% 42% at 62% 65%, var(--cor-nevoa), transparent 70%),
+      radial-gradient(ellipse 30% 34% at 88% 78%, var(--cor-nevoa), transparent 70%);
+  }
+
+  .nevoa i:nth-child(2) {
+    bottom: 5%;
+    opacity: 0.7;
+    transform: scaleX(-1);
+  }
+
+  .nevoa i:nth-child(3) {
+    bottom: -20%;
+    height: 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nevoa i:nth-child(1) {
+      animation: nevoa-anda 90s linear infinite alternate;
+    }
+
+    .nevoa i:nth-child(2) {
+      animation: nevoa-volta 120s linear infinite alternate;
+    }
+
+    .nevoa i:nth-child(3) {
+      animation: nevoa-anda 70s linear infinite alternate-reverse;
+    }
+  }
+
+  @keyframes nevoa-anda {
+    to {
+      translate: 25% 0;
+    }
+  }
+
+  @keyframes nevoa-volta {
+    to {
+      translate: -25% 0;
+    }
+  }
+</style>

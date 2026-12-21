@@ -86,3 +86,8 @@ export const ARANHA: string[] = [
 ];
 
 export const PALETA_HALLOWEEN: Record<string, string> = {'w':  '#f4f1ea',  'W':  '#a9a397',  'k':  '#15161a',  's':  '#8f949c',  'S':  '#5d626a',  't':  '#2c2f34',  'e':  '#4a3a2a',  'o':  '#f08a24',  'O':  '#b85a12',  'g':  '#4a7a2c',  'y':  '#ffd84a',  'l':  '#9aa0a8',  'r':  '#d8402f'};
+
+/** Fantasmas passam pela inicial: sozinhos na 1ª vez da visita e de novo ao religar os enfeites. */
+export function devePassar(o: { inicial: boolean; jaPassou: boolean; ligado: boolean; grande: boolean; semMovimento: boolean; clique: boolean }): boolean {
+  return o.ligado && o.inicial && o.grande && !o.semMovimento && (o.clique || !o.jaPassou);
+}

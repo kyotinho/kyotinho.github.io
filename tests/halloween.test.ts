@@ -15,3 +15,14 @@ test('desenhos de halloween são grades retangulares com cores conhecidas', () =
   assert.equal(H.FANTASMA_A[0].length, H.FANTASMA_B[0].length);
   assert.ok(H.TUMULO.some((l) => l.includes('t')), 'TUMULO com letras RIP (cor t)');
 });
+
+test('devePassar: fantasmas sozinhos na 1ª vez da inicial e de novo ao religar', () => {
+  const base = { inicial: true, jaPassou: false, ligado: true, grande: true, semMovimento: false, clique: false };
+  assert.equal(H.devePassar(base), true);
+  assert.equal(H.devePassar({ ...base, jaPassou: true }), false);
+  assert.equal(H.devePassar({ ...base, jaPassou: true, clique: true }), true);
+  assert.equal(H.devePassar({ ...base, ligado: false }), false);
+  assert.equal(H.devePassar({ ...base, inicial: false }), false);
+  assert.equal(H.devePassar({ ...base, grande: false }), false);
+  assert.equal(H.devePassar({ ...base, semMovimento: true, clique: true }), false);
+});

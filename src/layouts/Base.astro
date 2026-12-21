@@ -7,6 +7,8 @@ import Fogos from '../components/anonovo/Fogos.astro';
 import Ovos from '../components/pascoa/Ovos.astro';
 import Premio from '../components/pascoa/Premio.astro';
 import Abril from '../components/abril/Abril.astro';
+import Nevoa from '../components/halloween/Nevoa.astro';
+import Fantasmas from '../components/halloween/Fantasmas.astro';
 import { LOCALE, idiomaDe, textos } from '../i18n';
 
 type Props = import('../components/BaseHead.astro').Props;
@@ -33,6 +35,8 @@ const t = textos(lang);
     <Ovos />
     <Premio alvo="caca" />
     <Abril />
+    <Nevoa />
+    <Fantasmas />
 
     <script>
       // Revelação sutil ao rolar. Sem movimento para quem pediu menos movimento.

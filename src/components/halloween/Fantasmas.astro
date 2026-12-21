@@ -1,0 +1,130 @@
+---
+// Fantasmas em pixel art que passam flutuando pelo pé do topo da inicial e somem
+// atravessando a faixa (ou a borda do topo). Sozinhos na 1ª vez da visita e de novo
+// quando o botão religa os enfeites. Só em tela grande e sem movimento reduzido.
+import { svgPixel } from '../../lib/natal';
+import { FANTASMA_A, FANTASMA_B, PALETA_HALLOWEEN } from '../../lib/halloween';
+const a = svgPixel(FANTASMA_A, PALETA_HALLOWEEN, 3);
+const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
+---
+
+<template data-fantasma-quadros><Fragment set:html={a} /><Fragment set:html={b} /></template>
+
+<script>
+  import { devePassar } from '../../lib/halloween';
+
+  const raiz = document.documentElement;
+  if (raiz.dataset.estacao === 'halloween') {
+    const ligado = () => !raiz.hasAttribute('data-natal-desligado');
+    const condicoes = (clique: boolean) => {
+      let jaPassou = false;
+      try {
+        jaPassou = sessionStorage.getItem('fantasmas-passaram') === '1';
+      } catch {}
+      return {
+        inicial: !!document.querySelector('.hero'),
+        jaPassou,
+        ligado: ligado(),
+        grande: window.matchMedia('(min-width: 56rem)').matches,
+        semMovimento: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        clique,
+      };
+    };
+
+    let palco: HTMLElement | null = null;
+    const timers: number[] = [];
+    const remover = () => {
+      timers.splice(0).forEach(clearInterval);
+      palco?.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+      palco?.remove();
+      palco = null;
+    };
+
+    const passar = () => {
+      const hero = document.querySelector<HTMLElement>('.hero');
+      const tpl = document.querySelector<HTMLTemplateElement>('[data-fantasma-quadros]');
+      if (palco || !hero || !tpl) return;
+      try {
+        sessionStorage.setItem('fantasmas-passaram', '1');
+      } catch {}
+      const faixa = document.querySelector<HTMLElement>('.faixa');
+      const h = hero.getBoundingClientRect();
+      const chao = (faixa?.getBoundingClientRect().top ?? h.bottom) + scrollY;
+      const ALT = 90;
+      palco = document.createElement('div');
+      palco.className = 'palco-fantasmas';
+      palco.dataset.fantasmas = '';
+      palco.setAttribute('aria-hidden', 'true');
+      Object.assign(palco.style, { top: `${chao - ALT}px`, left: `${h.left + scrollX}px`, width: `${h.width}px`, height: `${ALT}px` });
+      document.body.append(palco);
+      const destino = h.width * 0.8;
+      const finais: Promise<unknown>[] = [];
+      [0, 750, 1500].forEach((atraso, n) => {
+        const f = document.createElement('div');
+        f.className = 'fantasma';
+        f.append(tpl.content.cloneNode(true));
+        f.style.bottom = `${12 + n * 10}px`;
+        palco!.append(f);
+        const [qa, qb] = f.querySelectorAll('svg');
+        qb.style.display = 'none';
+        timers.push(
+          window.setInterval(() => {
+            const vez = qa.style.display === 'none';
+            qa.style.display = vez ? '' : 'none';
+            qb.style.display = vez ? 'none' : '';
+          }, 240),
+        );
+        const larg = 36;
+        const ate = destino - larg - n * 46;
+        const quadros = Array.from({ length: 9 }, (_, i) => {
+          const x = -larg - 10 + ((ate + larg + 10) * i) / 8;
+          return { transform: `translate(${x}px, ${i % 2 ? -8 : 0}px)` };
+        });
+        const voar = f.animate(quadros, { duration: 5200, delay: atraso, easing: 'linear', fill: 'both' });
+        finais.push(
+          voar.finished.then(
+            () =>
+              f.animate(
+                [
+                  { transform: `translate(${ate}px, 0)`, opacity: 1 },
+                  { transform: `translate(${ate + 20}px, ${ALT}px)`, opacity: 0 },
+                ],
+                { duration: 1100, easing: 'ease-in', fill: 'forwards' },
+              ).finished,
+          ),
+        );
+      });
+      Promise.all(finais)
+        .catch(() => {})
+        .finally(() => remover());
+    };
+
+    if (devePassar(condicoes(false))) passar();
+    window.addEventListener('natal-mudou', (e) => {
+      if ((e as CustomEvent<boolean>).detail) {
+        if (devePassar(condicoes(true))) passar();
+      } else remover();
+    });
+  }
+</script>
+
+<style is:global>
+  .palco-fantasmas {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .fantasma {
+    position: absolute;
+    left: 0;
+    image-rendering: pixelated;
+    opacity: 0.92;
+  }
+
+  .fantasma svg {
+    display: block;
+    max-width: none;
+  }
+</style>
