@@ -7,23 +7,26 @@ import {
 
 const seq = (...v: number[]) => { let i = 0; return () => v[i++ % v.length]; };
 
-test('14 esconderijos com ids únicos; 12 sempre existem (nota e tag dependem de haver notas)', () => {
-  assert.equal(ESCONDERIJOS.length, 14);
-  assert.equal(new Set(ESCONDERIJOS.map((e) => e.id)).size, 14);
-  assert.equal(disponiveis({ notas: false, tags: false }).length, 12);
-  assert.deepEqual(disponiveis({ notas: true, tags: true }).length, 14);
-  assert.ok(!disponiveis({ notas: false, tags: false }).includes('nota'));
-  assert.ok(!disponiveis({ notas: false, tags: false }).includes('tag'));
-  assert.deepEqual(disponiveis({ notas: true, tags: false }).filter((id) => id === 'tag'), []);
+test('os 5 ovos ficam sempre na inicial, nos mesmos 5 esconderijos', () => {
   assert.equal(TOTAL_OVOS, 5);
+  assert.deepEqual(ESCONDERIJOS.map((e) => e.id), ['prompt', 'titulo', 'foto', 'musica', 'destaque']);
+  assert.ok(ESCONDERIJOS.every((e) => e.pagina === 'inicio'));
+  assert.deepEqual(disponiveis({ notas: false, tags: false }).sort(), ['destaque', 'foto', 'musica', 'prompt', 'titulo']);
+  for (let k = 0; k < 50; k++) assert.deepEqual(sortear(Math.random).ovos.slice().sort(), ['destaque', 'foto', 'musica', 'prompt', 'titulo']);
 });
 
-test('sortear e lerCaca respeitam os disponíveis', () => {
-  const ids = disponiveis({ notas: false, tags: false });
-  for (let k = 0; k < 200; k++) assert.ok(sortear(Math.random, ids).ovos.every((id) => ids.includes(id)));
-  const comNota = JSON.stringify({ ovos: ['nota', 'titulo', 'foto', 'faixa', 'bento'], achados: [] });
-  assert.ok(!lerCaca(comNota, Math.random, ids).ovos.includes('nota'));
-  assert.ok(lerCaca(comNota, Math.random).ovos.includes('nota'));
+test('nenhuma outra página tem ovo', () => {
+  const c = sortear(Math.random);
+  assert.equal(daPagina(c, 'inicio').length, 5);
+  for (const t of ['timeline', 'certificados', 'acompanhar', 'sobre', 'secao', 'nota', 'assunto', 'tag'] as const)
+    assert.deepEqual(daPagina(c, t), [], t);
+});
+
+test('caça antiga com esconderijos que não existem mais recomeça', () => {
+  const antiga = JSON.stringify({ ovos: ['titulo', 'foto', 'faixa', 'bento', 'rodape'], achados: ['faixa'] });
+  const c = lerCaca(antiga, Math.random, disponiveis({ notas: true, tags: true }));
+  assert.deepEqual(c.achados, []);
+  assert.deepEqual(c.ovos.slice().sort(), ['destaque', 'foto', 'musica', 'prompt', 'titulo']);
 });
 
 test('tipoDePagina', () => {
@@ -53,8 +56,8 @@ test('sortear dá 5 distintos e conhecidos', () => {
 
 test('lerCaca: inválido ou ids desconhecidos sorteiam de novo', () => {
   for (const j of [null, '', '{', 'null', '[]', '{"ovos":["x","y","z","w","v"],"achados":[]}', '{"ovos":[]}',
-    '{"ovos":["titulo","titulo","foto","faixa","bento"],"achados":[]}',
-    '{"ovos":["titulo","foto","faixa","bento","rodape"],"achados":["nota"]}'])
+    '{"ovos":["titulo","titulo","foto","musica","destaque"],"achados":[]}',
+    '{"ovos":["titulo","foto","prompt","musica","destaque"],"achados":["faixa"]}'])
     assert.equal(new Set(lerCaca(j, Math.random).ovos).size, 5, String(j));
   const ok = achar(sortear(Math.random), 'x');
   const c = achar(ok, ok.ovos[2]);
@@ -72,18 +75,17 @@ test('achar é idempotente e ignora id fora do sorteio', () => {
   assert.equal(c.achados.length, 5);
 });
 
-test('daPagina inclui "todas", tira achados e ignora página desconhecida', () => {
-  const c = achar({ ovos: ['rodape', 'titulo', 'nota', 'tag', 'sobre'], achados: [] }, 'titulo');
-  assert.deepEqual(daPagina(c, 'inicio').map((e) => e.id), ['rodape']);
-  assert.deepEqual(daPagina(c, 'nota').map((e) => e.id).sort(), ['nota', 'rodape']);
+test('daPagina tira os achados e ignora página desconhecida', () => {
+  const c = achar({ ovos: ['prompt', 'titulo', 'foto', 'musica', 'destaque'], achados: [] }, 'titulo');
+  assert.deepEqual(daPagina(c, 'inicio').map((e) => e.id), ['prompt', 'foto', 'musica', 'destaque']);
   assert.deepEqual(daPagina(c, null), []);
 });
 
 test('esconderijoNaPagina cai no seletor alternativo', () => {
-  const faixa = ESCONDERIJOS.find((e) => e.id === 'faixa')!;
-  assert.equal(esconderijoNaPagina(faixa, (s) => s === '.hero'), '.hero');
-  assert.equal(esconderijoNaPagina(faixa, () => true), '.faixa');
-  assert.equal(esconderijoNaPagina(faixa, () => false), null);
+  const musica = ESCONDERIJOS.find((e) => e.id === 'musica')!;
+  assert.equal(esconderijoNaPagina(musica, (s) => s === '[data-eu-foto]'), '[data-eu-foto]');
+  assert.equal(esconderijoNaPagina(musica, () => true), musica.seletores[0]);
+  assert.equal(esconderijoNaPagina(musica, () => false), null);
 });
 
 test('arte do ovo: todas as letras têm cor em todas as paletas', () => {

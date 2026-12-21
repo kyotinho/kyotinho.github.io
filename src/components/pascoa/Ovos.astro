@@ -1,6 +1,6 @@
 ---
-// Páscoa: 5 ovos sorteados (por visita) entre 12 esconderijos do site. O script
-// injeta só os ovos desta página; achar os 5 dispara o prêmio (pascoa/Premio.astro).
+// Páscoa: 5 ovos, todos na inicial, em esconderijos fixos (src/lib/ovos.ts). O script
+// injeta os ovos que faltam achar; achar os 5 dispara o prêmio (pascoa/Premio.astro).
 import { idiomaDe, textos } from '../../i18n';
 import { OVO_LINHAS, PALETAS_OVO, disponiveis } from '../../lib/ovos';
 import { getNotas } from '../../lib/notas';
@@ -13,7 +13,7 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
 ---
 
 <div class="ovos-pascoa" data-ovos data-rotulo={t.pascoa.ovo} data-modelo={t.pascoa.contador} data-possiveis={possiveis.join(' ')} hidden>
-  {PALETAS_OVO.map((p) => <template data-ovo-arte set:html={svgPixel(OVO_LINHAS, p, 3)} />)}
+  {PALETAS_OVO.map((p) => <template data-ovo-arte set:html={svgPixel(OVO_LINHAS, p, 4)} />)}
 </div>
 <p class="contador-ovos" data-contador-ovos role="status" aria-live="polite"></p>
 
@@ -133,8 +133,8 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
     position: absolute;
     z-index: 3;
     display: block;
-    width: 21px;
-    height: 27px;
+    width: 28px;
+    height: 36px;
     padding: 0;
     line-height: 0;
     cursor: pointer;

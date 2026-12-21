@@ -7,31 +7,23 @@ export type Caca = { ovos: string[]; achados: string[] };
 
 export const TOTAL_OVOS = 5;
 
-// Seletores em ordem de preferência: se o primeiro não existe na página (faixa
-// sem dados, nota sem tags), o ovo vai para o próximo, nunca some.
+// Os 5 ovos ficam sempre na inicial, um em cada esconderijo. Seletores em ordem de
+// preferência: se o primeiro não existe, o ovo vai para o próximo, nunca some.
+// O cartão da música é um link: o ovo fica no bloco foto+cartão, no canto de baixo
+// à direita (o canto do cartão), para o clique não abrir o Spotify.
 export const ESCONDERIJOS: Esconderijo[] = [
+  { id: 'prompt', pagina: 'inicio', seletores: ['.hero .prompt'], canto: 'se' },
   { id: 'titulo', pagina: 'inicio', seletores: ['.hero .manchete'], canto: 'sd' },
   { id: 'foto', pagina: 'inicio', seletores: ['[data-eu-foto]'], canto: 'ie' },
-  { id: 'faixa', pagina: 'inicio', seletores: ['.faixa', '.hero'], canto: 'id' },
-  { id: 'bento', pagina: 'inicio', seletores: ['.bento .assuntos', '.bento'], canto: 'sd' },
-  { id: 'rodape', pagina: 'todas', seletores: ['.rodape .rodape-linha'], canto: 'id' },
-  { id: 'timeline', pagina: 'timeline', seletores: ['.pagina .cabeca'], canto: 'sd' },
-  { id: 'certificados', pagina: 'certificados', seletores: ['.pagina .cabeca'], canto: 'ie' },
-  { id: 'acompanhar', pagina: 'acompanhar', seletores: ['.feed', '.pagina .cabeca'], canto: 'sd' },
-  { id: 'prompt', pagina: 'inicio', seletores: ['.hero .prompt'], canto: 'se' },
-  { id: 'sobre', pagina: 'sobre', seletores: ['.pagina .cabeca'], canto: 'id' },
-  { id: 'secao', pagina: 'secao', seletores: ['.pagina .cabeca'], canto: 'se' },
-  { id: 'nota', pagina: 'nota', seletores: ['.pe', '.corpo'], canto: 'id' },
-  { id: 'assunto', pagina: 'assunto', seletores: ['.pagina .cabeca'], canto: 'sd' },
-  { id: 'tag', pagina: 'tag', seletores: ['.pagina .cabeca'], canto: 'ie' },
+  { id: 'musica', pagina: 'inicio', seletores: ['[data-eu]', '[data-eu-foto]'], canto: 'id' },
+  { id: 'destaque', pagina: 'inicio', seletores: ['.bento .destaque', '.bento'], canto: 'id' },
 ];
 
 const TODOS = ESCONDERIJOS.map((e) => e.id);
 
-// Esconderijos que existem neste build: páginas de nota e de tag só existem
-// com notas publicadas (e com tags nelas).
-export function disponiveis(site: { notas: boolean; tags: boolean }): string[] {
-  return TODOS.filter((id) => (id !== 'nota' || site.notas) && (id !== 'tag' || site.tags));
+// Esconderijos que existem neste build (hoje todos ficam na inicial, que sempre existe).
+export function disponiveis(_site: { notas: boolean; tags: boolean }): string[] {
+  return [...TODOS];
 }
 
 export function tipoDePagina(caminho: string): TipoPagina | null {
