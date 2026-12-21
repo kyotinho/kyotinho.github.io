@@ -64,6 +64,11 @@ const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
     white-space: nowrap;
   }
 
+  /* Laranja escuro no claro: o #f08a24 da abóbora não passa no contraste com o fundo claro. */
+  :global(html[data-theme='light']) .texto {
+    color: #a34c00;
+  }
+
   .texto .cmd {
     color: var(--texto-suave);
   }

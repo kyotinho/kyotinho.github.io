@@ -583,6 +583,12 @@ const t = textos(lang);
   /* Uma versão da arte por tema: tinta escura no claro, tinta clara no escuro. */
   /* Halloween: lanterna. A caveira aparece dentro do círculo e a Asa some nele. */
   .moldura :global(img.caveira) {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
     opacity: 0;
     pointer-events: none;
     -webkit-mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), #000 17%, transparent 29%);
