@@ -101,7 +101,7 @@ test('textos de 1º de abril nos 7 idiomas, zoados', () => {
     assert.notEqual(a.destaque, t.bento.destaque, `${lang}: destaque`);
     assert.notEqual(a.sobreTitulo, t.bento.sobreTitulo, `${lang}: sobreTitulo`);
     assert.notEqual(a.lerMenos, t.bento.lerMais, `${lang}: lerMenos`);
-    assert.ok(a.opsec.includes('{n}'), `${lang}: opsec com {n}`);
+    assert.ok(!a.opsec.includes('opsec') && !a.opsec.includes('{n}'), `${lang}: opsec virou "coisas que escrevi"`);
     assert.deepEqual(a.subtitulo.filter((p) => p.a).map((p) => p.a), t.hero.subtitulo.filter((p) => p.a).map((p) => p.a), `${lang}: slugs do subtítulo`);
     assert.notEqual(a.subtitulo.map((p) => p.t).join(''), t.hero.subtitulo.map((p) => p.t).join(''), `${lang}: subtítulo zoado`);
     assert.ok(a.frases.length >= 3, `${lang}: frases`);
@@ -120,7 +120,7 @@ test('textos de 1º de abril nos 7 idiomas, zoados', () => {
   assert.equal(ptA?.legenda, 'cat ~/asa-mitka.pgn');
   assert.equal(ptA?.subtitulo.map((p) => p.t).join(''), 'Por Wiliam, estudanti de Ecomonia e Siência da Computassão (trancou 3 vezes). Estudos e anotassões de quant (perdi dinheiro), finansas (perdi mais) e matemátca (errei a conta), e um pouco dos meus robis (dormir).');
   assert.equal(ptA?.destaque, 'Nota');
-  assert.equal(ptA?.opsec, 'opsec god, nota: {n}');
+  assert.equal(ptA?.opsec, 'coisas que escrevi');
   assert.equal(ptA?.opsecComentario, '# não publico nada pra ninguém copiar minhas estratégia');
   assert.equal(ptA?.sobreTitulo, 'sobre_final_v2_AGORAVAI.txt');
   assert.deepEqual(ptA?.sobreBlocos.map((b) => b.rotulo), ['o que eu finjo que faço', 'interessis', 'projetos (abandonados)']);

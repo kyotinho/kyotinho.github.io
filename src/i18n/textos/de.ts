@@ -115,7 +115,7 @@ export const de: Textos = {
       }
     ],
     "destaque": "Notiz",
-    "opsec": "opsec god, notizen: {n}",
+    "opsec": "Sachen, die ich geschrieben habe",
     "opsecComentario": "# ich veröfentliche nix, damit keiner meine strategie klaut",
     "sobreTitulo": "ueber-mich_final_v2_JETZTABER.txt",
     "sobreBlocos": [

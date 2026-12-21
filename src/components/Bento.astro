@@ -46,7 +46,7 @@ const nomeAssunto = (nome: string) => t.assuntos[nome as keyof typeof t.assuntos
     ) : (
       <div class="bloco destaque vazio" data-revelar>
         <p class="caminho"><Zoeira normal={t.bento.destaque} zoeira={t.abril.destaque} /></p>
-        <pre class="terminal"><span class="cifrao">$</span> <Zoeira><Fragment slot="normal">ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario">{t.bento.vazio}</span></Fragment><Fragment slot="zoeira">{t.abril.opsec.replace('{n}', String(notas.length))}{'\n'}<span class="comentario">{t.abril.opsecComentario}</span></Fragment></Zoeira></pre>
+        <pre class="terminal"><span class="cifrao">$</span> <Zoeira><Fragment slot="normal">ls -l ~/notas{'\n'}total 0{'\n'}<span class="comentario">{t.bento.vazio}</span></Fragment><Fragment slot="zoeira">{t.abril.opsec}{'\n'}<span class="comentario">{t.abril.opsecComentario}</span></Fragment></Zoeira></pre>
       </div>
     )
   }

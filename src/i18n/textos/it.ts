@@ -115,7 +115,7 @@ export const it: Textos = {
       }
     ],
     "destaque": "Appunto",
-    "opsec": "opsec god, appunti: {n}",
+    "opsec": "cose che ho scritto",
     "opsecComentario": "# non pubblico niente così nessuno mi copia la strateggia",
     "sobreTitulo": "chi-sono_finale_v2_STAVOLTAVA.txt",
     "sobreBlocos": [

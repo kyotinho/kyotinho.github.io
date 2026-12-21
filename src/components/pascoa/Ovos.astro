@@ -67,7 +67,29 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
       }
     };
 
-    const tirar = () => document.querySelectorAll('.ovo-pascoa').forEach((o) => o.remove());
+    // No computador os ovos ficam escondidos e aparecem com o mouse por perto
+    // (menos o do título); no celular ficam sempre à mostra.
+    let ouvintes = new AbortController();
+    const tirar = () => {
+      ouvintes.abort();
+      ouvintes = new AbortController();
+      document.querySelectorAll('.ovo-pascoa').forEach((o) => o.remove());
+    };
+    const revelarPerto = (botao: HTMLElement, gatilho: HTMLElement) => {
+      let sai = 0;
+      const perto = () => {
+        clearTimeout(sai);
+        botao.classList.add('perto');
+      };
+      const longe = () => {
+        clearTimeout(sai);
+        sai = window.setTimeout(() => botao.classList.remove('perto'), 400);
+      };
+      for (const alvo of new Set([gatilho, botao])) {
+        alvo.addEventListener('mouseenter', perto, { signal: ouvintes.signal });
+        alvo.addEventListener('mouseleave', longe, { signal: ouvintes.signal });
+      }
+    };
 
     const porOvos = () => {
       tirar();
@@ -98,6 +120,10 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
           if (!antes && completa(caca)) window.dispatchEvent(new CustomEvent('liberar-chocolate', { detail: { alvo: 'caca' } }));
         });
         ancora.append(botao);
+        if (!e.aMostra) {
+          botao.classList.add('escondido');
+          revelarPerto(botao, (e.gatilho && document.querySelector<HTMLElement>(e.gatilho)) || ancora);
+        }
       }
       recolher();
     };
@@ -143,6 +169,19 @@ const possiveis = disponiveis({ notas: notas.length > 0, tags: notas.some((n) =>
     border-radius: 40%;
     opacity: 0.92;
     transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Computador: escondido até o mouse chegar perto (ou o foco do teclado). */
+  @media (hover: hover) and (pointer: fine) {
+    .ovo-pascoa.escondido:not(.perto):not(:focus-visible) {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ovo-pascoa {
+      transition: none;
+    }
   }
 
   .ovo-pascoa svg {

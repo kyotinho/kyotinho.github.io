@@ -116,7 +116,7 @@ export const en: Textos = {
       }
     ],
     "destaque": "Note",
-    "opsec": "opsec god, notes: {n}",
+    "opsec": "things i wrote",
     "opsecComentario": "# i dont publish nothing so nobody copys my stratergy",
     "sobreTitulo": "about_final_v2_REALLYFINAL.txt",
     "sobreBlocos": [

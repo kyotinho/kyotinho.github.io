@@ -11,8 +11,8 @@ const t = textos(lang);
 <aside class="eu" data-eu>
   <figure class="foto" data-eu-foto>
     <div class="moldura">
-      <img class="arte-claro" src="/img/asa-mitaka.webp" data-vermelha="/img/asa-mitaka-vermelha.webp" data-coelhinha="/img/asa-coelhinha.webp" data-caveira="/img/asa-caveira.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
-      <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" data-vermelha="/img/asa-mitaka-escuro-vermelha.webp" data-coelhinha="/img/asa-coelhinha-escuro.webp" data-caveira="/img/asa-caveira-escuro.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-claro" src="/img/asa-mitaka.webp" data-vermelha="/img/asa-mitaka-vermelha.webp" data-coelha="/img/asa-coelha.webp" data-caveira="/img/asa-caveira.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
+      <img class="arte-escuro" src="/img/asa-mitaka-escuro.webp" data-vermelha="/img/asa-mitaka-escuro-vermelha.webp" data-coelha="/img/asa-coelha-escuro.webp" data-caveira="/img/asa-caveira-escuro.webp" width="560" height="560" alt={t.eu.fotoAlt} decoding="async" />
       <canvas aria-hidden="true"></canvas>
       <img class="chapeu" src="/img/chapeu-natal.webp" width="300" height="253" alt="" aria-hidden="true" decoding="async" loading="lazy" />
     </div>
@@ -55,28 +55,28 @@ const t = textos(lang);
      fora do lugar, aparece a imagem nítida e o canvas fica vazio.
      ------------------------------------------------------------------ */
   const foto = document.querySelector<HTMLElement>('[data-eu-foto] .moldura');
-  /* Páscoa: com os enfeites ligados, a Asa vira a coelhinha (as duas versões).
+  /* Páscoa: com os enfeites ligados, a Asa vira a coelha (as duas versões).
      Desligou, volta a original. As partículas recomeçam com a imagem nova. */
   const raizEu = document.documentElement;
-  const artes = foto ? [...foto.querySelectorAll<HTMLImageElement>('img[data-coelhinha]')] : [];
+  const artes = foto ? [...foto.querySelectorAll<HTMLImageElement>('img[data-coelha]')] : [];
   const srcOriginal = new Map(artes.map((i) => [i, i.getAttribute('src')!]));
   const arquivo = document.querySelector<HTMLElement>('[data-eu-arquivo]');
-  const coelhinha = async () => {
+  const coelha = async () => {
     const ligada = raizEu.dataset.estacao === 'pascoa' && !raizEu.hasAttribute('data-natal-desligado');
     await Promise.all(
       artes.map((i) => {
-        const src = ligada ? i.dataset.coelhinha! : srcOriginal.get(i)!;
+        const src = ligada ? i.dataset.coelha! : srcOriginal.get(i)!;
         if (i.getAttribute('src') !== src) i.src = src;
         return i.decode().catch(() => {});
       }),
     );
-    artes.forEach((i) => i.toggleAttribute('data-coelhinha-ativa', ligada));
-    if (arquivo) arquivo.textContent = ligada ? 'asa-coelhinha' : 'asa-mitaka';
+    artes.forEach((i) => i.toggleAttribute('data-coelha-ativa', ligada));
+    if (arquivo) arquivo.textContent = ligada ? 'asa-coelha' : 'asa-mitaka';
     window.dispatchEvent(new CustomEvent('arte-mudou'));
   };
   if (raizEu.dataset.estacao === 'pascoa') {
-    coelhinha();
-    window.addEventListener('natal-mudou', coelhinha);
+    coelha();
+    window.addEventListener('natal-mudou', coelha);
   }
   /* Halloween: uma lanterna segue o mouse (ou o dedo) sobre a foto e, dentro do
      círculo, mostra a caveira no lugar da Asa. As artes da caveira só são
@@ -165,9 +165,16 @@ const t = textos(lang);
       for (let i = 0; i < L * L; i++) alfa[i] = d[i * 4 + 3];
       passo = L > 220 ? 3 : 2;
       ps = [];
+      // Cada fragmento representa um bloco passo×passo e leva a cor do pixel mais
+      // forte do bloco: assim nenhum pedaço de traço fica para trás no buraco.
       for (let y = 0; y < L; y += passo)
         for (let x = 0; x < L; x += passo) {
-          const i = (y * L + x) * 4;
+          let i = -1;
+          for (let by = y; by < Math.min(L, y + passo); by++)
+            for (let bx = x; bx < Math.min(L, x + passo); bx++) {
+              const j = (by * L + bx) * 4;
+              if (i < 0 || d[j + 3] > d[i + 3]) i = j;
+            }
           if (d[i + 3] > 40) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: d[i], g: d[i + 1], b: d[i + 2], a: d[i + 3] / 255, s: Math.random() });
         }
     };
@@ -210,7 +217,9 @@ const t = textos(lang);
         // deixam um buraco e são desenhados soltos. O resto continua nítido.
         foto.classList.add('desfeita');
         if (atual) g.drawImage(atual, 0, 0, lado, lado);
-        const soltos = ps.filter((p) => Math.hypot(p.x - p.hx, p.y - p.hy) > 0.4 || Math.abs(p.vx) + Math.abs(p.vy) > 0.05);
+        // Só sai do lugar (e abre buraco) o fragmento que andou de verdade; os que
+        // tremem a menos de 2px continuam na imagem nítida, sem deixar a grade aparecendo.
+        const soltos = ps.filter((p) => Math.hypot(p.x - p.hx, p.y - p.hy) > 2);
         for (const p of soltos) g.clearRect(p.hx, p.hy, passo, passo);
         for (const p of soltos) {
           const fora = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
@@ -524,8 +533,8 @@ const t = textos(lang);
     filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
   }
 
-  /* Páscoa: esconde a Asa original até a coelhinha carregar (sem piscar). */
-  :global(html[data-estacao='pascoa']:not([data-natal-desligado])) .moldura img[data-coelhinha]:not([data-coelhinha-ativa]) {
+  /* Páscoa: esconde a Asa original até a coelha carregar (sem piscar). */
+  :global(html[data-estacao='pascoa']:not([data-natal-desligado])) .moldura img[data-coelha]:not([data-coelha-ativa]) {
     visibility: hidden;
   }
   :global(html[data-estacao='natal']:not([data-natal-desligado])) .moldura .chapeu {

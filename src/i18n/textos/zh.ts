@@ -115,7 +115,7 @@ export const zh: Textos = {
       }
     ],
     "destaque": "笔计",
-    "opsec": "opsec god，笔记：{n}",
+    "opsec": "我写过的东西",
     "opsecComentario": "# 我什么都不发，免得别人抄我的策咯",
     "sobreTitulo": "about_最终版_v2_这次真的.txt",
     "sobreBlocos": [

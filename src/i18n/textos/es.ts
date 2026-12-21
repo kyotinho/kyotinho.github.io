@@ -115,7 +115,7 @@ export const es: Textos = {
       }
     ],
     "destaque": "Nota",
-    "opsec": "opsec god, notas: {n}",
+    "opsec": "cosas que escribí",
     "opsecComentario": "# no publico nada pa que nadie me copie la estratejia",
     "sobreTitulo": "sobre-mi_final_v2_AHORASI.txt",
     "sobreBlocos": [

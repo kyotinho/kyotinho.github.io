@@ -122,7 +122,7 @@ export const pt = {
       }
     ],
     "destaque": "Nota",
-    "opsec": "opsec god, nota: {n}",
+    "opsec": "coisas que escrevi",
     "opsecComentario": "# não publico nada pra ninguém copiar minhas estratégia",
     "sobreTitulo": "sobre_final_v2_AGORAVAI.txt",
     "sobreBlocos": [

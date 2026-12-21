@@ -115,7 +115,7 @@ export const fr: Textos = {
       }
     ],
     "destaque": "Note",
-    "opsec": "opsec god, note : {n}",
+    "opsec": "choses que j’ai écrites",
     "opsecComentario": "# je publie rien pour qu’on me copit pas mes stratégie",
     "sobreTitulo": "a-propos_final_v2_CETTEFOISCESTBON.txt",
     "sobreBlocos": [

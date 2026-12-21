@@ -93,3 +93,10 @@ test('arte do ovo: todas as letras têm cor em todas as paletas', () => {
   const letras = new Set(OVO_LINHAS.join('').replace(/\./g, ''));
   for (const p of PALETAS_OVO) for (const l of letras) assert.ok(p[l], `letra ${l}`);
 });
+
+test('no computador só o ovo do título fica à mostra; o da música aparece ao passar pelo cartão', () => {
+  assert.deepEqual(ESCONDERIJOS.filter((e) => e.aMostra).map((e) => e.id), ['titulo']);
+  const musica = ESCONDERIJOS.find((e) => e.id === 'musica')!;
+  assert.equal(musica.gatilho, '[data-musica]');
+  assert.ok(ESCONDERIJOS.filter((e) => e.id !== 'musica').every((e) => !e.gatilho));
+});

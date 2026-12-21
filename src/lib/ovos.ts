@@ -2,7 +2,9 @@
 // O componente pascoa/Ovos.astro liga isso ao DOM e ao sessionStorage.
 export type TipoPagina = 'inicio' | 'timeline' | 'certificados' | 'acompanhar' | 'sobre' | 'secao' | 'nota' | 'assunto' | 'tag';
 export type Canto = 'se' | 'sd' | 'ie' | 'id'; // superior/inferior + esquerdo/direito
-export type Esconderijo = { id: string; pagina: TipoPagina | 'todas'; seletores: string[]; canto: Canto };
+// aMostra: visível também no computador (os outros só aparecem com o mouse por perto).
+// gatilho: elemento cuja passagem do mouse revela o ovo (padrão: o próprio esconderijo).
+export type Esconderijo = { id: string; pagina: TipoPagina | 'todas'; seletores: string[]; canto: Canto; aMostra?: boolean; gatilho?: string };
 export type Caca = { ovos: string[]; achados: string[] };
 
 export const TOTAL_OVOS = 5;
@@ -13,9 +15,9 @@ export const TOTAL_OVOS = 5;
 // à direita (o canto do cartão), para o clique não abrir o Spotify.
 export const ESCONDERIJOS: Esconderijo[] = [
   { id: 'prompt', pagina: 'inicio', seletores: ['.hero .prompt'], canto: 'se' },
-  { id: 'titulo', pagina: 'inicio', seletores: ['.hero .manchete'], canto: 'sd' },
+  { id: 'titulo', pagina: 'inicio', seletores: ['.hero .manchete'], canto: 'sd', aMostra: true },
   { id: 'foto', pagina: 'inicio', seletores: ['[data-eu-foto]'], canto: 'ie' },
-  { id: 'musica', pagina: 'inicio', seletores: ['[data-eu]', '[data-eu-foto]'], canto: 'id' },
+  { id: 'musica', pagina: 'inicio', seletores: ['[data-eu]', '[data-eu-foto]'], canto: 'id', gatilho: '[data-musica]' },
   { id: 'destaque', pagina: 'inicio', seletores: ['.bento .destaque', '.bento'], canto: 'id' },
 ];
 
