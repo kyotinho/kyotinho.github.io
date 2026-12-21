@@ -1,11 +1,11 @@
 // Decorações sazonais. O site é estático, então a época é decidida no navegador,
 // pela data de quem visita. A função vai inteira (via toString) para o script
 // inline do <head>: nada de imports nem variáveis de fora dela.
-export type Estacao = 'natal' | 'anonovo' | 'pascoa' | 'abril';
+export type Estacao = 'natal' | 'anonovo' | 'pascoa' | 'abril' | 'halloween';
 
 export function estacaoDe(d: Date, forcar?: string | null): Estacao | null {
   if (forcar === 'nenhuma') return null;
-  if (forcar === 'natal' || forcar === 'anonovo' || forcar === 'pascoa' || forcar === 'abril') return forcar;
+  if (forcar === 'natal' || forcar === 'anonovo' || forcar === 'pascoa' || forcar === 'abril' || forcar === 'halloween') return forcar;
   const mes = d.getMonth() + 1;
   const dia = d.getDate();
   // Natal: dezembro inteiro. Ano-Novo: 1º a 6 de janeiro (até o Dia de Reis).
@@ -13,6 +13,8 @@ export function estacaoDe(d: Date, forcar?: string | null): Estacao | null {
   if (mes === 1 && dia <= 6) return 'anonovo';
   // 1º de abril: só no dia (vence a Páscoa quando cai dentro da janela dela, ex.: 2029).
   if (mes === 4 && dia === 1) return 'abril';
+  // Halloween: outubro inteiro.
+  if (mes === 10) return 'halloween';
   // Páscoa (gregoriana, algoritmo de Meeus/Jones/Butcher): do Domingo de Ramos
   // (Páscoa − 7) até a segunda-feira depois (Páscoa + 1).
   const ano = d.getFullYear();

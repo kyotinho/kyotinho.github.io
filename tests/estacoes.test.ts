@@ -71,3 +71,12 @@ test('2029: 1º de abril vence a Páscoa só no dia', () => {
 });
 
 test('?estacao=abril força', () => assert.equal(estacaoDe(new Date(2027, 6, 1), 'abril'), 'abril'));
+
+test('halloween: outubro inteiro', () => {
+  assert.equal(estacaoDe(new Date(2027, 9, 1)), 'halloween');
+  assert.equal(estacaoDe(new Date(2027, 9, 15)), 'halloween');
+  assert.equal(estacaoDe(new Date(2027, 9, 31, 23, 59)), 'halloween');
+  assert.equal(estacaoDe(new Date(2027, 8, 30)), null);
+  assert.equal(estacaoDe(new Date(2027, 10, 1)), null);
+  assert.equal(estacaoDe(new Date(2027, 6, 1), 'halloween'), 'halloween');
+});
