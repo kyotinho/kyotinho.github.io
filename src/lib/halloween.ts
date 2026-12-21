@@ -91,3 +91,10 @@ export const PALETA_HALLOWEEN: Record<string, string> = {'w':  '#f4f1ea',  'W': 
 export function devePassar(o: { inicial: boolean; jaPassou: boolean; ligado: boolean; grande: boolean; semMovimento: boolean; clique: boolean }): boolean {
   return o.ligado && o.inicial && o.grande && !o.semMovimento && (o.clique || !o.jaPassou);
 }
+
+/** Posição da lanterna em % da foto (0–100); null com o ponteiro fora dela. */
+export function posLanterna(x: number, y: number, caixa: { left: number; top: number; width: number; height: number }): { px: number; py: number } | null {
+  const px = ((x - caixa.left) / caixa.width) * 100;
+  const py = ((y - caixa.top) / caixa.height) * 100;
+  return px < 0 || px > 100 || py < 0 || py > 100 ? null : { px, py };
+}

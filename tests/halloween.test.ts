@@ -26,3 +26,12 @@ test('devePassar: fantasmas sozinhos na 1ª vez da inicial e de novo ao religar'
   assert.equal(H.devePassar({ ...base, grande: false }), false);
   assert.equal(H.devePassar({ ...base, semMovimento: true, clique: true }), false);
 });
+
+test('posLanterna: porcentagem dentro da foto, null fora', () => {
+  const caixa = { left: 100, top: 50, width: 200, height: 200 };
+  assert.deepEqual(H.posLanterna(200, 150, caixa), { px: 50, py: 50 });
+  assert.deepEqual(H.posLanterna(100, 50, caixa), { px: 0, py: 0 });
+  assert.deepEqual(H.posLanterna(300, 250, caixa), { px: 100, py: 100 });
+  assert.equal(H.posLanterna(99, 150, caixa), null);
+  assert.equal(H.posLanterna(200, 251, caixa), null);
+});
