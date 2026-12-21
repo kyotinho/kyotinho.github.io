@@ -1,0 +1,105 @@
+---
+// Túmulos e abóboras acesas em pixel art apoiados na linha do rodapé, no lugar da
+// árvore de Natal, com "feliz halloween" no idioma da página. Decorativo.
+import { idiomaDe, textos } from '../../i18n';
+import { svgPixel } from '../../lib/natal';
+import { ABOBORA, PALETA_HALLOWEEN, TUMULO } from '../../lib/halloween';
+const t = textos(idiomaDe(Astro.url));
+const tumulo = svgPixel(TUMULO, PALETA_HALLOWEEN, 4);
+const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
+---
+
+<div class="cemiterio" aria-hidden="true">
+  <span class="tumulo" set:html={tumulo} />
+  <span class="abobora" set:html={abobora} />
+  <span class="tumulo pequeno" set:html={tumulo} />
+  <span class="abobora pequena" set:html={abobora} />
+  <span class="texto"><span class="cmd">echo</span> "{t.halloween.feliz}"</span>
+</div>
+
+<style>
+  .cemiterio {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: var(--margem-lateral);
+    margin-bottom: -1px;
+    align-items: flex-end;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  :global(html[data-estacao='halloween']:not([data-natal-desligado])) .cemiterio {
+    display: flex;
+  }
+
+  .cemiterio > span :global(svg) {
+    display: block;
+    width: auto;
+  }
+
+  .tumulo :global(svg) {
+    height: 64px;
+  }
+
+  .tumulo.pequeno :global(svg) {
+    height: 48px;
+  }
+
+  .abobora :global(svg) {
+    height: 40px;
+  }
+
+  .abobora.pequena :global(svg) {
+    height: 30px;
+  }
+
+  .texto {
+    margin-left: 0.4rem;
+    margin-bottom: -0.15em;
+    line-height: 1;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #f08a24;
+    white-space: nowrap;
+  }
+
+  .texto .cmd {
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 40rem) {
+    .cemiterio {
+      gap: 0.35rem;
+    }
+
+    .tumulo :global(svg) {
+      height: 46px;
+    }
+
+    .tumulo.pequeno,
+    .abobora.pequena {
+      display: none;
+    }
+
+    .abobora :global(svg) {
+      height: 30px;
+    }
+
+    .texto {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .abobora :global(.luz) {
+      animation: vela 2.4s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes vela {
+    50% {
+      opacity: 0.6;
+    }
+  }
+</style>

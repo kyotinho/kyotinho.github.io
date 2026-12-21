@@ -127,3 +127,14 @@ test('textos de 1º de abril nos 7 idiomas, zoados', () => {
   assert.equal(ptA?.lerMenos, 'Ler menos');
   assert.equal(ptA?.echo, 'echo "1º de abril!"');
 });
+
+test('textos de halloween nos 7 idiomas', () => {
+  const ptH = (pt as unknown as { halloween?: Record<string, string> }).halloween;
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const h = (x as unknown as { halloween?: Record<string, string> }).halloween;
+    for (const k of ['enfeites', 'feliz']) assert.ok((h?.[k] ?? '').trim().length >= 2, `${lang}: halloween.${k}`);
+    if (lang !== 'pt') assert.notEqual(h?.enfeites, ptH?.enfeites, `${lang}: halloween.enfeites sem traduzir`);
+  }
+  assert.equal(ptH?.enfeites, 'enfeites de halloween');
+  assert.equal(ptH?.feliz, 'feliz halloween');
+});

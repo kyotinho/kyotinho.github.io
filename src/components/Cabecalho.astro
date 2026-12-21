@@ -2,6 +2,7 @@
 import { IDIOMAS, NOME_IDIOMA, idiomaDe, semIdioma, textos, url } from '../i18n';
 import { REDES, ICONE_INICIO } from '../data/redes';
 import Luzes from './natal/Luzes.astro';
+import Teia from './halloween/Teia.astro';
 import Zoeira from './abril/Zoeira.astro';
 
 const lang = idiomaDe(Astro.url);
@@ -96,7 +97,12 @@ const itens = [
         data-rotulo-anonovo={t.anonovo.enfeites}
         data-rotulo-pascoa={t.pascoa.enfeites}
         data-rotulo-abril={t.abril.enfeites}
+        data-rotulo-halloween={t.halloween.enfeites}
       >
+        <svg class="icone-halloween" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 7.4c-1.3-1-3.3-1.3-5-.5C4.4 8.1 3.6 11 3.9 13.9c.4 3.4 2.9 5.6 5.8 5.6.8 0 1.6-.2 2.3-.5.7.3 1.5.5 2.3.5 2.9 0 5.4-2.2 5.8-5.6.3-2.9-.5-5.8-3.1-7-1.7-.8-3.7-.5-5 .5Z" />
+          <path d="M12 7.4V19M12 7.4c0-1.7.7-3.1 2.2-3.9" />
+        </svg>
         <svg class="icone-abril" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle class="nariz" cx="12" cy="12" r="7.5" />
           <circle class="brilho" cx="9.4" cy="9.2" r="1.9" />
@@ -116,6 +122,7 @@ const itens = [
     </div>
   </div>
   <Luzes />
+  <Teia />
 </header>
 
 <script>
@@ -387,6 +394,8 @@ const itens = [
   .floco .icone-anonovo,
   .floco .icone-pascoa,
   .floco .icone-abril,
+  .floco .icone-halloween,
+  :global(html[data-estacao='halloween']) .floco .icone-natal,
   :global(html[data-estacao='anonovo']) .floco .icone-natal,
   :global(html[data-estacao='pascoa']) .floco .icone-natal,
   :global(html[data-estacao='abril']) .floco .icone-natal {
@@ -395,8 +404,13 @@ const itens = [
 
   :global(html[data-estacao='anonovo']) .floco .icone-anonovo,
   :global(html[data-estacao='pascoa']) .floco .icone-pascoa,
-  :global(html[data-estacao='abril']) .floco .icone-abril {
+  :global(html[data-estacao='abril']) .floco .icone-abril,
+  :global(html[data-estacao='halloween']) .floco .icone-halloween {
     display: block;
+  }
+
+  :global(html[data-estacao='halloween'][data-theme]) .floco[aria-pressed='true'] {
+    color: #f08a24;
   }
 
   /* 1º de abril: nariz de palhaço (vermelho cheio com brilho). */

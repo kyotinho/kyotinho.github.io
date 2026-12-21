@@ -134,6 +134,10 @@ export const zh: Textos = {
     ],
     "lerMenos": "阅读更少"
   },
+  halloween: {
+    enfeites: "万圣节装饰",
+    feliz: "万圣节快乐",
+  },
   eu: {
     fotoAlt: '《电锯人》中的三鹰朝，漫画线稿',
     ouvindo: '我在听什么',

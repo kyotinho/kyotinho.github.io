@@ -134,6 +134,10 @@ export const de: Textos = {
     ],
     "lerMenos": "Weniger lesen"
   },
+  halloween: {
+    enfeites: "Halloween-Deko",
+    feliz: "fröhliches halloween",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka aus Chainsaw Man, im Manga-Strich',
     ouvindo: 'was ich gerade höre',

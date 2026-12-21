@@ -141,6 +141,10 @@ export const pt = {
     ],
     "lerMenos": "Ler menos"
   },
+  halloween: {
+    enfeites: "enfeites de halloween",
+    feliz: "feliz halloween",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, em traço de mangá',
     ouvindo: 'o que ando ouvindo',

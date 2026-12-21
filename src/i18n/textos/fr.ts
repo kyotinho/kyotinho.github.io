@@ -134,6 +134,10 @@ export const fr: Textos = {
     ],
     "lerMenos": "Lire moins"
   },
+  halloween: {
+    enfeites: "décorations d’halloween",
+    feliz: "joyeux halloween",
+  },
   eu: {
     fotoAlt: 'Asa Mitaka, de Chainsaw Man, au trait de manga',
     ouvindo: "ce que j'écoute",

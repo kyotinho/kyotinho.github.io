@@ -1,0 +1,88 @@
+---
+// Teia de aranha em pixel art no canto do cabeçalho, com uma aranhinha pendurada num
+// fio. Só aparece com html[data-estacao="halloween"]; decorativa.
+import { svgPixel } from '../../lib/natal';
+import { ARANHA, PALETA_HALLOWEEN, TEIA } from '../../lib/halloween';
+const teia = svgPixel(TEIA, PALETA_HALLOWEEN, 4);
+const aranha = svgPixel(ARANHA, PALETA_HALLOWEEN, 3);
+---
+
+<div class="teia" aria-hidden="true">
+  <Fragment set:html={teia} />
+  <div class="fio"><Fragment set:html={aranha} /></div>
+</div>
+
+<style>
+  .teia {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: -1px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.85;
+  }
+
+  :global(html[data-estacao='halloween']:not([data-natal-desligado])) .teia {
+    display: block;
+  }
+
+  .teia > :global(svg) {
+    display: block;
+    max-width: none;
+  }
+
+  /* A aranha desce por um fio a partir da teia e balança de leve. */
+  .fio {
+    position: absolute;
+    top: 0;
+    right: 40px;
+    width: 1px;
+    height: 58px;
+    background: #9aa0a8;
+    transform-origin: top center;
+  }
+
+  .fio :global(svg) {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% -2px;
+    display: block;
+    width: 21px;
+    height: 15px;
+    max-width: none;
+  }
+
+  :global(html[data-theme='dark']) .fio :global(svg rect[fill='#15161a']) {
+    fill: #3a3b40;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fio {
+      animation: balanco 3.2s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes balanco {
+    from {
+      rotate: -6deg;
+    }
+    to {
+      rotate: 6deg;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .teia > :global(svg) {
+      width: 36px;
+      height: auto;
+    }
+
+    .fio {
+      right: 20px;
+      height: 40px;
+    }
+  }
+</style>
