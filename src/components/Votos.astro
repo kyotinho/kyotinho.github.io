@@ -1,0 +1,38 @@
+---
+// Frase de terminal no rodapé, no idioma da página, para as épocas que não têm um
+// desenho próprio ali (Páscoa e 1º de abril). Decorativo.
+import { idiomaDe, textos } from '../i18n';
+const t = textos(idiomaDe(Astro.url));
+---
+
+<span class="votos pascoa" aria-hidden="true"><span class="cmd">echo</span> "{t.pascoa.feliz}"</span>
+<span class="votos abril" aria-hidden="true">{t.abril.echo}</span>
+
+<style>
+  .votos {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: var(--margem-lateral);
+    /* Acima da grama. */
+    margin-bottom: 1.2rem;
+    line-height: 1;
+    font-size: 0.8rem;
+    color: var(--ambar);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .votos.abril {
+    margin-bottom: -0.15em;
+  }
+
+  .cmd {
+    color: var(--texto-suave);
+  }
+
+  :global(html[data-estacao='pascoa']:not([data-natal-desligado])) .votos.pascoa,
+  :global(html[data-estacao='abril']:not([data-natal-desligado])) .votos.abril {
+    display: block;
+  }
+</style>

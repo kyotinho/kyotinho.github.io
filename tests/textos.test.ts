@@ -42,7 +42,7 @@ test('textos da Páscoa existem nos 7 idiomas, traduzidos', () => {
   const ptP = (pt as { pascoa?: Record<string, string> }).pascoa;
   for (const [lang, x] of Object.entries(TODOS)) {
     const p = (x as { pascoa?: Record<string, string> }).pascoa;
-    for (const k of ['enfeites', 'ovo', 'contador', 'ok', 'dica', 'fechar']) {
+    for (const k of ['feliz', 'enfeites', 'ovo', 'contador', 'ok', 'dica', 'fechar']) {
       assert.ok((p?.[k] ?? '').trim().length >= 2, `${lang}: pascoa.${k}`);
       if (lang !== 'pt') assert.notEqual(p?.[k], ptP?.[k], `${lang}: pascoa.${k} sem traduzir`);
     }

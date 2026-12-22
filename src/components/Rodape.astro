@@ -4,16 +4,19 @@ import { idiomaDe, textos, url } from '../i18n';
 import Arvore from './natal/Arvore.astro';
 import Tacas from './anonovo/Tacas.astro';
 import Cemiterio from './halloween/Cemiterio.astro';
+import Votos from './Votos.astro';
 import Zoeira from './abril/Zoeira.astro';
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 ---
 
 <footer class="rodape">
+  <canvas class="chao" data-chao aria-hidden="true"></canvas>
   <div class="recipiente rodape-linha">
     <Arvore />
     <Tacas />
     <Cemiterio />
+    <Votos />
     <p class="links">
       <a href={url(lang, '/acompanhar/')}><Zoeira normal={t.nav.acompanhar} zoeira={t.abril.rodape.acompanhar} /></a>
       <a href="/rss.xml"><Zoeira normal="rss" zoeira={t.abril.rodape.rss} /></a>
@@ -24,6 +27,7 @@ const t = textos(lang);
 
 <style>
   .rodape {
+    position: relative;
     margin-top: 6rem;
     border-top: 1px solid var(--linha);
     font-family: var(--mono);

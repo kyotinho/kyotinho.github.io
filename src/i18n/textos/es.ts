@@ -27,6 +27,7 @@ export const es: Textos = {
     enfeites: 'adornos de año nuevo',
   },
   pascoa: {
+    feliz: 'felices pascuas',
     enfeites: 'adornos de pascua',
     ovo: 'huevo de pascua escondido',
     contador: 'huevos: {n}/{total}',

@@ -32,6 +32,7 @@ export const pt = {
     enfeites: 'enfeites de ano novo',
   },
   pascoa: {
+    feliz: 'feliz páscoa',
     enfeites: 'enfeites de páscoa',
     ovo: 'ovo de páscoa escondido',
     contador: 'ovos: {n}/{total}',

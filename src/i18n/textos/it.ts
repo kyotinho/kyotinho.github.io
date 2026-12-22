@@ -27,6 +27,7 @@ export const it: Textos = {
     enfeites: 'decorazioni di capodanno',
   },
   pascoa: {
+    feliz: 'buona pasqua',
     enfeites: 'decorazioni pasquali',
     ovo: 'uovo di pasqua nascosto',
     contador: 'uova: {n}/{total}',

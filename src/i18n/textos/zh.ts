@@ -27,6 +27,7 @@ export const zh: Textos = {
     enfeites: '新年装饰',
   },
   pascoa: {
+    feliz: '复活节快乐',
     enfeites: '复活节装饰',
     ovo: '隐藏的复活节彩蛋',
     contador: '彩蛋：{n}/{total}',
