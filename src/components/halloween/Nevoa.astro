@@ -1,6 +1,7 @@
 ---
-// Névoa de cemitério no lugar da neve: camadas de gradiente que deslizam devagar,
-// atrás do conteúdo (mais densa embaixo). Só CSS; parada com movimento reduzido.
+// Névoa de cemitério no lugar da neve: três camadas da mesma textura de nuvem
+// (nevoa.webp, emenda nas laterais) em tamanhos e velocidades diferentes, atrás do
+// conteúdo e mais densa embaixo. Só CSS; parada com movimento reduzido.
 ---
 
 <div class="nevoa" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -22,62 +23,69 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    --cor-nevoa: rgba(120, 120, 132, 0.16);
-    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
-    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 85%);
+    --cor-nevoa: #aeafba;
   }
 
   html[data-estacao='halloween'][data-theme='dark'] .nevoa {
-    --cor-nevoa: rgba(200, 230, 215, 0.075);
+    --cor-nevoa: #526462;
   }
 
+  /* Texto um pouco mais forte, para ler bem também onde a névoa é densa. */
+  html[data-estacao='halloween'][data-theme='light']:not([data-natal-desligado]) {
+    --texto-suave: #4a473f;
+    --ambar: #7a4500;
+  }
+
+  html[data-estacao='halloween'][data-theme='dark']:not([data-natal-desligado]) {
+    --texto-suave: #c9c1b2;
+  }
+
+  /* A textura é a máscara; a cor vem do tema. Cada camada tem um ladrilho a mais
+     de largura e anda exatamente um ladrilho, então a volta não dá salto. */
   .nevoa i {
+    --lado: 1100px;
     position: absolute;
-    left: -50%;
-    width: 200%;
-    height: 70%;
-    bottom: -10%;
-    background:
-      radial-gradient(ellipse 22% 38% at 12% 70%, var(--cor-nevoa), transparent 70%),
-      radial-gradient(ellipse 28% 30% at 38% 80%, var(--cor-nevoa), transparent 70%),
-      radial-gradient(ellipse 20% 42% at 62% 65%, var(--cor-nevoa), transparent 70%),
-      radial-gradient(ellipse 30% 34% at 88% 78%, var(--cor-nevoa), transparent 70%);
+    left: 0;
+    bottom: -8%;
+    width: calc(100% + var(--lado));
+    height: 75%;
+    background: var(--cor-nevoa);
+    opacity: 0.3;
+    -webkit-mask: url('/img/nevoa.webp') 0 100% / var(--lado) 100% repeat-x;
+    mask: url('/img/nevoa.webp') 0 100% / var(--lado) 100% repeat-x;
   }
 
   .nevoa i:nth-child(2) {
-    bottom: 5%;
-    opacity: 0.7;
-    transform: scaleX(-1);
+    --lado: 1700px;
+    height: 105%;
+    opacity: 0.18;
   }
 
   .nevoa i:nth-child(3) {
-    bottom: -20%;
-    height: 50%;
+    --lado: 760px;
+    height: 38%;
+    bottom: -5%;
+    opacity: 0.36;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .nevoa i:nth-child(1) {
-      animation: nevoa-anda 90s linear infinite alternate;
+    .nevoa i {
+      animation: nevoa-anda 60s linear infinite;
     }
 
     .nevoa i:nth-child(2) {
-      animation: nevoa-volta 120s linear infinite alternate;
+      animation-duration: 110s;
+      animation-direction: reverse;
     }
 
     .nevoa i:nth-child(3) {
-      animation: nevoa-anda 70s linear infinite alternate-reverse;
+      animation-duration: 34s;
     }
   }
 
   @keyframes nevoa-anda {
     to {
-      translate: 25% 0;
-    }
-  }
-
-  @keyframes nevoa-volta {
-    to {
-      translate: -25% 0;
+      transform: translateX(calc(-1 * var(--lado)));
     }
   }
 </style>

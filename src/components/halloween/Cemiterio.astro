@@ -3,9 +3,10 @@
 // árvore de Natal, com "feliz halloween" no idioma da página. Decorativo.
 import { idiomaDe, textos } from '../../i18n';
 import { svgPixel } from '../../lib/natal';
-import { ABOBORA, PALETA_HALLOWEEN, TUMULO } from '../../lib/halloween';
+import { ABOBORA, ARVORE, PALETA_HALLOWEEN, TUMULO } from '../../lib/halloween';
 const t = textos(idiomaDe(Astro.url));
 const tumulo = svgPixel(TUMULO, PALETA_HALLOWEEN, 4);
+const arvore = svgPixel(ARVORE, PALETA_HALLOWEEN, 3);
 const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
 ---
 
@@ -16,6 +17,7 @@ const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
   <span class="abobora pequena" set:html={abobora} />
   <span class="texto"><span class="cmd">echo</span> "{t.halloween.feliz}"</span>
 </div>
+<div class="arvore-seca" aria-hidden="true" set:html={arvore} />
 
 <style>
   .cemiterio {
@@ -31,6 +33,35 @@ const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
 
   :global(html[data-estacao='halloween']:not([data-natal-desligado])) .cemiterio {
     display: flex;
+  }
+
+  .arvore-seca {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: var(--margem-lateral);
+    margin-bottom: -1px;
+    pointer-events: none;
+  }
+
+  .arvore-seca :global(svg) {
+    display: block;
+    width: auto;
+    height: 88px;
+  }
+
+  :global(html[data-theme='dark']) .arvore-seca :global(rect[fill='#4b433b']) {
+    fill: #6e6358;
+  }
+
+  :global(html[data-theme='dark']) .arvore-seca :global(rect[fill='#2f2a25']) {
+    fill: #4a4139;
+  }
+
+  @media (min-width: 40.01rem) {
+    :global(html[data-estacao='halloween']:not([data-natal-desligado])) .arvore-seca {
+      display: block;
+    }
   }
 
   .cemiterio > span :global(svg) {
@@ -66,7 +97,12 @@ const abobora = svgPixel(ABOBORA, PALETA_HALLOWEEN, 4, { y: 'luz' });
 
   /* Laranja escuro no claro: o #f08a24 da abóbora não passa no contraste com o fundo claro. */
   :global(html[data-theme='light']) .texto {
-    color: #a34c00;
+    color: #7d3a00;
+  }
+
+  /* E um pouco mais claro no escuro, por causa da névoa densa do rodapé. */
+  :global(html[data-theme='dark']) .texto {
+    color: #fbab5c;
   }
 
   .texto .cmd {

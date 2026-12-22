@@ -1,7 +1,9 @@
 ---
-// Fantasmas em pixel art que passam flutuando pelo pé do topo da inicial e somem
-// atravessando a faixa (ou a borda do topo). Sozinhos na 1ª vez da visita e de novo
-// quando o botão religa os enfeites. Só em tela grande e sem movimento reduzido.
+// Fantasmas em pixel art, enquanto a página estiver aberta:
+// - um trio passa flutuando pelo pé do topo da inicial e some atravessando a faixa,
+//   e volta depois de uma pausa (só em tela grande);
+// - outros, apagados, atravessam o fundo de qualquer página, atrás do texto.
+// Nada disso com movimento reduzido.
 import { svgPixel } from '../../lib/natal';
 import { FANTASMA_A, FANTASMA_B, PALETA_HALLOWEEN } from '../../lib/halloween';
 const a = svgPixel(FANTASMA_A, PALETA_HALLOWEEN, 3);
@@ -11,27 +13,32 @@ const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
 <template data-fantasma-quadros><Fragment set:html={a} /><Fragment set:html={b} /></template>
 
 <script>
-  import { devePassar } from '../../lib/halloween';
+  import { devePassar, sortearPasseio } from '../../lib/halloween';
 
   const raiz = document.documentElement;
   if (raiz.dataset.estacao === 'halloween') {
     const ligado = () => !raiz.hasAttribute('data-natal-desligado');
-    const condicoes = (clique: boolean) => {
-      let jaPassou = false;
-      try {
-        jaPassou = sessionStorage.getItem('fantasmas-passaram') === '1';
-      } catch {}
-      return {
-        inicial: !!document.querySelector('.hero'),
-        jaPassou,
-        ligado: ligado(),
-        grande: window.matchMedia('(min-width: 56rem)').matches,
-        semMovimento: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        clique,
-      };
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const grande = window.matchMedia('(min-width: 56rem)');
+    const tpl = document.querySelector<HTMLTemplateElement>('[data-fantasma-quadros]')!;
+
+    // Os dois quadros do desenho se revezam (a barra do lençol ondula).
+    const criar = () => {
+      const f = document.createElement('div');
+      f.className = 'fantasma';
+      f.append(tpl.content.cloneNode(true));
+      const [qa, qb] = f.querySelectorAll('svg');
+      qb.style.display = 'none';
+      const troca = window.setInterval(() => {
+        const vez = qa.style.display === 'none';
+        qa.style.display = vez ? '' : 'none';
+        qb.style.display = vez ? 'none' : '';
+      }, 240);
+      return { f, troca };
     };
 
     let palco: HTMLElement | null = null;
+    let volta = 0;
     const timers: number[] = [];
     const remover = () => {
       timers.splice(0).forEach(clearInterval);
@@ -42,11 +49,7 @@ const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
 
     const passar = () => {
       const hero = document.querySelector<HTMLElement>('.hero');
-      const tpl = document.querySelector<HTMLTemplateElement>('[data-fantasma-quadros]');
-      if (palco || !hero || !tpl) return;
-      try {
-        sessionStorage.setItem('fantasmas-passaram', '1');
-      } catch {}
+      if (palco || !hero || !devePassar({ inicial: true, ligado: ligado(), grande: grande.matches, semMovimento: semMovimento.matches })) return;
       const faixa = document.querySelector<HTMLElement>('.faixa');
       const h = hero.getBoundingClientRect();
       const chao = (faixa?.getBoundingClientRect().top ?? h.bottom) + scrollY;
@@ -60,20 +63,10 @@ const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
       const destino = h.width * 0.8;
       const finais: Promise<unknown>[] = [];
       [0, 750, 1500].forEach((atraso, n) => {
-        const f = document.createElement('div');
-        f.className = 'fantasma';
-        f.append(tpl.content.cloneNode(true));
+        const { f, troca } = criar();
+        timers.push(troca);
         f.style.bottom = `${12 + n * 10}px`;
         palco!.append(f);
-        const [qa, qb] = f.querySelectorAll('svg');
-        qb.style.display = 'none';
-        timers.push(
-          window.setInterval(() => {
-            const vez = qa.style.display === 'none';
-            qa.style.display = vez ? '' : 'none';
-            qb.style.display = vez ? 'none' : '';
-          }, 240),
-        );
         const larg = 36;
         const ate = destino - larg - n * 46;
         const quadros = Array.from({ length: 9 }, (_, i) => {
@@ -94,16 +87,68 @@ const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
           ),
         );
       });
+      const deste = palco;
       Promise.all(finais)
         .catch(() => {})
-        .finally(() => remover());
+        .finally(() => {
+          if (palco === deste) remover();
+        });
     };
 
-    if (devePassar(condicoes(false))) passar();
-    window.addEventListener('natal-mudou', (e) => {
-      if ((e as CustomEvent<boolean>).detail) {
-        if (devePassar(condicoes(true))) passar();
-      } else remover();
+    // Trio: passa ao abrir e volta a cada 14 a 24 s.
+    const rondar = () => {
+      passar();
+      volta = window.setTimeout(rondar, 14000 + Math.random() * 10000);
+    };
+
+    // Fantasmas do fundo: até 3 ao mesmo tempo (1 no celular), sem parar.
+    let fundo: HTMLElement | null = null;
+    let proximo = 0;
+    const assombrar = () => {
+      proximo = window.setTimeout(assombrar, 3000 + Math.random() * 4000);
+      if (!fundo || document.hidden || semMovimento.matches || fundo.childElementCount >= (grande.matches ? 3 : 1)) return;
+      const v = sortearPasseio(Math.random, innerWidth, innerHeight);
+      const { f, troca } = criar();
+      f.style.top = `${v.y}px`;
+      f.querySelectorAll('svg').forEach((q) => {
+        q.style.width = `${v.largura}px`;
+        q.style.height = `${v.altura}px`;
+      });
+      fundo.append(f);
+      const quadros = Array.from({ length: 25 }, (_, i) => ({
+        transform: `translate(${v.de + ((v.ate - v.de) * i) / 24}px, ${Math.sin(i * 1.05) * 14}px)`,
+      }));
+      f.animate(quadros, { duration: v.duracao, fill: 'both' })
+        .finished.catch(() => {})
+        .finally(() => {
+          clearInterval(troca);
+          f.remove();
+        });
+    };
+
+    const comecar = () => {
+      if (!ligado()) return;
+      rondar();
+      fundo = document.createElement('div');
+      fundo.className = 'fantasmas-fundo';
+      fundo.setAttribute('aria-hidden', 'true');
+      // Antes da névoa: ela passa por cima deles.
+      document.querySelector('.nevoa')?.before(fundo);
+      assombrar();
+    };
+    const parar = () => {
+      clearTimeout(volta);
+      clearTimeout(proximo);
+      remover();
+      fundo?.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+      fundo?.remove();
+      fundo = null;
+    };
+
+    comecar();
+    window.addEventListener('natal-mudou', () => {
+      parar();
+      comecar();
     });
   }
 </script>
@@ -114,6 +159,20 @@ const b = svgPixel(FANTASMA_B, PALETA_HALLOWEEN, 3);
     overflow: hidden;
     pointer-events: none;
     z-index: 4;
+  }
+
+  /* Bem apagados: ficam atrás do texto e não podem atrapalhar a leitura. */
+  .fantasmas-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  html[data-theme='dark'] .fantasmas-fundo {
+    opacity: 0.25;
   }
 
   .fantasma {

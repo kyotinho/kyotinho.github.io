@@ -1,0 +1,226 @@
+---
+// Tema escuro (e chocolate) assombrado: cantos mais escuros, uma luz laranja de vela
+// que acompanha o mouse e pares de olhos que se abrem no escuro, longe do texto, e
+// fogem da luz. Só decoração; no tema claro nada disso aparece.
+---
+
+<div class="breu" aria-hidden="true"></div>
+<div class="vela fundo" data-vela aria-hidden="true"><i></i></div>
+<div class="vela frente" data-vela aria-hidden="true"><i></i></div>
+
+<script>
+  import { lugarLivre } from '../../lib/halloween';
+
+  const raiz = document.documentElement;
+  if (raiz.dataset.estacao === 'halloween') {
+    const ativo = () => raiz.dataset.theme === 'dark' && !raiz.hasAttribute('data-natal-desligado');
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const velas = [...document.querySelectorAll<HTMLElement>('[data-vela]')];
+
+    /* ---- Luz do mouse: segue com um leve atraso (sem atraso com menos movimento). ---- */
+    let alvo = { x: 0, y: 0 };
+    let luz = { x: 0, y: 0 };
+    let acesa = false;
+    let rodando = false;
+    const apagar = () => {
+      acesa = false;
+      velas.forEach((v) => v.classList.remove('acesa'));
+    };
+    let antes = 0;
+    const seguir = (agora: number) => {
+      // Atraso medido em tempo, igual em telas de 60 ou 144 Hz.
+      const k = semMovimento.matches ? 1 : 1 - Math.exp(-(agora - antes) / 85);
+      antes = agora;
+      luz.x += (alvo.x - luz.x) * k;
+      luz.y += (alvo.y - luz.y) * k;
+      velas.forEach((v) => (v.style.transform = `translate(${luz.x}px, ${luz.y}px)`));
+      if (Math.hypot(alvo.x - luz.x, alvo.y - luz.y) > 0.5) requestAnimationFrame(seguir);
+      else rodando = false;
+    };
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse' || !ativo()) return;
+        alvo = { x: e.clientX, y: e.clientY };
+        if (!acesa) {
+          acesa = true;
+          luz = { ...alvo };
+          velas.forEach((v) => v.classList.add('acesa'));
+        }
+        espantar();
+        if (!rodando) {
+          rodando = true;
+          antes = performance.now() - 16;
+          requestAnimationFrame(seguir);
+        }
+      },
+      { passive: true },
+    );
+    raiz.addEventListener('pointerleave', apagar);
+
+    /* ---- Olhos no escuro: presos à página, fora de qualquer conteúdo. ---- */
+    const TAM = { w: 46, h: 16 };
+    const olhos = new Set<HTMLElement>();
+    const fechar = (o: HTMLElement) => {
+      if (!olhos.delete(o)) return;
+      o.classList.remove('aberto');
+      setTimeout(() => o.remove(), 350);
+    };
+    const espantar = () => {
+      for (const o of olhos) {
+        const r = o.getBoundingClientRect();
+        if (Math.hypot(r.left + r.width / 2 - alvo.x, r.top + r.height / 2 - alvo.y) < 170) fechar(o);
+      }
+    };
+    const abrir = () => {
+      setTimeout(abrir, 1800 + Math.random() * 2600);
+      if (!ativo() || semMovimento.matches || document.hidden || olhos.size >= (innerWidth >= 896 ? 4 : 2)) return;
+      const ocupados = [
+        ...document.querySelectorAll('header, main :is(h1, h2, h3, p, a, li, img, pre, figure, input, button, table, .bloco), footer :is(a, span, svg)'),
+        ...olhos,
+      ]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.bottom > 0 && r.top < innerHeight)
+        .map((r) => ({ left: r.left - 14, top: r.top - 14, right: r.right + 14, bottom: r.bottom + 14 }));
+      if (acesa) ocupados.push({ left: alvo.x - 190, top: alvo.y - 190, right: alvo.x + 190, bottom: alvo.y + 190 });
+      const l = lugarLivre(Math.random, raiz.clientWidth, innerHeight, TAM, ocupados);
+      if (!l) return;
+      const o = document.createElement('div');
+      o.className = 'olhos';
+      o.setAttribute('aria-hidden', 'true');
+      o.style.left = `${l.x + scrollX}px`;
+      o.style.top = `${l.y + scrollY}px`;
+      o.append(document.createElement('i'), document.createElement('i'));
+      document.body.append(o);
+      olhos.add(o);
+      requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add('aberto')));
+      setTimeout(() => fechar(o), 5000 + Math.random() * 5000);
+    };
+    setTimeout(abrir, 900);
+
+    const conferir = () => {
+      if (ativo()) return;
+      apagar();
+      olhos.forEach(fechar);
+    };
+    window.addEventListener('natal-mudou', conferir);
+    window.addEventListener('tema-mudou', conferir);
+  }
+</script>
+
+<style is:global>
+  .breu,
+  .vela {
+    display: none;
+  }
+
+  /* Noite mais fria: só o fundo muda, os textos e o âmbar continuam. */
+  html[data-estacao='halloween'][data-theme='dark']:not([data-natal-desligado]):not([data-paleta='chocolate']) {
+    --fundo: #0b0a10;
+    --superficie: #13111a;
+    --superficie-2: #1c1925;
+    --linha: #2a2534;
+  }
+
+  html[data-estacao='halloween'][data-theme='dark']:not([data-natal-desligado]) .breu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 70% at 50% 42%, transparent 35%, rgb(0 0 0 / 0.7) 100%);
+  }
+
+  html[data-estacao='halloween'][data-theme='dark']:not([data-natal-desligado]) .vela {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  html[data-estacao='halloween'] .vela.acesa.acesa.acesa {
+    opacity: 1;
+  }
+
+  /* Atrás do texto a luz é forte; por cima (cartões, foto) é só um véu. */
+  .vela.fundo {
+    z-index: -1;
+  }
+
+  .vela.frente {
+    z-index: 40;
+  }
+
+  .vela i {
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    left: -320px;
+    top: -320px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 145 55 / 0.21), rgb(255 120 35 / 0.11) 42%, rgb(255 100 20 / 0.04) 72%, transparent);
+  }
+
+  .vela.frente i {
+    opacity: 0.32;
+  }
+
+  .olhos {
+    position: absolute;
+    display: flex;
+    gap: 10px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .olhos.aberto {
+    opacity: 0.85;
+  }
+
+  /* Cada olho: 6×4 pixels de 3px, inclinado para dentro, com a pupila no meio. */
+  .olhos {
+    filter: drop-shadow(0 0 6px rgb(255 140 30 / 0.7));
+  }
+
+  .olhos i {
+    width: 18px;
+    height: 12px;
+    background: linear-gradient(#15161a, #15161a) 6px 6px / 6px 6px no-repeat, #ffb02e;
+    clip-path: polygon(0 0, 33.3% 0, 33.3% 25%, 66.7% 25%, 66.7% 50%, 100% 50%, 100% 75%, 83.3% 75%, 83.3% 100%, 16.7% 100%, 16.7% 75%, 0 75%);
+    animation: piscar-olhos 3.4s steps(1) infinite;
+  }
+
+  .olhos i + i {
+    transform: scaleX(-1);
+  }
+
+  @keyframes piscar-olhos {
+    0% {
+      scale: 1 1;
+    }
+    94%,
+    100% {
+      scale: 1 0.15;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vela i {
+      animation: tremular 2.7s ease-in-out infinite;
+    }
+  }
+
+  @keyframes tremular {
+    0%, 100% { transform: scale(1); }
+    22% { transform: scale(0.965); }
+    41% { transform: scale(1.02); }
+    63% { transform: scale(0.98); }
+    80% { transform: scale(1.03); }
+  }
+</style>
