@@ -1,0 +1,166 @@
+---
+// Índices de bolsa em /mercado/, pelo widget gratuito do TradingView: é o único jeito
+// de mostrá-los sem autorização dos donos dos índices. O S&P 500 e o Nasdaq oficiais
+// são bloqueados no widget; no lugar, os contratos (CFD) que acompanham cada um.
+// Só carrega quando a seção chega perto da tela, e é refeito quando o tema muda.
+import { idiomaDe, textos } from '../../i18n';
+
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+const LOCALE_TV = { pt: 'br', en: 'en', es: 'es', fr: 'fr', de: 'de_DE', it: 'it', zh: 'zh_CN' } as const;
+const BOLSAS = [
+  { id: 'ibov', rotulo: 'IBOVESPA', simbolo: 'BMFBOVESPA:IBOV' },
+  { id: 'ifix', rotulo: 'IFIX', simbolo: 'BMFBOVESPA:IFIX' },
+  { id: 'sp500', rotulo: 'S&P 500', simbolo: 'FOREXCOM:SPXUSD' },
+  { id: 'nasdaq', rotulo: 'NASDAQ 100', simbolo: 'FOREXCOM:NSXUSD' },
+] as const;
+---
+
+<section aria-labelledby="grupo-bolsas" data-bolsas data-locale={LOCALE_TV[lang]}>
+  <h2 class="grupo" id="grupo-bolsas">{t.mercado.bolsas.titulo}/</h2>
+  <div class="cartoes">
+    {
+      BOLSAS.map((b) => (
+        <article class="cartao" id={b.id}>
+          <h3>{b.rotulo}</h3>
+          <p class="nome">{t.mercado.bolsas.nomes[b.id]}</p>
+          <div class="quadro" data-simbolo={b.simbolo} data-titulo={`${b.rotulo}: ${t.mercado.ultimos12}`} />
+          <p class="fonte">
+            {t.mercado.fonte}:{' '}
+            <a href={`https://www.tradingview.com/symbols/${b.simbolo.replace(':', '-')}/`} rel="noopener nofollow" target="_blank">
+              TradingView
+            </a>
+          </p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="nota">{t.mercado.bolsas.nota}</p>
+</section>
+
+<script>
+  const secao = document.querySelector<HTMLElement>('[data-bolsas]');
+  if (secao) {
+    let temaAtual = '';
+    const montar = () => {
+      const raiz = document.documentElement;
+      const ambar = getComputedStyle(raiz).getPropertyValue('--ambar').trim();
+      const claro = raiz.dataset.theme === 'light';
+      const tema = ambar + claro;
+      if (tema === temaAtual) return;
+      temaAtual = tema;
+      secao.querySelectorAll<HTMLElement>('[data-simbolo]').forEach((q) => {
+        const caixa = document.createElement('div');
+        caixa.className = 'tradingview-widget-container';
+        const alvo = document.createElement('div');
+        alvo.className = 'tradingview-widget-container__widget';
+        const s = document.createElement('script');
+        s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+        s.async = true;
+        s.text = JSON.stringify({
+          symbol: q.dataset.simbolo,
+          width: '100%',
+          height: 210,
+          locale: secao.dataset.locale,
+          dateRange: '12M',
+          colorTheme: claro ? 'light' : 'dark',
+          isTransparent: true,
+          trendLineColor: ambar,
+          underLineColor: ambar + '22',
+          underLineBottomColor: ambar + '00',
+        });
+        caixa.append(alvo, s);
+        q.replaceChildren(caixa);
+        // O widget cria o iframe sem um nome útil para leitores de tela.
+        new MutationObserver((_, obs) => {
+          const f = caixa.querySelector('iframe');
+          if (f) {
+            f.title = q.dataset.titulo!;
+            obs.disconnect();
+          }
+        }).observe(caixa, { childList: true, subtree: true });
+      });
+    };
+    new IntersectionObserver(
+      (e, obs) => {
+        if (!e.some((x) => x.isIntersecting)) return;
+        obs.disconnect();
+        montar();
+        addEventListener('tema-mudou', montar);
+      },
+      { rootMargin: '300px' },
+    ).observe(secao);
+  }
+</script>
+
+<style>
+  .grupo {
+    margin: 2.5rem 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .cartao {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .cartao:target {
+    border-color: var(--ambar);
+  }
+
+  .cartao p {
+    margin: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ambar);
+  }
+
+  .nome,
+  .fonte,
+  .nota {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  /* Altura reservada: a página não pula quando o widget chega. O mesmo esquema de
+     cores do widget evita o fundo branco que o navegador põe em iframe transparente. */
+  .quadro {
+    height: 210px;
+    margin: auto -0.9rem 0.6rem;
+    padding-top: 0.6rem;
+    box-sizing: content-box;
+  }
+
+  .quadro :global(iframe) {
+    display: block;
+    color-scheme: normal;
+  }
+
+  .nota {
+    max-width: var(--medida);
+    margin: 0.75rem 0 0;
+    line-height: 1.6;
+  }
+</style>

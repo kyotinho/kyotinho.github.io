@@ -203,6 +203,11 @@ export const zh: Textos = {
     vazio: "上次更新时未能加载行情，请稍后再来。",
     aviso: "数据仅供参考，存在延迟，不构成投资建议。",
     detalhes: "在行情页查看",
+    bolsas: {
+      titulo: "股市",
+      nomes: { ibov: "巴西股市主要指数", ifix: "B3 上市的房地产基金", sp500: "美国 500 家大型公司（合约）", nasdaq: "纳斯达克 100 家大型公司（合约）" },
+      nota: "图表由 TradingView 提供；B3 数据有延迟。标普 500 和纳斯达克 100 显示的是跟踪指数的合约，数值可能与官方略有差异。",
+    },
     grupos: { cripto: "加密货币与黄金", mundo: "全球", brasil: "巴西" },
     curtos: { ouro: "黄金", minerio: "铁矿石" },
     nomes: {

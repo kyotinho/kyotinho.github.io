@@ -145,6 +145,8 @@ test('textos do mercado nos 7 idiomas, com nome para cada ativo', () => {
     const m = (x as typeof pt).mercado;
     assert.deepEqual(Object.keys(m).sort(), Object.keys(pt.mercado).sort(), `${lang}: chaves`);
     for (const a of ATIVOS) assert.ok((m.nomes as Record<string, string>)[a.id]?.trim(), `${lang}: nome de ${a.id}`);
+    for (const k of ['ibov', 'ifix', 'sp500', 'nasdaq'] as const) assert.ok(m.bolsas.nomes[k]?.trim(), `${lang}: bolsas.${k}`);
+    if (lang !== 'pt') assert.notEqual(m.bolsas.nota, pt.mercado.bolsas.nota, `${lang}: bolsas.nota sem traduzir`);
     if (lang !== 'pt') for (const k of ['descricao', 'intro', 'ultimos30', 'vazio', 'aviso', 'detalhes'] as const) assert.notEqual(m[k], pt.mercado[k], `${lang}: mercado.${k} sem traduzir`);
   }
 });

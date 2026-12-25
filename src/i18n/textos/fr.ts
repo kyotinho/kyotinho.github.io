@@ -203,6 +203,11 @@ export const fr: Textos = {
     vazio: "Les cours n’ont pas pu être chargés à la dernière mise à jour. Revenez plus tard.",
     aviso: "Données indicatives, avec retard. Ceci n’est pas un conseil en investissement.",
     detalhes: "voir dans marchés",
+    bolsas: {
+      titulo: "bourses",
+      nomes: { ibov: "Principal indice de la bourse brésilienne", ifix: "Fonds immobiliers de la B3", sp500: "500 grandes entreprises américaines (contrat)", nasdaq: "100 grandes entreprises du Nasdaq (contrat)" },
+      nota: "Graphiques de TradingView ; ceux de la B3 sont différés. Pour le S&P 500 et le Nasdaq 100, il s’agit d’un contrat qui suit l’indice : la valeur peut différer légèrement de l’officielle.",
+    },
     grupos: { cripto: "crypto et or", mundo: "monde", brasil: "brésil" },
     curtos: { ouro: "OR", minerio: "FER" },
     nomes: {

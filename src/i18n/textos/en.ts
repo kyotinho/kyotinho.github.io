@@ -204,6 +204,11 @@ export const en: Textos = {
     vazio: "Prices did not load in the last update. Please come back later.",
     aviso: "For information only, with delay. Not investment advice.",
     detalhes: "see in markets",
+    bolsas: {
+      titulo: "stocks",
+      nomes: { ibov: "Brazil’s main stock index", ifix: "Real estate funds listed on B3", sp500: "500 large US companies (contract)", nasdaq: "100 large Nasdaq companies (contract)" },
+      nota: "Charts by TradingView; B3 data is delayed. For the S&P 500 and Nasdaq 100, you see a contract that tracks the index, so the value may differ slightly from the official one.",
+    },
     grupos: { cripto: "crypto and gold", mundo: "world", brasil: "brazil" },
     curtos: { ouro: "GOLD", minerio: "IRON ORE" },
     nomes: {

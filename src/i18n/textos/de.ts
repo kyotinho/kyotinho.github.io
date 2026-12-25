@@ -203,6 +203,11 @@ export const de: Textos = {
     vazio: "Die Kurse wurden bei der letzten Aktualisierung nicht geladen. Schau später wieder vorbei.",
     aviso: "Nur zur Information, mit Verzögerung. Keine Anlageberatung.",
     detalhes: "in Märkte ansehen",
+    bolsas: {
+      titulo: "börsen",
+      nomes: { ibov: "Wichtigster Index der brasilianischen Börse", ifix: "Immobilienfonds an der B3", sp500: "500 große US-Unternehmen (Kontrakt)", nasdaq: "100 große Nasdaq-Unternehmen (Kontrakt)" },
+      nota: "Diagramme von TradingView; B3-Daten sind verzögert. Beim S&P 500 und Nasdaq 100 siehst du einen Kontrakt, der dem Index folgt; der Wert kann leicht vom offiziellen abweichen.",
+    },
     grupos: { cripto: "krypto und gold", mundo: "welt", brasil: "brasilien" },
     curtos: { ouro: "GOLD", minerio: "EISENERZ" },
     nomes: {

@@ -1,5 +1,6 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
+import Bolsas from '../../components/mercado/Bolsas.astro';
 import { caminho, getMercadoDoBuild, recorte } from '../../lib/mercado';
 import { formatador } from '../../lib/mercadoFormato';
 import { caminhosDeIdioma, formatarData, textos, type Idioma } from '../../i18n';
@@ -20,6 +21,8 @@ const dia = (d: string) => formatarData(lang, new Date(d + 'T00:00:00Z'), 'curta
   <div class="prosa">
     <p>{cotacoes.length ? t.mercado.intro : t.mercado.vazio}</p>
   </div>
+
+  <Bolsas />
 
   {
     grupos.map(({ g, itens }) => (

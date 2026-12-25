@@ -210,6 +210,11 @@ export const pt = {
     vazio: "As cotações não carregaram na última atualização. Volte mais tarde.",
     aviso: "Dados informativos, com atraso. Não é recomendação de investimento.",
     detalhes: "ver em mercado",
+    bolsas: {
+      titulo: "bolsas",
+      nomes: { ibov: "Principal índice da bolsa brasileira", ifix: "Fundos imobiliários da B3", sp500: "500 grandes empresas dos EUA (contrato)", nasdaq: "100 grandes empresas da Nasdaq (contrato)" },
+      nota: "Gráficos do TradingView; os da B3 têm atraso. No S&P 500 e no Nasdaq 100, o que aparece é um contrato que acompanha o índice, e o valor pode diferir um pouco do oficial.",
+    },
     grupos: { cripto: "cripto e ouro", mundo: "mundo", brasil: "brasil" },
     curtos: { ouro: "OURO", minerio: "MINÉRIO" },
     nomes: {

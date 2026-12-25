@@ -203,6 +203,11 @@ export const es: Textos = {
     vazio: "Las cotizaciones no cargaron en la última actualización. Vuelve más tarde.",
     aviso: "Datos informativos, con retraso. No es una recomendación de inversión.",
     detalhes: "ver en mercados",
+    bolsas: {
+      titulo: "bolsas de valores",
+      nomes: { ibov: "Principal índice de la bolsa brasileña", ifix: "Fondos inmobiliarios de la B3", sp500: "500 grandes empresas de EE. UU. (contrato)", nasdaq: "100 grandes empresas del Nasdaq (contrato)" },
+      nota: "Gráficos de TradingView; los de la B3 tienen retraso. En el S&P 500 y el Nasdaq 100 se muestra un contrato que sigue al índice, y el valor puede diferir un poco del oficial.",
+    },
     grupos: { cripto: "cripto y oro", mundo: "mundo", brasil: "brasil" },
     curtos: { ouro: "ORO", minerio: "HIERRO" },
     nomes: {
