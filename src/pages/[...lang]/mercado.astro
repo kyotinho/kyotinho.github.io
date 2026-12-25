@@ -1,0 +1,321 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { caminho, getMercadoDoBuild, recorte } from '../../lib/mercado';
+import { formatador } from '../../lib/mercadoFormato';
+import { caminhosDeIdioma, formatarData, textos, type Idioma } from '../../i18n';
+
+export const getStaticPaths = caminhosDeIdioma;
+
+const { lang } = Astro.props as { lang: Idioma };
+const t = textos(lang);
+const cotacoes = await getMercadoDoBuild();
+const { valor, mudanca, rotulo, nome, data, num } = formatador(lang);
+const grupos = (['cripto', 'mundo', 'brasil'] as const)
+  .map((g) => ({ g, itens: cotacoes.filter((c) => c.grupo === g) }))
+  .filter((x) => x.itens.length);
+const dia = (d: string) => formatarData(lang, new Date(d + 'T00:00:00Z'), 'curta');
+---
+
+<Pagina titulo={t.mercado.titulo} caminho="~/mercado" descricao={t.mercado.descricao}>
+  <div class="prosa">
+    <p>{cotacoes.length ? t.mercado.intro : t.mercado.vazio}</p>
+  </div>
+
+  {
+    grupos.map(({ g, itens }) => (
+      <section aria-labelledby={`grupo-${g}`}>
+        <h2 class="grupo" id={`grupo-${g}`}>
+          {t.mercado.grupos[g]}/
+        </h2>
+        <div class="cartoes">
+          {itens.map((c) => {
+            const serie = recorte(c.serie, 366);
+            const v = serie.map((p) => p[1]);
+            const linhas = [
+              ['dia', c.dia],
+              ['mes', c.mes],
+              ['ano', c.ano],
+            ] as const;
+            return (
+              <article class="cartao" id={c.id}>
+                <header>
+                  <h3>{rotulo(c)}</h3>
+                  {c.grupo === 'cripto' && (
+                    <span class="vivo" data-ao-vivo={c.id} hidden>
+                      {t.mercado.aoVivo}
+                    </span>
+                  )}
+                </header>
+                <p class="nome">{nome(c)}</p>
+                <p class="valor" data-valor={c.id}>
+                  {valor(c, c.valor)}
+                </p>
+                <div class="grafico" data-grafico={JSON.stringify(serie)} data-casas={c.casas}>
+                  <svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label={`${nome(c)}: ${t.mercado.ultimos12}, ${t.mercado.minimo} ${num(Math.min(...v), c.casas)}, ${t.mercado.maximo} ${num(Math.max(...v), c.casas)}`}>
+                    <path d={caminho(serie, 300, 90)} />
+                  </svg>
+                  <span class="mira" data-mira hidden />
+                  <span class="leitura" data-leitura aria-hidden="true" hidden>
+                    <b />
+                    <span />
+                  </span>
+                </div>
+                <p class="eixo">
+                  <span>{dia(serie[0][0])}</span>
+                  <span>
+                    {t.mercado.minimo} {num(Math.min(...v), c.casas)} · {t.mercado.maximo} {num(Math.max(...v), c.casas)}
+                  </span>
+                </p>
+                <dl>
+                  {linhas.map(([k, x]) => {
+                    const m = mudanca(x, c.variacao);
+                    return (
+                      <div>
+                        <dt>{t.mercado[k]}</dt>
+                        <dd
+                          class={m.direcao}
+                          data-dia={k === 'dia' ? c.id : undefined}
+                          data-desde={k !== 'dia' && x !== null ? c.id : undefined}
+                          data-base={k !== 'dia' && x !== null ? c.valor / (1 + x / 100) : undefined}
+                        >
+                          {m.texto || '–'}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <p class="fonte">
+                  {t.mercado.fonte}: <a href={c.link} rel="noopener" target="_blank">{c.fonte}</a>, <span data-data={c.id}>{data(c)}</span>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+
+  <div class="notas">
+    <p>{t.mercado.aviso}</p>
+    <p lang="en">
+      VIX: Copyright, 2016, Chicago Board Options Exchange, Inc. Reprinted with permission. Iron ore: Copyright © 2016, International Monetary Fund.
+      Reprinted with permission. Retrieved from FRED, Federal Reserve Bank of St. Louis, which does not endorse this site.
+    </p>
+  </div>
+</Pagina>
+
+<script>
+  import { posicoes, type Ponto } from '../../lib/mercado';
+  import { iniciarAoVivo } from '../../lib/mercadoAoVivo';
+
+  // Mira: a data mais perto do dedo ou do mouse.
+  const locale = document.documentElement.lang;
+  document.querySelectorAll<HTMLElement>('[data-grafico]').forEach((g) => {
+    const serie: Ponto[] = JSON.parse(g.dataset.grafico!);
+    const casas = Number(g.dataset.casas);
+    const xy = posicoes(serie, 1, 90).map((p) => p[1]);
+    const t0 = Date.parse(serie[0][0]);
+    const xs = serie.map((p) => (Date.parse(p[0]) - t0) / (Date.parse(serie.at(-1)![0]) - t0 || 1));
+    const mira = g.querySelector<HTMLElement>('[data-mira]')!;
+    const leitura = g.querySelector<HTMLElement>('[data-leitura]')!;
+    const mostrar = (e: PointerEvent) => {
+      const r = g.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      let i = 0;
+      xs.forEach((v, k) => Math.abs(v - x) < Math.abs(xs[i] - x) && (i = k));
+      mira.hidden = leitura.hidden = false;
+      mira.style.left = xs[i] * 100 + '%';
+      mira.style.setProperty('--y', (xy[i] / 90) * 100 + '%');
+      leitura.children[0].textContent = serie[i][1].toLocaleString(locale, { minimumFractionDigits: casas, maximumFractionDigits: casas });
+      leitura.children[1].textContent = new Date(serie[i][0]).toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+      leitura.style.left = Math.max(0, Math.min(r.width - leitura.offsetWidth, xs[i] * r.width - leitura.offsetWidth / 2)) + 'px';
+    };
+    const sair = () => (mira.hidden = leitura.hidden = true);
+    g.addEventListener('pointermove', mostrar);
+    g.addEventListener('pointerdown', mostrar);
+    g.addEventListener('pointerleave', sair);
+    g.addEventListener('pointercancel', sair);
+  });
+  iniciarAoVivo();
+</script>
+
+<style>
+  .grupo {
+    margin: 2.5rem 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+
+  .cartao {
+    padding: 1rem 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .cartao:target {
+    border-color: var(--ambar);
+  }
+
+  .cartao p {
+    margin: 0;
+  }
+
+  .cartao header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  h3 {
+    margin: 0;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ambar);
+  }
+
+  .vivo {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .vivo::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--sobe);
+  }
+
+  .nome,
+  .eixo,
+  .fonte,
+  dt {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .cartao .valor {
+    margin: 0.35rem 0 1.6rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .grafico {
+    position: relative;
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+
+  .grafico svg {
+    display: block;
+    width: 100%;
+    height: 5.6rem;
+    overflow: visible;
+  }
+
+  .grafico path {
+    fill: none;
+    stroke: var(--ambar);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .mira {
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: var(--linha-forte);
+    pointer-events: none;
+  }
+
+  .mira::after {
+    content: '';
+    position: absolute;
+    top: var(--y);
+    left: 0.5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ambar);
+    box-shadow: 0 0 0 2px var(--superficie);
+    translate: -50% -50%;
+  }
+
+  .leitura {
+    position: absolute;
+    bottom: 100%;
+    display: flex;
+    gap: 0.6rem;
+    white-space: nowrap;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  .leitura b {
+    color: var(--texto);
+  }
+
+  .leitura[hidden],
+  .mira[hidden],
+  .vivo[hidden] {
+    display: none;
+  }
+
+  .eixo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-top: 0.4rem !important;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.9rem 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--linha);
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+  }
+
+  dd.sobe {
+    color: var(--sobe);
+  }
+
+  dd.desce {
+    color: var(--desce);
+  }
+
+  .notas {
+    max-width: var(--medida);
+    margin-top: 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+  }
+</style>

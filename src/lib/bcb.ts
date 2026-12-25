@@ -25,6 +25,8 @@ export interface Indicador {
   tipo: Serie['tipo'];
   unidade: Serie['unidade'];
   casas: number;
+  /** Observações em ordem, para os gráficos: ["aaaa-mm-dd", valor]. */
+  serie: [string, number][];
 }
 
 export interface Indicadores {
@@ -100,6 +102,7 @@ export function parseSerie(json: unknown, serie: Serie, hoje: Date = new Date())
     tipo: serie.tipo,
     unidade: serie.unidade,
     casas: serie.casas,
+    serie: lista.map((o) => [o.data.toISOString().slice(0, 10), o.valor]),
   };
 }
 
@@ -111,8 +114,8 @@ function dataBr(d: Date): string {
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function buscar(serie: Serie, f: typeof fetch, agora: Date, esperaMs: number): Promise<Indicador | null> {
-  // Janela de 120 dias terminando hoje (cobre séries diárias e mensais).
-  const inicio = new Date(agora.valueOf() - 120 * 86_400_000);
+  // Janela de 400 dias terminando hoje: um ano de gráfico e a comparação com o fim do ano anterior.
+  const inicio = new Date(agora.valueOf() - 400 * 86_400_000);
   // BCB_API permite apontar para um servidor local em testes.
   const base = process.env.BCB_API || 'https://api.bcb.gov.br';
   const url =
@@ -159,9 +162,3 @@ export async function getIndicadores(
   return { itens, data, dataTexto };
 }
 
-let emCache: Promise<Indicadores | null> | null = null;
-/** Uma consulta por build, compartilhada entre as páginas de todos os idiomas. */
-export function getIndicadoresDoBuild(): Promise<Indicadores | null> {
-  emCache ??= getIndicadores();
-  return emCache;
-}

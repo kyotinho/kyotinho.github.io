@@ -12,6 +12,7 @@ const ativo = (prefixo: string) => base.startsWith(prefixo);
 const itens = [
   { href: '/timeline/', rotulo: t.nav.timeline, zoeira: t.abril.menu.timeline, ativo: ativo('/timeline/') || ativo('/notas/') || ativo('/assuntos/') || ativo('/tags/') },
   { href: '/certificados/', rotulo: t.nav.certificados, zoeira: t.abril.menu.certificados, ativo: ativo('/certificados/') },
+  { href: '/mercado/', rotulo: t.nav.mercado, zoeira: t.abril.menu.mercado, ativo: ativo('/mercado/') },
   { href: '/acompanhar/', rotulo: t.nav.acompanhar, zoeira: t.abril.menu.acompanhar, ativo: ativo('/acompanhar/') },
 ];
 ---
@@ -476,6 +477,14 @@ const itens = [
       padding-left: 0;
       border-left: 0;
       margin-left: -0.45rem;
+    }
+  }
+
+  /* Celular: os quatro itens numa linha só. */
+  @media (max-width: 30rem) {
+    .menu {
+      column-gap: 0.7rem;
+      font-size: 0.78rem;
     }
   }
 </style>

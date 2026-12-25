@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { ATIVOS } from '../src/lib/mercado.ts';
 import { pt } from '../src/i18n/textos/pt.ts';
 import { en } from '../src/i18n/textos/en.ts';
 import { es } from '../src/i18n/textos/es.ts';
@@ -77,7 +78,7 @@ test('textos da página secreta /easter-egg nos 7 idiomas', () => {
 test('textos de 1º de abril nos 7 idiomas, zoados', () => {
   type Ab = {
     enfeites: string; echo: string; titulo: string; marca: string;
-    menu: Record<'timeline' | 'certificados' | 'acompanhar', string>;
+    menu: Record<'timeline' | 'certificados' | 'mercado' | 'acompanhar', string>;
     usuario: string; frases: string[]; rodape: Record<'acompanhar' | 'rss' | 'readme', string>;
     legenda: string; subtitulo: { t: string; a?: string }[]; destaque: string;
     opsec: string; opsecComentario: string; sobreTitulo: string;
@@ -92,7 +93,7 @@ test('textos de 1º de abril nos 7 idiomas, zoados', () => {
       assert.ok((a[k] ?? '').trim().length >= 2, `${lang}: abril.${k}`);
     assert.notEqual(a.titulo, t.hero.titulo, `${lang}: titulo`);
     assert.notEqual(a.marca, 'kyotinho', `${lang}: marca`);
-    for (const k of ['timeline', 'certificados', 'acompanhar'] as const) assert.notEqual(a.menu[k], t.nav[k], `${lang}: menu.${k}`);
+    for (const k of ['timeline', 'certificados', 'mercado', 'acompanhar'] as const) assert.notEqual(a.menu[k], t.nav[k], `${lang}: menu.${k}`);
     assert.notEqual(a.rodape.acompanhar, t.nav.acompanhar, `${lang}: rodape.acompanhar`);
     assert.notEqual(a.rodape.rss, 'rss', `${lang}: rodape.rss`);
     assert.notEqual(a.rodape.readme, 'readme', `${lang}: rodape.readme`);
@@ -113,7 +114,7 @@ test('textos de 1º de abril nos 7 idiomas, zoados', () => {
   }
   assert.equal(ptA?.titulo, 'Blog do Kioto');
   assert.equal(ptA?.marca, 'kyotinhu');
-  assert.deepEqual(ptA?.menu, { timeline: 'timilaine', certificados: 'sertificados', acompanhar: 'acompanha' });
+  assert.deepEqual(ptA?.menu, { timeline: 'timilaine', certificados: 'sertificados', mercado: 'mercadu', acompanhar: 'acompanha' });
   assert.equal(ptA?.usuario, 'sduo@kyotinho');
   assert.deepEqual(ptA?.frases.slice(0, 3), ['testanu i estudanu estrategias', 'procurandu edji', 'compranu no topu']);
   assert.deepEqual(ptA?.rodape, { acompanhar: 'acompanha', rss: 'rsss', readme: 'reidmi' });
@@ -137,4 +138,13 @@ test('textos de halloween nos 7 idiomas', () => {
   }
   assert.equal(ptH?.enfeites, 'enfeites de halloween');
   assert.equal(ptH?.feliz, 'feliz halloween');
+});
+
+test('textos do mercado nos 7 idiomas, com nome para cada ativo', () => {
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const m = (x as typeof pt).mercado;
+    assert.deepEqual(Object.keys(m).sort(), Object.keys(pt.mercado).sort(), `${lang}: chaves`);
+    for (const a of ATIVOS) assert.ok((m.nomes as Record<string, string>)[a.id]?.trim(), `${lang}: nome de ${a.id}`);
+    if (lang !== 'pt') for (const k of ['descricao', 'intro', 'ultimos30', 'vazio', 'aviso', 'detalhes'] as const) assert.notEqual(m[k], pt.mercado[k], `${lang}: mercado.${k} sem traduzir`);
+  }
 });

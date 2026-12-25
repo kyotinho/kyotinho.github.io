@@ -1,9 +1,10 @@
 ---
-// Faixa de cotações: indicadores do Banco Central; se a API falhar no build,
-// mostra as manchetes do próprio blog; sem nada para mostrar, não aparece.
-import { getIndicadoresDoBuild } from '../lib/bcb';
-import { LOCALE, formatarData, idiomaDe, textos } from '../i18n';
-import type { Indicador } from '../lib/bcb';
+// Faixa de cotações: mercados e indicadores (src/lib/mercado.ts); se nada responder no
+// build, mostra as manchetes do próprio blog; sem nada para mostrar, não aparece.
+// Mouse ou foco num item para o carrossel e abre a janelinha com o gráfico.
+import { caminho, getMercadoDoBuild, recorte } from '../lib/mercado';
+import { formatador } from '../lib/mercadoFormato';
+import { idiomaDe, textos, url } from '../i18n';
 
 interface Props {
   manchetes: { titulo: string; url: string; assunto: string }[];
@@ -12,42 +13,47 @@ interface Props {
 const { manchetes } = Astro.props;
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
-const num = (v: number, casas: number) =>
-  v.toLocaleString(LOCALE[lang], { minimumFractionDigits: casas, maximumFractionDigits: casas });
-const valor = (i: Indicador) =>
-  num(i.valor, i.casas) + (i.unidade === 'aa' ? `% ${t.faixa.aa}` : i.unidade === 'pct' ? '%' : '');
-const variacao = (i: Indicador) =>
-  i.variacao === null ? null : num(i.variacao, 2) + (i.tipo === 'cambio' ? '%' : ` ${t.faixa.pp}`);
-const ind = await getIndicadoresDoBuild();
-const setas = { sobe: '▲', desce: '▼', igual: '' } as const;
-const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
+const cotacoes = await getMercadoDoBuild();
+const { valor, mudanca, rotulo, nome, data } = formatador(lang);
+const modo = cotacoes.length ? 'mercado' : manchetes.length ? 'blog' : null;
+const paraJanela = Object.fromEntries(
+  cotacoes.map((c) => {
+    const serie = recorte(c.serie, c.mensal ? 366 : 30);
+    return [
+      c.id,
+      {
+        nome: nome(c),
+        d: caminho(serie, 250, 72),
+        periodo: c.mensal ? t.mercado.ultimos12 : t.mercado.ultimos30,
+        pe: `${c.fonte}, ${data(c)}`,
+      },
+    ];
+  }),
+);
 ---
 
 {
   modo && (
-    <section class="faixa" aria-label={modo === 'bcb' ? t.faixa.rotulo : t.faixa.ultimas}>
-      <div class="janela">
-        <div class="trilho" style={`--duracao: ${modo === 'bcb' ? 45 : Math.max(30, manchetes.length * 9)}s`}>
+    <section class="faixa" aria-label={modo === 'mercado' ? t.faixa.rotulo : t.faixa.ultimas} data-faixa>
+      <div class="janela" data-janela>
+        <div class="trilho" style={`--duracao: ${modo === 'mercado' ? cotacoes.length * 7 : Math.max(30, manchetes.length * 9)}s`}>
           {[false, true].map((copia) => (
             <ul class="itens" aria-hidden={copia ? 'true' : undefined}>
-              {modo === 'bcb' &&
-                ind!.itens.map((i) => (
-                  <li>
-                    <span class="codigo">{i.rotulo}</span>
-                    <span class="valor">{valor(i)}</span>
-                    {variacao(i) && (
-                      <span class={`var ${i.direcao}`}>
-                        <span aria-hidden="true">{setas[i.direcao]}</span>
-                        <span class="sr">{i.direcao === 'sobe' ? t.faixa.subiu : t.faixa.caiu}</span> {variacao(i)}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              {modo === 'bcb' && (
-                <li class="fonte">
-                  {t.faixa.fonte}, {formatarData(lang, ind!.data, 'curta')}
-                </li>
-              )}
+              {modo === 'mercado' &&
+                cotacoes.map((c) => {
+                  const m = mudanca(c.dia ?? c.mes, c.variacao);
+                  return (
+                    <li class="ativo">
+                      <a class="cotacao" href={url(lang, '/mercado/') + '#' + c.id} tabindex={copia ? -1 : undefined} data-cotacao={c.id}>
+                        <span class="codigo">{rotulo(c)}</span>
+                        <span class="valor" data-valor={c.id}>{valor(c, c.valor)}</span>
+                        <span class={`var ${m.direcao}`} data-dia={c.id}>
+                          {m.texto}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               {modo === 'blog' &&
                 manchetes.map((m) => (
                   <li>
@@ -61,12 +67,96 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
           ))}
         </div>
       </div>
+      {modo === 'mercado' && (
+        <>
+          <div class="janelinha" data-janelinha aria-hidden="true" hidden>
+            <p class="j-nome" data-j="nome" />
+            <p class="j-valor">
+              <b data-j="valor" />
+              <span data-j="var" />
+            </p>
+            <svg class="j-grafico" viewBox="0 0 250 72" preserveAspectRatio="none">
+              <path data-j="linha" />
+            </svg>
+            <p class="j-pe">
+              <span data-j="periodo" />
+              <span data-j="pe" />
+            </p>
+          </div>
+          <script type="application/json" data-faixa-dados set:html={JSON.stringify(paraJanela).replace(/</g, '\\u003c')} />
+        </>
+      )}
     </section>
   )
 }
 
+<script>
+  import { iniciarAoVivo } from '../lib/mercadoAoVivo';
+
+  const faixa = document.querySelector<HTMLElement>('[data-faixa]');
+  const dados = faixa?.querySelector('[data-faixa-dados]');
+  const pop = faixa?.querySelector<HTMLElement>('[data-janelinha]');
+  if (faixa && dados && pop) {
+    const info: Record<string, { nome: string; d: string; periodo: string; pe: string }> = JSON.parse(dados.textContent!);
+    const parte = (n: string) => pop.querySelector(`[data-j="${n}"]`)!;
+    let aberta: HTMLElement | null = null;
+
+    const copiarNumeros = () => {
+      if (!aberta) return;
+      parte('valor').textContent = aberta.querySelector('[data-valor]')!.textContent;
+      const v = aberta.querySelector('[data-dia]')!;
+      parte('var').className = v.className;
+      parte('var').textContent = v.textContent;
+    };
+    const fechar = () => {
+      aberta?.removeAttribute('data-aberta');
+      aberta = null;
+      pop.hidden = true;
+    };
+    const abrir = (a: HTMLElement) => {
+      if (a === aberta) return;
+      fechar();
+      aberta = a;
+      a.setAttribute('data-aberta', '');
+      const i = info[a.dataset.cotacao!];
+      for (const k of ['nome', 'periodo', 'pe'] as const) parte(k).textContent = i[k];
+      parte('linha').setAttribute('d', i.d);
+      copiarNumeros();
+      pop.hidden = false;
+      const f = faixa.getBoundingClientRect();
+      const r = a.getBoundingClientRect();
+      const livre = document.documentElement.clientWidth - pop.offsetWidth - 8;
+      pop.style.left = Math.max(8, Math.min(livre, r.left + r.width / 2 - pop.offsetWidth / 2)) - f.left + 'px';
+      // Sem espaço embaixo da faixa, abre para cima.
+      pop.toggleAttribute('data-acima', innerHeight - f.bottom < pop.offsetHeight + 8 && f.top > pop.offsetHeight);
+    };
+
+    const item = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-cotacao]');
+    faixa.addEventListener('pointerover', (e) => {
+      const a = item(e);
+      if (a && e.pointerType === 'mouse') abrir(a);
+    });
+    faixa.addEventListener('pointerleave', fechar);
+    faixa.addEventListener('focusin', (e) => {
+      const a = item(e);
+      // Espera a rolagem até o item antes de medir a posição.
+      if (a?.matches(':focus-visible')) requestAnimationFrame(() => document.activeElement === a && abrir(a));
+    });
+    faixa.addEventListener('focusout', (e) => {
+      if (faixa.contains(e.relatedTarget as Node)) return;
+      fechar();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) faixa.querySelector('[data-janela]')!.scrollLeft = 0;
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && fechar());
+    addEventListener('mercado-mudou', copiarNumeros);
+    iniciarAoVivo();
+  }
+</script>
+
 <style>
   .faixa {
+    position: relative;
+    z-index: 5; /* a janelinha fica por cima dos blocos */
     border-block: 1px solid var(--linha);
     background: var(--superficie);
     font-family: var(--mono);
@@ -114,6 +204,27 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
     white-space: nowrap;
   }
 
+  .itens li.ativo {
+    padding: 0;
+  }
+
+  .itens .cotacao {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.7rem 2rem;
+  }
+
+  .itens .cotacao:hover,
+  .itens .cotacao[data-aberta] {
+    color: var(--texto);
+    background: var(--superficie-2);
+  }
+
+  .itens .cotacao:focus-visible {
+    outline-offset: -3px;
+  }
+
   .codigo {
     color: var(--texto-suave);
     letter-spacing: 0.04em;
@@ -132,10 +243,6 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
     color: var(--desce);
   }
 
-  .fonte {
-    color: var(--texto-suave);
-  }
-
   .itens a {
     color: var(--texto);
     text-decoration: none;
@@ -145,6 +252,82 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
     color: var(--ambar);
   }
 
+  /* Janelinha com o gráfico: abre no mouse ou no foco do teclado. */
+  .janelinha {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 17.5rem;
+    max-width: calc(100vw - 1rem);
+    padding: 0.8rem 0.9rem 0.7rem;
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-top: 2px solid var(--ambar);
+    border-radius: var(--raio);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    animation: surgir 0.14s ease-out;
+  }
+
+  .janelinha[hidden] {
+    display: none;
+  }
+
+  .janelinha[data-acima] {
+    top: auto;
+    bottom: 100%;
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  .janelinha p {
+    margin: 0;
+  }
+
+  .j-nome,
+  .j-pe {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+
+  .j-valor {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0.15rem 0 0.5rem !important;
+  }
+
+  .j-valor b {
+    font-size: 1.1rem;
+    color: var(--texto);
+  }
+
+  .j-grafico {
+    display: block;
+    width: 100%;
+    height: 4.5rem;
+    overflow: visible;
+  }
+
+  .j-grafico path {
+    fill: none;
+    stroke: var(--ambar);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .j-pe {
+    display: grid;
+    margin-top: 0.4rem !important;
+  }
+
   /* Sem movimento: a faixa vira uma linha que se rola com o dedo/mouse. */
   @media (prefers-reduced-motion: reduce) {
     .janela {
@@ -152,7 +335,8 @@ const modo = ind ? 'bcb' : manchetes.length ? 'blog' : null;
       mask-image: none;
     }
 
-    .trilho {
+    .trilho,
+    .janelinha {
       animation: none;
     }
 

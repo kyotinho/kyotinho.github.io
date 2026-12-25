@@ -1,7 +1,7 @@
 Notas sobre quant, finanças, economia, computação e o resto.
 
 Feito com [Astro](https://astro.build) e publicado no GitHub Pages pelo GitHub Actions
-a cada push na `main` (e nos dias úteis à noite, para atualizar a faixa do Banco Central).
+a cada push na `main` (e nos dias úteis à noite, para atualizar as cotações).
 
 ## Escrever uma nota
 
@@ -89,7 +89,7 @@ Os comentários ficam escondidos até serem configurados:
 | Estilo do texto das notas | `src/styles/prosa.css` |
 | Página inicial (hero, faixa, blocos) | `src/components/Hero.astro`, `Faixa.astro`, `Bento.astro` |
 | Página da nota | `src/layouts/Post.astro` |
-| Indicadores da faixa (séries do Banco Central) | `src/lib/bcb.ts` |
+| Mercados da faixa e de /mercado/ (Binance, FRED, Banco Central) | `src/lib/mercado.ts` e `src/lib/bcb.ts` |
 | Imagem de compartilhamento | `src/lib/og.ts` |
 
 ## Rodar no computador (opcional)
@@ -101,7 +101,7 @@ npm install
 npm run dev               # abre em http://localhost:4321
 npm run build             # compila em dist/
 npm run build:rascunhos   # compila incluindo rascunhos (para ver o modelo)
-npm test                  # testes da faixa do Banco Central
+npm test                  # testes das cotações, épocas e textos
 ```
 
 Fontes: Newsreader e JetBrains Mono (licença OFL), servidas pelo próprio site.

@@ -5,7 +5,7 @@ on:
     branches: [main]
   # Botão "Run workflow" na aba Actions.
   workflow_dispatch:
-  # Dias úteis às 19h17 (Brasília): recompila para atualizar a faixa do Banco Central.
+  # Dias úteis às 19h17 (Brasília): recompila para atualizar as cotações.
   schedule:
     - cron: "17 22 * * 1-5"
 
