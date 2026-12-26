@@ -166,7 +166,8 @@ const t = textos(lang);
       passo = L > 220 ? 3 : 2;
       ps = [];
       // Cada fragmento representa um bloco passo×passo e leva a cor do pixel mais
-      // forte do bloco: assim nenhum pedaço de traço fica para trás no buraco.
+      // forte do bloco. Entra todo bloco com alguma tinta, até a sombra quase
+      // transparente: o que não vira fragmento fica para trás, à vista no buraco.
       for (let y = 0; y < L; y += passo)
         for (let x = 0; x < L; x += passo) {
           let i = -1;
@@ -175,7 +176,7 @@ const t = textos(lang);
               const j = (by * L + bx) * 4;
               if (i < 0 || d[j + 3] > d[i + 3]) i = j;
             }
-          if (d[i + 3] > 40) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: d[i], g: d[i + 1], b: d[i + 2], a: d[i + 3] / 255, s: Math.random() });
+          if (d[i + 3] > 0) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: d[i], g: d[i + 1], b: d[i + 2], a: d[i + 3] / 255, s: Math.random() });
         }
     };
 
