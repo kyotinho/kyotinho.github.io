@@ -267,6 +267,11 @@ export const es: Textos = {
     publicada: 'Publicada el',
     assunto: 'Tema',
     leituraRotulo: 'Lectura',
+    tipoRotulo: 'Tipo de página',
+    tipos: { entender: 'para entender', aprender: 'para aprender haciendo', fazer: 'para resolver algo', consultar: 'para consultar' },
+    antes: 'antes de leer',
+    depois: 'para seguir',
+    citadaEm: 'citada en',
   },
   listas: {
     vazio: '# todavía no hay notas aquí.',

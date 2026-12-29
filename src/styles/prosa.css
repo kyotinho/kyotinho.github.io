@@ -217,3 +217,30 @@
   text-decoration: none;
   color: var(--ambar);
 }
+
+/* Pergunta com a resposta escondida: <details><summary>pergunta</summary> resposta </details> */
+
+.prosa details {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.prosa summary {
+  padding: 0.75rem 1rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.prosa summary::marker {
+  color: var(--ambar);
+}
+
+.prosa details[open] summary {
+  border-bottom: 1px dashed var(--linha-forte);
+}
+
+.prosa details > :not(summary) {
+  margin: 0.8rem 1rem;
+}

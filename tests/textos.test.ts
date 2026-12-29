@@ -150,3 +150,20 @@ test('textos do mercado nos 7 idiomas, com nome para cada ativo', () => {
     if (lang !== 'pt') for (const k of ['descricao', 'intro', 'ultimos30', 'vazio', 'aviso', 'detalhes'] as const) assert.notEqual(m[k], pt.mercado[k], `${lang}: mercado.${k} sem traduzir`);
   }
 });
+
+test('textos das ligações entre notas existem nos 7 idiomas, traduzidos', () => {
+  type Nota = { tipos?: Record<string, string>; tipoRotulo?: string; antes?: string; depois?: string; citadaEm?: string };
+  const ptN = (pt as unknown as { nota: Nota }).nota;
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const n = (x as unknown as { nota: Nota }).nota;
+    for (const k of ['entender', 'aprender', 'fazer', 'consultar']) {
+      assert.ok((n.tipos?.[k] ?? '').trim().length >= 2, `${lang}: nota.tipos.${k}`);
+      // Espanhol: "para entender" e "para consultar" se escrevem igual.
+      if (['en', 'fr', 'de', 'it', 'zh'].includes(lang)) assert.notEqual(n.tipos?.[k], ptN.tipos?.[k], `${lang}: ${k} sem traduzir`);
+    }
+    for (const k of ['tipoRotulo', 'antes', 'depois', 'citadaEm'] as const) {
+      assert.ok((n[k] ?? '').trim().length >= 2, `${lang}: nota.${k}`);
+      if (['en', 'fr', 'de', 'it', 'zh'].includes(lang)) assert.notEqual(n[k], ptN[k], `${lang}: nota.${k} sem traduzir`);
+    }
+  }
+});

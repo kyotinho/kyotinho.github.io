@@ -267,6 +267,11 @@ export const zh: Textos = {
     publicada: '发布于',
     assunto: '主题',
     leituraRotulo: '阅读时间',
+    tipoRotulo: '页面类型',
+    tipos: { entender: '用于理解', aprender: '边做边学', fazer: '解决问题', consultar: '用于查阅' },
+    antes: '先读',
+    depois: '接着读',
+    citadaEm: '被引用于',
   },
   listas: {
     vazio: '# 这里还没有笔记。',

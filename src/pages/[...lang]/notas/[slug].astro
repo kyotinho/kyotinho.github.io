@@ -2,19 +2,35 @@
 import { render } from 'astro:content';
 import Post from '../../../layouts/Post.astro';
 import { getNotas, type Nota } from '../../../lib/notas';
+import { citadaEm, linksQuebrados } from '../../../lib/ligacoes';
 import { IDIOMAS, PADRAO } from '../../../i18n';
 import Nota_ from '../../../components/mdx/Nota.astro';
 import Dica from '../../../components/mdx/Dica.astro';
 import Aviso from '../../../components/mdx/Aviso.astro';
 import Perigo from '../../../components/mdx/Perigo.astro';
 import Grafico from '../../../components/mdx/Grafico.astro';
+import Fluxo from '../../../components/mdx/Fluxo.astro';
 
 export async function getStaticPaths() {
   const notas = await getNotas();
+  const quebrados = linksQuebrados(notas);
+  if (quebrados.length > 0) {
+    const lista = quebrados.map(({ de, para }) => `  ${de} → ${para}`).join('\n');
+    throw new Error(`Link para nota que não existe ou ainda é rascunho:\n${lista}`);
+  }
+  const porId = new Map(notas.map((n) => [n.id, n]));
+  const buscar = (ids: string[]) => ids.map((id) => porId.get(id)!);
   return IDIOMAS.flatMap((lang) =>
     notas.map((nota, i) => ({
       params: { lang: lang === PADRAO ? undefined : lang, slug: nota.id },
-      props: { nota, anterior: notas[i + 1], proxima: notas[i - 1] },
+      props: {
+        nota,
+        anterior: notas[i + 1],
+        proxima: notas[i - 1],
+        antes: buscar(nota.data.antes),
+        depois: buscar(nota.data.depois),
+        citada: citadaEm(notas, nota.id),
+      },
     })),
   );
 }
@@ -23,12 +39,15 @@ interface Props {
   nota: Nota;
   anterior?: Nota;
   proxima?: Nota;
+  antes: Nota[];
+  depois: Nota[];
+  citada: Nota[];
 }
 
-const { nota, anterior, proxima } = Astro.props;
+const { nota, ...vizinhas } = Astro.props;
 const { Content, headings } = await render(nota);
 ---
 
-<Post nota={nota} headings={headings} anterior={anterior} proxima={proxima}>
-  <Content components={{ Nota: Nota_, Dica, Aviso, Perigo, Grafico }} />
+<Post nota={nota} headings={headings} {...vizinhas}>
+  <Content components={{ Nota: Nota_, Dica, Aviso, Perigo, Grafico, Fluxo }} />
 </Post>

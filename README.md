@@ -15,6 +15,9 @@ description: Resumo de uma linha (aparece na lista, no topo da nota e no link co
 date: 2026-12-20
 assunto: Quant          # Quant, Finanças, Economia, Matemática, Computação ou Hobbies
 tags: [python, backtest]
+# tipo: entender        # entender, aprender, fazer ou consultar (veja "Ligar as notas")
+# antes: [outra-nota]   # notas para ler antes
+# depois: [outra-nota]  # notas para continuar
 # destaque: true        # fixa a nota no bloco de destaque da página inicial (senão, vale a mais nova)
 # idioma: en            # se a nota for escrita em outra língua (padrão: pt)
 ---
@@ -26,6 +29,23 @@ Faça commit e push na `main`. Em uns 2 minutos a nota está no ar (acompanhe na
 
 O arquivo `src/content/notas/modelo.mdx` é um rascunho com **todos os recursos** e não é publicado.
 Copie dele o que precisar. Qualquer nota com `draft: true` também fica de fora.
+
+## Ligar as notas
+
+Cada nota atende uma necessidade de quem lê, como no [Diátaxis](https://diataxis.fr/):
+
+| `tipo` | A pessoa quer | Exemplo |
+| --- | --- | --- |
+| `entender` | saber por quê | Por que uma empresa vende ações? |
+| `aprender` | fazer junto, passo a passo | Vamos financiar a Padaria Aurora |
+| `fazer` | resolver algo que já sabe o que é | Como ler o prospecto de uma oferta |
+| `consultar` | lembrar um termo ou uma fórmula | Ofertas de ações: termos e fórmulas |
+
+`antes` e `depois` recebem o nome do arquivo de outras notas, sem `.mdx`. "Citada em" aparece sozinho
+quando outra nota aponta para esta. No texto, ligue assim: `[o que é uma ação](/notas/o-que-e-uma-acao/)`.
+
+**Link quebrado não publica:** se uma nota aponta para outra que não existe ou ainda é rascunho, a
+compilação para e mostra qual é. O site no ar continua como estava.
 
 ## Recursos dentro da nota
 
@@ -50,6 +70,23 @@ a fórmula, e `$$` de novo. Um `$` sozinho não abre fórmula, então `R$ 10` e 
   legenda="Fonte: ..."
   descricao="Texto para leitores de tela"
 />
+```
+
+**Caminhos.** Caixas ligadas por seta, uma linha para cada caminho:
+
+```mdx
+<Fluxo linhas={[{ de: 'Investidor', rotulo: 'oferta primária', para: 'Caixa da empresa' }]} legenda="..." />
+```
+
+**Pergunta com resposta escondida.** Deixe uma linha em branco antes e depois da resposta:
+
+```mdx
+<details>
+<summary>Pergunta?</summary>
+
+Resposta.
+
+</details>
 ```
 
 **Sumário.** Notas com 2 ou mais seções `##` ganham sumário fixo ao lado, que marca a seção atual.

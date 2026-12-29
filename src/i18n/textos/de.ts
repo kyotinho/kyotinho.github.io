@@ -267,6 +267,11 @@ export const de: Textos = {
     publicada: 'Veröffentlicht am',
     assunto: 'Thema',
     leituraRotulo: 'Lesezeit',
+    tipoRotulo: 'Art der Seite',
+    tipos: { entender: 'zum Verstehen', aprender: 'zum Lernen durch Tun', fazer: 'zum Lösen einer Aufgabe', consultar: 'zum Nachschlagen' },
+    antes: 'vorher lesen',
+    depois: 'weiterlesen',
+    citadaEm: 'zitiert in',
   },
   listas: {
     vazio: '# hier gibt es noch keine Notizen.',

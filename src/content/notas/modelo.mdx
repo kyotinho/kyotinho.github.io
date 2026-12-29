@@ -5,6 +5,9 @@ date: 2026-12-18
 assunto: Quant
 # idioma: pt        # língua em que a nota foi escrita (padrão: pt)
 # destaque: true    # fixa no bloco de destaque da página inicial
+tipo: consultar     # entender, aprender, fazer ou consultar (opcional)
+# antes: [outra-nota]    # notas para ler antes (nome do arquivo, sem .mdx)
+# depois: [outra-nota]   # notas para continuar
 tags: [modelo, mdx]
 draft: true # rascunho: não é publicado. Apague esta linha (ou use false) para publicar.
 ---
@@ -47,6 +50,25 @@ $$
   legenda="Exemplo: retorno simples vs. logarítmico."
   descricao="Duas curvas: a do retorno log fica abaixo da do retorno simples."
 />
+
+## Caminhos
+
+<Fluxo
+  linhas={[
+    { de: 'Investidor', rotulo: 'compra a ação', para: 'Empresa' },
+    { de: 'Empresa', rotulo: 'divide o lucro', para: 'Investidor' },
+  ]}
+  legenda="Um caminho por linha. No celular, a seta aponta para baixo."
+/>
+
+## Pergunta com resposta escondida
+
+<details>
+<summary>Quanto é 2 + 2?</summary>
+
+4. A resposta aceita **Markdown** e $$\LaTeX$$.
+
+</details>
 
 ## Código e tabela
 

@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/prosa.css';
 import Base from './Base.astro';
 import Comentarios from '../components/Comentarios.astro';
+import Ligacoes from '../components/Ligacoes.astro';
 import { type Nota, minutosLeitura, slugAssunto, slugify } from '../lib/notas';
 import { formatarData, idiomaDe, textos, url } from '../i18n';
 
@@ -11,10 +12,13 @@ interface Props {
   headings: { depth: number; slug: string; text: string }[];
   anterior?: Nota;
   proxima?: Nota;
+  antes?: Nota[];
+  depois?: Nota[];
+  citada?: Nota[];
 }
 
-const { nota, headings, anterior, proxima } = Astro.props;
-const { title, description, date, updated, assunto, tags, idioma } = nota.data;
+const { nota, headings, anterior, proxima, antes = [], depois = [], citada = [] } = Astro.props;
+const { title, description, date, updated, assunto, tipo, tags, idioma } = nota.data;
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 const tOriginal = textos(idioma);
@@ -42,6 +46,7 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
       <dl class="meta">
         <div><dt class="sr">{t.nota.publicada}</dt><dd><time datetime={date.toISOString()}>{dataLonga(date)}</time></dd></div>
         <div><dt class="sr">{t.nota.assunto}</dt><dd><a href={url(lang, `/assuntos/${slugAssunto(assunto)}/`)}>{nomeAssunto.toLowerCase()}</a></dd></div>
+        {tipo && <div><dt class="sr">{t.nota.tipoRotulo}</dt><dd>{t.nota.tipos[tipo]}</dd></div>}
         <div><dt class="sr">{t.nota.leituraRotulo}</dt><dd>{t.nota.leitura(minutosLeitura(nota.body))}</dd></div>
         {
           updated && (
@@ -54,6 +59,7 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
           )
         }
       </dl>
+      <Ligacoes titulo={t.nota.antes} notas={antes} />
       {outraLingua && <p class="aviso-lingua" lang={idioma}>{tOriginal.nota.escritaEm}</p>}
     </header>
 
@@ -81,6 +87,8 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
     </div>
 
     <footer class="pe">
+      <Ligacoes titulo={t.nota.depois} notas={depois} />
+      <Ligacoes titulo={t.nota.citadaEm} notas={citada} />
       {
         tags.length > 0 && (
           <ul class="tags" aria-label={t.nota.tags}>

@@ -1,0 +1,75 @@
+---
+// Lista de notas ligadas a esta (antes, depois, citada em). Sem notas, não aparece.
+import type { Nota } from '../lib/notas';
+import { idiomaDe, textos, url } from '../i18n';
+
+interface Props {
+  titulo: string;
+  notas: Nota[];
+}
+
+const { titulo, notas } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const t = textos(lang);
+---
+
+{
+  notas.length > 0 && (
+    <nav class="ligacoes" aria-label={titulo}>
+      <p class="rotulo">{titulo}</p>
+      <ul>
+        {notas.map((n) => (
+          <li>
+            <a href={url(lang, `/notas/${n.id}/`)} lang={n.data.idioma}>{n.data.title}</a>
+            {n.data.tipo && <span class="tipo">{t.nota.tipos[n.data.tipo]}</span>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .ligacoes {
+    margin: 1.5rem 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+  }
+
+  .rotulo,
+  .tipo {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+
+  .rotulo {
+    margin: 0 0 0.35rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.75rem;
+    padding: 0.2rem 0;
+  }
+
+  a {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    text-decoration-color: var(--ambar);
+  }
+
+  a:hover {
+    color: var(--ambar);
+  }
+</style>

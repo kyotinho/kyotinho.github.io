@@ -1,0 +1,130 @@
+---
+// Caminhos simples, um por linha: de → (o que acontece) → para.
+//
+// <Fluxo
+//   linhas={[{ de: 'Investidor', rotulo: 'primária', para: 'Caixa da empresa' }]}
+//   legenda="..."
+// />
+interface Props {
+  linhas: { de: string; rotulo?: string; para: string }[];
+  legenda?: string;
+}
+
+const { linhas, legenda } = Astro.props;
+---
+
+<figure class="fluxo">
+  <ul>
+    {
+      linhas.map(({ de, rotulo, para }) => (
+        <li>
+          <span class="caixa">{de}</span>
+          <span class="seta">
+            <span class="rotulo">{rotulo}</span>
+            <span class="traco" aria-hidden="true" />
+          </span>
+          <span class="caixa destino">{para}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {legenda && <figcaption>{legenda}</figcaption>}
+</figure>
+
+<style>
+  .fluxo {
+    margin: 2rem 0;
+  }
+
+  /* .fluxo na frente vence o estilo de lista de .prosa. */
+  .fluxo ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fluxo li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    margin: 0;
+  }
+
+  .caixa {
+    padding: 0.7rem 0.8rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    background: var(--superficie);
+  }
+
+  .destino {
+    border-color: var(--ambar);
+    background: var(--ambar-suave);
+  }
+
+  .seta {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0 0.6rem;
+    text-align: center;
+  }
+
+  .rotulo {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--texto-suave);
+    text-wrap: balance;
+  }
+
+  .traco {
+    position: relative;
+    height: 1px;
+    background: var(--texto-suave);
+  }
+
+  .traco::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid var(--texto-suave);
+    border-right: 1px solid var(--texto-suave);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 34rem) {
+    .fluxo ul {
+      gap: 1.75rem;
+    }
+
+    .fluxo li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .seta {
+      justify-items: center;
+      padding: 0.4rem 0;
+    }
+
+    .traco {
+      width: 1px;
+      height: 1.1rem;
+    }
+
+    .traco::after {
+      right: -3px;
+      top: auto;
+      bottom: 0;
+      transform: rotate(135deg);
+    }
+  }
+</style>
