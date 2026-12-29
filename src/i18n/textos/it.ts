@@ -267,8 +267,6 @@ export const it: Textos = {
     publicada: 'Pubblicato il',
     assunto: 'Argomento',
     leituraRotulo: 'Lettura',
-    tipoRotulo: 'Tipo di pagina',
-    tipos: { entender: 'per capire', aprender: 'per imparare facendo', fazer: 'per risolvere', consultar: 'per consultare' },
     antes: 'da leggere prima',
     depois: 'per continuare',
     citadaEm: 'citato in',

@@ -267,8 +267,6 @@ export const fr: Textos = {
     publicada: 'Publiée le',
     assunto: 'Sujet',
     leituraRotulo: 'Lecture',
-    tipoRotulo: 'Type de page',
-    tipos: { entender: 'pour comprendre', aprender: 'pour apprendre en faisant', fazer: 'pour résoudre', consultar: 'pour consulter' },
     antes: 'à lire avant',
     depois: 'pour continuer',
     citadaEm: 'citée dans',

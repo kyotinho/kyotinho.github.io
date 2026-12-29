@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { nota, headings, anterior, proxima, antes = [], depois = [], citada = [] } = Astro.props;
-const { title, description, date, updated, assunto, tipo, tags, idioma } = nota.data;
+const { title, description, date, updated, assunto, tags, idioma } = nota.data;
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 const tOriginal = textos(idioma);
@@ -46,7 +46,6 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
       <dl class="meta">
         <div><dt class="sr">{t.nota.publicada}</dt><dd><time datetime={date.toISOString()}>{dataLonga(date)}</time></dd></div>
         <div><dt class="sr">{t.nota.assunto}</dt><dd><a href={url(lang, `/assuntos/${slugAssunto(assunto)}/`)}>{nomeAssunto.toLowerCase()}</a></dd></div>
-        {tipo && <div><dt class="sr">{t.nota.tipoRotulo}</dt><dd>{t.nota.tipos[tipo]}</dd></div>}
         <div><dt class="sr">{t.nota.leituraRotulo}</dt><dd>{t.nota.leitura(minutosLeitura(nota.body))}</dd></div>
         {
           updated && (

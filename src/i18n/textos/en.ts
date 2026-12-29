@@ -268,8 +268,6 @@ export const en: Textos = {
     publicada: 'Published on',
     assunto: 'Topic',
     leituraRotulo: 'Reading time',
-    tipoRotulo: 'Kind of page',
-    tipos: { entender: 'to understand', aprender: 'to learn by doing', fazer: 'to get something done', consultar: 'to look up' },
     antes: 'read first',
     depois: 'read next',
     citadaEm: 'cited in',

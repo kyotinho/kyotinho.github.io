@@ -5,12 +5,13 @@ Data: 28/12/2026. Aprovado na conversa.
 ## Por quê
 
 O blog vai ensinar assuntos, e não só publicar textos soltos. Quem lê precisa saber
-que tipo de página abriu, o que ler antes e para onde ir depois.
+o que ler antes e para onde ir depois.
 
 ## O que muda
 
 1. **Tipo da nota** (`tipo`, opcional): `entender`, `aprender`, `fazer` ou `consultar`.
-   São as quatro necessidades do [Diátaxis](https://diataxis.fr/). Aparece junto da data.
+   São as quatro necessidades do [Diátaxis](https://diataxis.fr/). Serve para quem escreve e não aparece no site
+   (mudança de 29/12/2026: o rótulo junto da data foi retirado a pedido do dono).
 2. **Ligações** (`antes` e `depois`, opcionais): listas com o nome do arquivo de outras notas.
    "Citada em" sai sozinho dos links que as outras notas fazem.
 3. **Link quebrado não publica**: a compilação para se uma nota aponta para outra que

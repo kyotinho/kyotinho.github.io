@@ -274,8 +274,6 @@ export const pt = {
     publicada: 'Publicada em',
     assunto: 'Assunto',
     leituraRotulo: 'Leitura',
-    tipoRotulo: 'Tipo de página',
-    tipos: { entender: 'para entender', aprender: 'para aprender fazendo', fazer: 'para resolver', consultar: 'para consultar' },
     antes: 'antes de ler',
     depois: 'para continuar',
     citadaEm: 'citada em',

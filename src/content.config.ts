@@ -15,7 +15,7 @@ const notas = defineCollection({
     updated: z.coerce.date().optional(),
     assunto: z.enum(nomes),
     tags: z.array(z.string()).default([]),
-    // O que a pessoa quer ao abrir a nota: entender, aprender, fazer ou consultar.
+    // O que a pessoa quer ao abrir a nota: entender, aprender, fazer ou consultar. Não aparece no site.
     tipo: z.enum(TIPOS).optional(),
     // Notas para ler antes e para continuar (nome do arquivo, sem .mdx).
     antes: z.array(z.string()).default([]),

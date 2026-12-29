@@ -41,6 +41,8 @@ Cada nota atende uma necessidade de quem lê, como no [Diátaxis](https://diatax
 | `fazer` | resolver algo que já sabe o que é | Como ler o prospecto de uma oferta |
 | `consultar` | lembrar um termo ou uma fórmula | Ofertas de ações: termos e fórmulas |
 
+O `tipo` ajuda quem escreve a não misturar necessidades. Ele não aparece no site.
+
 `antes` e `depois` recebem o nome do arquivo de outras notas, sem `.mdx`. "Citada em" aparece sozinho
 quando outra nota aponta para esta. No texto, ligue assim: `[o que é uma ação](/notas/o-que-e-uma-acao/)`.
 

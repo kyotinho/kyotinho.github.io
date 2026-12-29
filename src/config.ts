@@ -26,7 +26,7 @@ export const ASSUNTOS = [
 ] as const;
 
 // Tipos de nota (campo `tipo`): o que a pessoa quer ao abrir a página.
-// São as quatro necessidades do Diátaxis (https://diataxis.fr). Rótulos em src/i18n/textos/ (nota.tipos).
+// São as quatro necessidades do Diátaxis (https://diataxis.fr). Serve para quem escreve: não aparece no site.
 export const TIPOS = ['entender', 'aprender', 'fazer', 'consultar'] as const;
 
 export type NomeAssunto = (typeof ASSUNTOS)[number]['nome'];
