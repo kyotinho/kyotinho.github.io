@@ -1,0 +1,86 @@
+---
+title: "Como ler o veredito de um teste de estratégia"
+description: Seis passos para decidir o que fazer com um backtest, seu ou de outra pessoa.
+date: 2026-12-29
+assunto: Quant
+tipo: fazer
+tags: [backtest, estatística, omicron]
+antes: [omicron-bot-detector-de-sorte]
+depois: [omicron-bot-etapas-e-portao]
+ia: "Claude escreveu o texto, sob direção do autor."
+---
+
+Você tem o resultado de um teste e precisa decidir se arquiva, espera ou segue. Este roteiro usa as regras do
+Omicron Bot e serve para qualquer backtest.
+
+Tenha em mãos o Sharpe por ano acima do CDI, os custos descontados, o período testado e quantas ideias foram
+testadas antes desta. Se quem mostra o teste não sabe responder a uma dessas perguntas, pare aqui.
+
+## 1. Veja quando a regra foi escrita
+
+Procure uma prova com data: um commit, um e-mail, um documento. Se a regra foi ajustada depois do resultado, o que
+você tem é uma hipótese. Escreva o plano agora e teste em dados que ninguém olhou.
+
+## 2. Confira o que foi descontado
+
+O Sharpe precisa estar acima do CDI e depois dos custos. Se for menor que 0,5, vá ao passo 5.
+
+Refaça a conta com custo 1,5 vez maior. Se o lucro some, a estratégia depende de operar melhor do que o previsto.
+
+## 3. Calcule o t
+
+$$
+t \approx \text{Sharpe} \times \sqrt{\text{anos}}
+$$
+
+Compare com a exigência para o número de ideias já testadas: 3,50 nas cem primeiras, 3,85 nas cem seguintes, 4,20
+nas outras cem.
+
+| Anos de dados | Sharpe necessário para t de 3,50 |
+| --: | --: |
+| 5 | 1,57 |
+| 10 | 1,11 |
+| 15 | 0,90 |
+| 21 | 0,76 |
+
+Um Sharpe de 1,0 em cinco anos dá t de 2,2. É pouco para quem testou várias ideias.
+
+## 4. Olhe o período guardado
+
+Procure o resultado num período que não participou da criação da regra. Ele precisa ser maior que zero.
+
+Se não houver período guardado, trate o teste como metade do caminho. Se ele foi aberto mais de uma vez, já não
+serve de prova.
+
+## 5. Dê o veredito
+
+**Aprovado:** passou em tudo. Se falhou em algum ponto, faça esta conta com o Sharpe do
+período testado:
+
+$$
+\text{Sharpe} + \frac{1{,}28}{\sqrt{\text{anos}}}
+$$
+
+- Menor que 0,5: **reprovado**. Mesmo dando à ideia uma margem de erro a favor, ela não chega ao mínimo.
+- 0,5 ou mais: **inconclusivo**. Faltam dados para descartar.
+
+Um Sharpe de 0,3 em dez anos dá $${0{,}3 + 0{,}40 = 0{,}70}$$. É inconclusivo. Com 21 anos, só seria reprovado abaixo
+de 0,22.
+
+## 6. Decida
+
+| Veredito | Próximo passo | O que não fazer |
+| :-- | :-- | :-- |
+| Aprovado | Simular sem dinheiro por pelo menos seis meses | Esperar o mesmo Sharpe do teste |
+| Reprovado | Arquivar e guardar o motivo por escrito | Ajustar a regra até passar |
+| Inconclusivo | Esperar dois anos de dados novos e testar uma vez mais, com outro plano | Chamar de "quase aprovado" |
+
+Quem passa numa prova difícil costuma ter tido alguma sorte. Para estimar o Sharpe daqui para a frente, multiplique o
+do teste por $${\text{anos} / (\text{anos} + 4)}$$. Um Sharpe de 1,0 em 21 anos vira 0,84. A conta supõe que a maioria
+das ideias tem Sharpe verdadeiro perto de zero.
+
+Você terminou quando consegue escrever uma frase com o veredito, o motivo e a data em que olha de novo.
+
+As fórmulas e os limites estão reunidos em [etapas e portão](/notas/omicron-bot-etapas-e-portao/).
+
+*Material educativo. Não é recomendação de investimento.*

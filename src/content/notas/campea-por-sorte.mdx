@@ -1,0 +1,128 @@
+---
+title: "Fabrique uma estratégia campeã com pura sorte"
+description: Em poucas linhas de Python, sorteie cem estratégias sem valor, escolha a melhor e veja o que acontece com ela depois.
+date: 2026-12-29
+assunto: Quant
+tipo: aprender
+tags: [python, backtest, estatística, omicron]
+antes: [omicron-bot-detector-de-sorte]
+depois: [como-ler-um-veredito]
+ia: "Claude escreveu o código e o texto, sob direção do autor."
+---
+
+export const posto = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// Saída do passo 4, com semente 42.
+export const dentro = [1.16, 1.04, 0.92, 0.89, 0.79, 0.77, 0.73, 0.69, 0.67, 0.64];
+export const fora = [0.12, -0.03, 0.52, 0.64, 0.18, -0.48, 0.12, 0.67, -0.77, 0.1];
+
+Nesta página, você vai criar cem estratégias que não valem nada, escolher a melhor e acompanhar o que acontece com
+ela nos cinco anos seguintes.
+
+Use qualquer Python com NumPy. Se não tem um instalado, abra um caderno vazio no
+[Google Colab](https://colab.research.google.com/) e cole cada bloco numa célula.
+
+## 1. Sorteie cem estratégias
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)
+ANO = 252  # pregões num ano
+retornos = rng.normal(0, 0.01, size=(100, 10 * ANO))
+print(retornos.shape)
+```
+
+Deve aparecer `(100, 2520)`: cem estratégias, dez anos de resultados diários. O primeiro número dentro de `normal`
+é a média. Ela é zero, então nenhuma estratégia tem vantagem.
+
+## 2. Escolha a campeã
+
+Olhe só os cinco primeiros anos, como quem testa ideias no histórico.
+
+```python
+def sharpe(r):
+    return r.mean(axis=1) / r.std(axis=1, ddof=1) * np.sqrt(ANO)
+
+dentro = sharpe(retornos[:, :5 * ANO])
+ordem = dentro.argsort()[::-1]
+campea = ordem[0]
+print(f"estratégia {campea}: Sharpe {dentro[campea]:.2f}")
+```
+
+Aparece `estratégia 9: Sharpe 1.16`. O Sharpe é o ganho dividido pelo risco, e 1,16 é um número que muita gente
+colocaria numa apresentação.
+
+## 3. Veja os cinco anos seguintes
+
+```python
+fora = sharpe(retornos[:, 5 * ANO:])
+print(f"depois: {fora[campea]:.2f}")
+```
+
+Aparece `depois: 0.12`. A estratégia não piorou. Ela nunca teve nada.
+
+## 4. Confira as dez melhores
+
+```python
+dez = ordem[:10]
+print("antes :", dentro[dez].round(2), "média", dentro[dez].mean().round(2))
+print("depois:", fora[dez].round(2), "média", fora[dez].mean().round(2))
+```
+
+A média cai de **0.83** para **0.11**.
+
+<Grafico
+  dados={[
+    { x: posto, y: dentro, type: 'scatter', mode: 'markers', name: 'cinco anos usados na escolha', marker: { size: 11 }, hovertemplate: '%{y:.2f}' },
+    { x: posto, y: fora, type: 'scatter', mode: 'markers', name: 'cinco anos seguintes', marker: { size: 11, symbol: 'diamond' }, hovertemplate: '%{y:.2f}' },
+  ]}
+  layout={{
+    separators: ',.',
+    hovermode: 'x unified',
+    xaxis: { title: { text: 'posição na escolha' }, dtick: 1 },
+    yaxis: { title: { text: 'Sharpe' }, tickformat: '.1f', zeroline: true },
+    legend: { orientation: 'h', x: 0, y: 1.15 },
+  }}
+  legenda="As dez melhores entre cem estratégias sorteadas, antes e depois da escolha."
+  descricao="Dez pares de pontos. Antes da escolha, todos ficam entre 0,64 e 1,16. Depois, se espalham em torno de zero, de menos 0,77 a 0,67."
+/>
+
+## 5. Aumente a exigência
+
+O *t* mede quanto o resultado se afasta do acaso. Com Sharpe por ano, ele é o Sharpe vezes a raiz do número de anos.
+
+```python
+t = dentro * np.sqrt(5)
+print("passam com t > 2  :", (t > 2).sum())
+print("passam com t > 3.5:", (t > 3.5).sum())
+```
+
+Três estratégias passam na exigência de 2. Nenhuma passa na de 3,5.
+
+## 6. Repita cem mil vezes
+
+Uma rodada pode ter sido um acaso. Este bloco sorteia direto o *t* de cem estratégias sem valor e repete a
+experiência cem mil vezes.
+
+```python
+sorteios = np.random.default_rng(7).standard_t(5 * ANO - 1, size=(100_000, 100))
+melhor = sorteios.max(axis=1)
+for corte in (2, 3.5):
+    print(f"t > {corte}: alguma passa em {(melhor > corte).mean():.1%} das vezes")
+```
+
+Aparecem **90.1%** e **2.3%**. Os números do gráfico em [Omicron Bot](/notas/omicron-bot-detector-de-sorte/) são um
+pouco maiores, 92% e 5%, porque ele conta 51 trimestres, e não 1.260 dias. Com menos observações, o acaso faz mais
+estrago.
+
+## Agora mude
+
+- Troque `42` por outro número e rode do começo. A campeã muda, e a queda continua.
+- Troque o `0` do primeiro bloco por `0.0006`. Agora todas têm uma vantagem de verdade, com Sharpe perto de 1.
+  A média das dez ainda cai, de 1,79 para 1,06, mas não chega a zero.
+- Volte para zero e troque `100` por `1000`. O Sharpe da campeã sobe para 1,43. O de depois é 0,28.
+
+O Omicron Bot usa a exigência de 3,5 e um período trancado para não cair nessa armadilha.
+[Como ler o veredito](/notas/como-ler-um-veredito/) aplica as duas ideias a um teste que você já tem.
+
+*Material educativo. Não é recomendação de investimento.*

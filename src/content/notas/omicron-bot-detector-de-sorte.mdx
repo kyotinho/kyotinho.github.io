@@ -1,0 +1,101 @@
+---
+title: "Omicron Bot: um detector de sorte para estratégias"
+description: Um programa que testa ideias de investimento na bolsa com regras escritas antes do resultado e diz se foi vantagem ou acaso.
+date: 2026-12-29
+assunto: Quant
+tipo: entender
+tags: [backtest, estatística, omicron]
+depois: [campea-por-sorte, como-ler-um-veredito, omicron-bot-etapas-e-portao]
+ia: "Claude escreveu o código e o texto, sob direção do autor."
+---
+
+export const ideias = Array.from({ length: 101 }, (_, i) => i);
+// Chance de uma ideia sem valor passar: t de Student com 50 graus de liberdade (51 trimestres).
+export const chance = (p) => ideias.map((m) => 100 * (1 - (1 - p) ** m));
+
+O Omicron Bot recebe uma ideia de investimento, testa no passado da bolsa brasileira e responde se ela tem valor
+ou se deu certo por acaso. Ele não envia ordens a corretora e não diz o que comprar.
+
+## Cem pessoas e uma moeda
+
+Peça a cem pessoas que joguem uma moeda dez vezes. A chance de alguém tirar nove caras ou mais é de 66%. Essa
+pessoa não tem talento para moedas. Ela apareceu porque havia cem tentativas.
+
+Com estratégias acontece o mesmo. Quem testa cem regras no mesmo histórico de preços encontra uma que teria dado
+muito dinheiro, mesmo que nenhuma preste.
+
+<Grafico
+  dados={[
+    { x: ideias, y: chance(0.0254735), type: 'scatter', mode: 'lines', name: 'exigência comum (t acima de 2)', hovertemplate: '%{y:.1f}%' },
+    { x: ideias, y: chance(0.00049404), type: 'scatter', mode: 'lines', name: 'exigência do bot (t acima de 3,5)', hovertemplate: '%{y:.1f}%' },
+  ]}
+  layout={{
+    separators: ',.',
+    hovermode: 'x unified',
+    xaxis: { title: { text: 'ideias testadas, todas sem valor' } },
+    yaxis: { title: { text: 'chance de aprovar alguma (%)' }, range: [0, 100] },
+    legend: { orientation: 'h', x: 0, y: 1.15 },
+  }}
+  legenda="Chance de pelo menos uma ideia sem valor ser aprovada. Conta com ideias independentes e 51 trimestres de dados."
+  descricao="Duas curvas. Com a exigência comum, a chance de aprovar alguma ideia sem valor chega a 92% em cem ideias. Com a exigência do bot, fica em 5%."
+/>
+
+O *t* mede a distância entre o resultado e o que o acaso daria. Com a exigência comum, cem ideias sem valor
+aprovam alguma em 92% das vezes. Com a do bot, em 5%.
+
+## O que o bot faz com uma ideia
+
+<Fluxo
+  linhas={[
+    { de: 'Ideia', rotulo: 'pesquisa a favor e contra', para: 'Plano assinado' },
+    { de: 'Plano assinado', rotulo: 'teste com dados até 2021', para: 'Passou ou parou' },
+    { de: 'Passou', rotulo: 'prova de 2022 em diante, uma vez', para: 'Veredito' },
+  ]}
+/>
+
+O plano vem antes do resultado. Uma pessoa lê e assina; se alguém mudar uma vírgula depois, a estratégia trava.
+
+Os dados de 2022 em diante ficam trancados. Eles só abrem para ideias que foram bem até 2021, e cada uma faz essa
+prova uma vez. A exigência sobe a cada cem ideias testadas.
+
+O resultado é medido acima do CDI, depois de taxas, da diferença entre preço de compra e de venda, do efeito da
+própria ordem no preço e do imposto. O CDI é a taxa dos empréstimos de um dia entre bancos e fica perto da Selic. Uma
+aplicação simples de renda fixa costuma render perto dele sem o risco da bolsa, então só conta o que a estratégia
+ganha a mais.
+
+O bot também faz prova. Antes de testar a ideia, ele embaralha o sinal 200 vezes. Um sinal embaralhado não sabe
+nada, então precisa dar zero. Se der lucro, o erro está no método, e tudo para.
+
+## O que sai
+
+O veredito pode ser aprovado, reprovado ou inconclusivo. O terceiro é comum: falta histórico para separar uma
+vantagem pequena do acaso. [Como ler o veredito](/notas/como-ler-um-veredito/) mostra o que fazer em cada caso.
+
+Uma ideia aprovada vai para uma simulação diária sem dinheiro, por pelo menos seis meses.
+
+## Quem decide
+
+Uma pessoa traz a ideia, assina o plano e abre a prova final. O código calcula e dá o veredito. A inteligência
+artificial pesquisa, escreve planos e programas e explica o que aconteceu. Ela não vê os preços reais nem muda um
+veredito.
+
+## Onde ele falha
+
+- Ele deixa passar pouca coisa boa. Em simulações com dados desde 2006, uma estratégia de Sharpe 1,0 passa em 83% das vezes.
+  Uma de 0,5, em 11%. O Sharpe compara o ganho com o tamanho dos sustos no caminho.
+- Ele ainda não barra uma ideia criada depois de ver o resultado das outras. Em simulações com cem ideias sem valor e
+  dados desde 2006, quem junta as cinco melhores até 2021 numa ideia nova passa em 36% das vezes. Com dados desde
+  2014, em 20%. A simulação não contou custos nem dois dos cinco itens do veredito. A trava ainda será escrita.
+- A mesma IA escreve e revisa, e tende a repetir os próprios erros. Falta uma pessoa de fora.
+- A IA foi treinada com textos de depois de 2022, então já sabe algo do período da prova. Só a simulação dia a dia
+  é um teste novo.
+
+## Em que pé está
+
+Em 29 de dezembro de 2026, o caminho inteiro funciona com dados inventados. Os preços reais de 2005 a 2021 estão
+montados e em conferência. **Nenhuma estratégia foi testada com retorno real**, e o código ainda não é público.
+
+Para ver a sorte fabricar uma estratégia vencedora no seu computador, siga para
+[a campeã por sorte](/notas/campea-por-sorte/).
+
+*Material educativo. Não é recomendação de investimento.*

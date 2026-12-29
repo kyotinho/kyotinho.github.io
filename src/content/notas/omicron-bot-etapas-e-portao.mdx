@@ -1,0 +1,119 @@
+---
+title: "Omicron Bot: etapas, portão e fórmulas"
+description: Os períodos, as etapas, os cinco itens do veredito, os custos e os gatilhos de parada.
+date: 2026-12-29
+assunto: Quant
+tipo: consultar
+tags: [backtest, fórmulas, omicron]
+antes: [omicron-bot-detector-de-sorte]
+---
+
+## Períodos
+
+| Período | Uso |
+| :-- | :-- |
+| 2005 | Só para calcular sinais que olham um ano para trás |
+| 2006 a 2021 | Criação, para estratégia que usa só preço |
+| 2014 a 2021 | Criação, para estratégia que usa balanço |
+| 2022 até a data do plano | Prova final, trancada |
+| Depois da aprovação | Simulação diária |
+
+## Etapas
+
+| Etapa | O que acontece | Quem libera |
+| :-- | :-- | :-- |
+| Ideia | Uma frase com efeito e motivo | Pessoa |
+| Pesquisa | Fontes a favor e contra | Código confere |
+| Plano | Tese, regra, custos, sete cenários | Pessoa assina |
+| Dados | Montagem e conferência | Código |
+| Placebo | Sinal embaralhado 200 vezes precisa dar zero | Código |
+| Dentro | Teste até 2021 | Código |
+| Cofre | Prova de 2022 em diante, uma vez | Pessoa abre |
+| Veredito | Aprovado, reprovado ou inconclusivo | Código |
+| Simulação | Ordens de cada noite, sem dinheiro | Pessoa autoriza |
+
+## O portão
+
+| Item | Exigência | Período |
+| --: | :-- | :-- |
+| 1 | t do IC acima de 2 | Criação |
+| 2 | Sharpe de 0,5 ou mais, acima do CDI e depois dos custos | Criação |
+| 3 | Sharpe acima de zero | Prova |
+| 4 | t acima do corte da tabela abaixo | Os dois somados |
+| 5 | Resultado positivo com custo 1,5 vez maior | Criação |
+
+| Ideias já testadas | Corte do t |
+| :-- | --: |
+| 1 a 100 | 3,50 |
+| 101 a 200 | 3,85 |
+| 201 a 300 | 4,20 |
+| 301 a 400 | 4,53 |
+
+A chance de alarme falso começa em 5% dividido por cem ideias e cai para um terço a cada cem.
+
+## Fórmulas
+
+| Conta | Fórmula |
+| :-- | :-- |
+| Sharpe por ano, com trimestres | $$S = 2\,\bar q / d_q$$ |
+| t aproximado | $$t \approx S\sqrt{\text{anos}}$$ |
+| Alguma ideia sem valor passar em $$M$$ | $$1-(1-p)^M$$ |
+| Reprovado | $$S + 1{,}28/\sqrt{\text{anos}} < 0{,}5$$ |
+| Sharpe esperado depois da prova | $$S \cdot \text{anos}/(\text{anos}+4)$$ |
+
+$$\bar q$$ é a média dos resultados trimestrais, $$d_q$$ é o desvio-padrão deles e $$p$$ é a chance de uma ideia sem
+valor passar.
+
+## O relógio
+
+| Dia | O que acontece |
+| :-- | :-- |
+| D | Decide com dados até o fechamento |
+| D+1 | Compra ou vende no fechamento |
+| D+2 | Primeiro dia que conta ganho ou perda |
+
+## Custos
+
+| Custo | Regra |
+| :-- | :-- |
+| Spread | Metade da distância entre compra e venda, mediana de 21 pregões |
+| Impacto | 0,5 × volatilidade do dia × √(ordem ÷ volume médio) |
+| Aluguel | Taxa por dia, para quem vende ação emprestada |
+| Hedge | Taxas e rolagem do índice futuro |
+| Imposto | 15% sobre o ganho, no caso de pessoa física. É uma suposição, a confirmar com contador |
+
+## Limites da carteira
+
+| Limite | Valor |
+| :-- | :-- |
+| Peso por ação na entrada | 5% |
+| Corte de posição que cresceu | Acima de 7,5%, volta para 5% |
+| Ordem por dia | 10% do volume médio |
+| Volatilidade-alvo | 10% ao ano |
+
+## Gatilhos na simulação
+
+| Gatilho | O que o bot faz |
+| :-- | :-- |
+| Queda pior que 95% das simuladas | Vende tudo |
+| Custo acima do equilíbrio por três meses | Para de comprar |
+| O sinal deixa de acertar | Corta pela metade; se continuar, para |
+| Beta fora de ±0,10 | Refaz a proteção no índice |
+| Uma ponta acima de 120% do patrimônio | Suspende entradas |
+| Perda acima de 8% na reprise de um dia de crise | Reduz a carteira |
+| Caixa livre abaixo de 20% | Suspende entradas |
+| Aluguel médio acima de 6% ao ano | Chama uma pessoa |
+| Simulação e teste divergem mais de 2% ao ano | Chama uma pessoa |
+
+## Termos
+
+| Termo | Significado |
+| :-- | :-- |
+| Beta | Quanto a carteira anda junto com o índice |
+| Hedge | Posição que protege contra a queda do mercado |
+| IC | Correlação entre a ordem das notas do sinal e a ordem dos retornos seguintes |
+| Placebo | Teste com sinal que não sabe nada |
+| Sharpe | Ganho dividido pelo risco |
+| Sinal | Regra que dá uma nota a cada ação |
+
+*Material educativo. Não é recomendação de investimento.*
