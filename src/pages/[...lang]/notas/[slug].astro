@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Post from '../../../layouts/Post.astro';
 import { getNotas, type Nota } from '../../../lib/notas';
-import { citadaEm, linksQuebrados } from '../../../lib/ligacoes';
+import { citadaEm, linksQuebrados, ordemDeLeitura } from '../../../lib/ligacoes';
 import { IDIOMAS, PADRAO } from '../../../i18n';
 import Nota_ from '../../../components/mdx/Nota.astro';
 import Dica from '../../../components/mdx/Dica.astro';
@@ -12,7 +12,7 @@ import Grafico from '../../../components/mdx/Grafico.astro';
 import Fluxo from '../../../components/mdx/Fluxo.astro';
 
 export async function getStaticPaths() {
-  const notas = await getNotas();
+  const notas = ordemDeLeitura(await getNotas());
   const quebrados = linksQuebrados(notas);
   if (quebrados.length > 0) {
     const lista = quebrados.map(({ de, para }) => `  ${de} → ${para}`).join('\n');
@@ -25,8 +25,8 @@ export async function getStaticPaths() {
       params: { lang: lang === PADRAO ? undefined : lang, slug: nota.id },
       props: {
         nota,
-        anterior: notas[i + 1],
-        proxima: notas[i - 1],
+        anterior: notas[i - 1],
+        proxima: notas[i + 1],
         antes: buscar(nota.data.antes),
         depois: buscar(nota.data.depois),
         citada: citadaEm(notas, nota.id),

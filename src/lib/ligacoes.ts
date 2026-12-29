@@ -29,3 +29,19 @@ export function linksQuebrados(notas: NotaLigada[]): { de: string; para: string 
   const existem = new Set(notas.map((n) => n.id));
   return notas.flatMap((n) => aponta(n).filter((para) => !existem.has(para)).map((para) => ({ de: n.id, para })));
 }
+
+/** Da mais antiga para a mais nova. No mesmo dia, segue o antes e o depois; sem ligação, o nome. */
+export function ordemDeLeitura<T extends NotaLigada & { data: { date: Date } }>(notas: T[]): T[] {
+  const dia = (n: T) => n.data.date.valueOf();
+  const vemAntes = (a: T, b: T) => b.data.antes.includes(a.id) || a.data.depois.includes(b.id);
+  const ordem: T[] = [];
+  let faltam = [...notas].sort((a, b) => dia(a) - dia(b) || a.id.localeCompare(b.id));
+  while (faltam.length > 0) {
+    const doDia = faltam.filter((n) => dia(n) === dia(faltam[0]));
+    // Se as notas se apontam em círculo, nenhuma está livre e vale o nome.
+    const livre = doDia.find((n) => !doDia.some((m) => m !== n && vemAntes(m, n))) ?? doDia[0];
+    ordem.push(livre);
+    faltam = faltam.filter((n) => n !== livre);
+  }
+  return ordem;
+}

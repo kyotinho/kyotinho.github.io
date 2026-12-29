@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { citadaEm, linksDeNotas, linksQuebrados } from '../src/lib/ligacoes.ts';
+import { citadaEm, linksDeNotas, linksQuebrados, ordemDeLeitura } from '../src/lib/ligacoes.ts';
 
 const nota = (id: string, body = '', data: { antes?: string[]; depois?: string[] } = {}) => ({
   id,
@@ -65,4 +65,41 @@ test('citada em: não repete quem já aparece no antes ou no depois da nota', ()
     nota('c', '[x](/notas/alvo/)'),
   ];
   assert.deepEqual(citadaEm(notas, 'alvo').map((n) => n.id), ['c']);
+});
+
+const datada = (id: string, dia: string, data: { antes?: string[]; depois?: string[] } = {}) => ({
+  id,
+  data: { antes: [], depois: [], date: new Date(dia), ...data },
+});
+const ordem = (notas: ReturnType<typeof datada>[]) => ordemDeLeitura(notas).map((n) => n.id);
+
+test('ordem de leitura: no mesmo dia, segue o antes e o depois; sem ligação, o nome', () => {
+  const dia = '2026-12-28';
+  const notas = [
+    datada('acao', dia, { depois: ['vender', 'valor'] }),
+    datada('formulas', dia, { antes: ['vender'] }),
+    datada('padaria', dia, { antes: ['acao'], depois: ['prospecto', 'formulas'] }),
+    datada('prospecto', dia, { antes: ['vender'], depois: ['formulas'] }),
+    datada('valor', dia, { antes: ['acao'] }),
+    datada('vender', dia, { antes: ['acao'], depois: ['padaria', 'prospecto', 'valor'] }),
+  ];
+  const esperada = ['acao', 'vender', 'padaria', 'prospecto', 'formulas', 'valor'];
+  assert.deepEqual(ordem(notas), esperada);
+  assert.deepEqual(ordem([...notas].reverse()), esperada);
+});
+
+test('ordem de leitura: entre dias diferentes, vale a data', () => {
+  const notas = [
+    datada('nova', '2026-12-30', { depois: ['velha'] }),
+    datada('meio', '2026-12-29'),
+    datada('velha', '2026-12-28', { antes: ['nova'] }),
+  ];
+  assert.deepEqual(ordem(notas), ['velha', 'meio', 'nova']);
+});
+
+test('ordem de leitura: notas que se apontam em círculo não travam nem somem', () => {
+  const dia = '2026-12-28';
+  const notas = [datada('b', dia, { antes: ['a'] }), datada('a', dia, { antes: ['b'] }), datada('c', dia, { antes: ['a'] })];
+  assert.deepEqual(ordem(notas), ['a', 'b', 'c']);
+  assert.equal(notas.length, 3);
 });
