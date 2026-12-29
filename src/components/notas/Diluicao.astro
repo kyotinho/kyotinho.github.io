@@ -10,7 +10,7 @@ const antes = (AURORA.valor / (AURORA.valor + AURORA.levantado)) * 100;
 
 <figure class="diluicao" data-diluicao={JSON.stringify(AURORA)}>
   <label class="controle">
-    <span>Preço de cada ação nova: <strong data-v="preco">R$ 8,00</strong></span>
+    <span>Arraste para mudar o preço da ação nova: <strong data-v="preco">R$ 8,00</strong></span>
     <input type="range" min="5" max="14" step="0.1" value="8" />
     <span class="pontas" aria-hidden="true"><span>R$ 5</span><span>R$ 14</span></span>
   </label>
@@ -21,7 +21,7 @@ const antes = (AURORA.valor / (AURORA.valor + AURORA.levantado)) * 100;
     <div class="marca" style={`left: ${antes}%`}></div>
   </div>
   <p class="escala">
-    A barra inteira é a empresa depois da oferta: R$ 10 milhões. O traço marca os R$ 8 milhões que a dona tinha antes.
+    A barra inteira são os R$ 10 milhões da empresa depois da oferta. O traço marca os R$ 8 milhões que a dona tinha antes.
   </p>
 
   <dl>
@@ -31,7 +31,7 @@ const antes = (AURORA.valor / (AURORA.valor + AURORA.levantado)) * 100;
     <div><dt>Parte da dona</dt><dd data-v="parte">R$ 8,00 mi</dd></div>
   </dl>
   <p class="saldo" data-v="saldo" aria-live="polite">A dona não ganha nem perde.</p>
-  <figcaption>Exemplo fictício. Supõe que o dinheiro entra valendo ele mesmo.</figcaption>
+  <figcaption>Não conta o lucro que as lojas possam dar.</figcaption>
 </figure>
 
 <script>
