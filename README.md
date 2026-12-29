@@ -91,6 +91,19 @@ Resposta.
 </details>
 ```
 
+**Notas do autor.** Bloco opcional para o fim da nota, só com o que você escreve. O `ia` conta como a IA foi
+usada e também é opcional. Sem o bloco, nada aparece no site.
+
+```mdx
+<Autor ia="revisar o texto e conferir as contas.">
+
+Texto do autor.
+
+</Autor>
+```
+
+Só o uso de IA, sem texto: `<Autor ia="revisar o texto." />`.
+
 **Sumário.** Notas com 2 ou mais seções `##` ganham sumário fixo ao lado, que marca a seção atual.
 
 **Notas de rodapé, tabelas e código** funcionam como em Markdown comum.

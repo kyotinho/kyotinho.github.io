@@ -270,6 +270,8 @@ export const it: Textos = {
     antes: 'da leggere prima',
     depois: 'per continuare',
     citadaEm: 'citato in',
+    autor: 'note dell’autore',
+    usoDeIa: 'uso dell’IA',
   },
   listas: {
     vazio: '# ancora nessun appunto qui.',

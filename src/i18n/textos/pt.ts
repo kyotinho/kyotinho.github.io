@@ -277,6 +277,8 @@ export const pt = {
     antes: 'antes de ler',
     depois: 'para continuar',
     citadaEm: 'citada em',
+    autor: 'notas do autor',
+    usoDeIa: 'uso de IA',
   },
   listas: {
     vazio: '# nenhuma nota aqui ainda.',

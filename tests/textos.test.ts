@@ -162,3 +162,15 @@ test('textos das ligações entre notas existem nos 7 idiomas, traduzidos', () =
     }
   }
 });
+
+test('textos das notas do autor existem nos 7 idiomas, traduzidos', () => {
+  type Nota = { autor?: string; usoDeIa?: string };
+  const ptN = (pt as unknown as { nota: Nota }).nota;
+  for (const [lang, x] of Object.entries(TODOS)) {
+    const n = (x as unknown as { nota: Nota }).nota;
+    for (const k of ['autor', 'usoDeIa'] as const) {
+      assert.ok((n[k] ?? '').trim().length >= 2, `${lang}: nota.${k}`);
+      if (['en', 'fr', 'de', 'it', 'zh'].includes(lang)) assert.notEqual(n[k], ptN[k], `${lang}: nota.${k} sem traduzir`);
+    }
+  }
+});

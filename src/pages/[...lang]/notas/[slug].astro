@@ -10,6 +10,7 @@ import Aviso from '../../../components/mdx/Aviso.astro';
 import Perigo from '../../../components/mdx/Perigo.astro';
 import Grafico from '../../../components/mdx/Grafico.astro';
 import Fluxo from '../../../components/mdx/Fluxo.astro';
+import Autor from '../../../components/mdx/Autor.astro';
 
 export async function getStaticPaths() {
   const notas = ordemDeLeitura(await getNotas());
@@ -49,5 +50,5 @@ const { Content, headings } = await render(nota);
 ---
 
 <Post nota={nota} headings={headings} {...vizinhas}>
-  <Content components={{ Nota: Nota_, Dica, Aviso, Perigo, Grafico, Fluxo }} />
+  <Content components={{ Nota: Nota_, Dica, Aviso, Perigo, Grafico, Fluxo, Autor }} />
 </Post>

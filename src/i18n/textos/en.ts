@@ -271,6 +271,8 @@ export const en: Textos = {
     antes: 'read first',
     depois: 'read next',
     citadaEm: 'cited in',
+    autor: 'author’s notes',
+    usoDeIa: 'use of AI',
   },
   listas: {
     vazio: '# no notes here yet.',

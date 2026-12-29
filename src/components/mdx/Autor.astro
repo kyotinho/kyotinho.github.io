@@ -1,0 +1,61 @@
+---
+// Notas do autor, no fim da nota. O texto e o uso de IA são opcionais; sem os dois, o bloco não aparece.
+import { idiomaDe, textos } from '../../i18n';
+
+interface Props {
+  ia?: string;
+}
+
+const { ia } = Astro.props;
+const t = textos(idiomaDe(Astro.url)).nota;
+const texto = (await Astro.slots.render('default'))?.trim();
+---
+
+{
+  (texto || ia) && (
+    <aside class="autor" aria-label={t.autor}>
+      <p class="rotulo">{t.autor}</p>
+      {texto && <div class="texto" set:html={texto} />}
+      {ia && (
+        <p class="ia">
+          <span class="uso">{t.usoDeIa}:</span> {ia}
+        </p>
+      )}
+    </aside>
+  )
+}
+
+<style>
+  .autor {
+    margin: 3rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linha-forte);
+  }
+
+  .rotulo {
+    margin: 0 0 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ambar);
+  }
+
+  .texto :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  .ia {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+
+  .texto + .ia {
+    margin-top: 1rem;
+  }
+
+  .uso {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+</style>

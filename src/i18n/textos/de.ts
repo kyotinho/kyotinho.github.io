@@ -270,6 +270,8 @@ export const de: Textos = {
     antes: 'vorher lesen',
     depois: 'weiterlesen',
     citadaEm: 'zitiert in',
+    autor: 'Anmerkungen des Autors',
+    usoDeIa: 'KI-Einsatz',
   },
   listas: {
     vazio: '# hier gibt es noch keine Notizen.',

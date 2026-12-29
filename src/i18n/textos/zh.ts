@@ -270,6 +270,8 @@ export const zh: Textos = {
     antes: '先读',
     depois: '接着读',
     citadaEm: '被引用于',
+    autor: '作者的话',
+    usoDeIa: 'AI 使用说明',
   },
   listas: {
     vazio: '# 这里还没有笔记。',
