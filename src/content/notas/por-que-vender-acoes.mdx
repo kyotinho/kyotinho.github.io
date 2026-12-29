@@ -1,0 +1,212 @@
+---
+title: "Por que uma empresa vende ações?"
+description: Para levantar dinheiro que não precisa ser devolvido. Em troca, os donos dividem lucros e decisões.
+date: 2026-12-28
+assunto: Finanças
+tipo: entender
+tags: [ações, dívida, ipo, diluição]
+draft: true # rascunho: apague esta linha para publicar
+---
+
+import Diluicao from '../../components/notas/Diluicao.astro';
+
+export const lucros = [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2];
+export const precos = Array.from({ length: 49 }, (_, i) => 2 + i / 4);
+
+**Resposta curta:** para levantar dinheiro que não precisa ser devolvido. Em troca, os donos antigos
+passam a dividir os lucros e as decisões com os novos sócios. Às vezes quem vende é o próprio dono, e aí
+o dinheiro não entra na empresa.
+
+**Ao terminar, você vai saber:** comparar ações com dívida numa conta simples, distinguir oferta primária de
+secundária e explicar quando a diluição prejudica o sócio antigo.
+
+**Antes de ler:** basta saber que uma ação é uma fração da empresa.
+
+## Um exemplo
+
+A Padaria Aurora é uma empresa **fictícia**. Ela vale R$ 8 milhões, está dividida em 1 milhão de ações de
+R$ 8 e lucra R$ 1 milhão por ano, ou R$ 1,00 por ação. A dona tem todas.
+
+Ela quer abrir duas lojas, que custam R$ 2 milhões. Há dois caminhos:
+
+- **Vender ações:** criar 250 mil ações novas a R$ 8. A empresa passa a ter 1,25 milhão de ações e a dona
+  fica com 80%.
+- **Tomar emprestado:** pagar juros de 16% ao ano, ou R$ 320 mil, e devolver os R$ 2 milhões depois. A dona
+  segue com 100%.
+
+<Fluxo
+  linhas={[
+    { de: 'Vender ações', rotulo: '250 mil ações novas a R$ 8', para: 'Dona com 80%, sem parcela' },
+    { de: 'Tomar emprestado', rotulo: 'juros de 16% ao ano', para: 'Dona com 100%, R$ 320 mil por ano' },
+  ]}
+  legenda="A dívida ainda precisa devolver os R$ 2 milhões. Exemplo fictício."
+/>
+
+O lucro por ação depois das lojas, sem considerar impostos:
+
+| Cenário | Lucro antes dos juros | Com ações | Com dívida |
+| :-- | --: | --: | --: |
+| Lojas vão mal | R$ 1,1 milhão | R$ 0,88 | R$ 0,78 |
+| Lojas vão razoavelmente | R$ 1,4 milhão | R$ 1,12 | R$ 1,08 |
+| Lojas vão muito bem | R$ 2,0 milhões | R$ 1,60 | R$ 1,68 |
+
+Com dívida, a dona ganha mais se der muito certo e perde mais se der errado. Os dois caminhos empatam num
+lucro de R$ 1,6 milhão.
+
+<Grafico
+  dados={[
+    { x: lucros, y: lucros.map((l) => l / 1.25), type: 'scatter', mode: 'lines', name: 'com ações', hovertemplate: 'R$ %{y:.2f}' },
+    { x: lucros, y: lucros.map((l) => l - 0.32), type: 'scatter', mode: 'lines', name: 'com dívida', hovertemplate: 'R$ %{y:.2f}' },
+  ]}
+  layout={{
+    separators: ',.',
+    hovermode: 'x unified',
+    xaxis: { title: { text: 'lucro antes dos juros (R$ milhões)' }, tickformat: '.1f' },
+    yaxis: { title: { text: 'lucro por ação (R$)' }, tickformat: '.2f' },
+    legend: { orientation: 'h', x: 0, y: 1.12 },
+    annotations: [{ x: 1.6, y: 1.28, text: 'empate: R$ 1,6 milhão', ax: 60, ay: 45, showarrow: true, arrowcolor: '#8a8272' }],
+  }}
+  legenda="A dívida amplia o resultado para os dois lados. Exemplo fictício, sem impostos."
+  descricao="Duas retas que se cruzam no lucro de 1,6 milhão. Antes dele, o lucro por ação é maior com ações; depois, é maior com dívida."
+/>
+
+## A ideia
+
+Dívida cobra uma quantia fixa, com data. Ação não promete nada: o sócio novo ganha se a empresa ganhar. Quem
+vende ações troca parte do ganho futuro por não ter a parcela vencendo no ano ruim.
+
+Uma empresa tende a preferir ações quando o resultado é incerto, quando já deve muito ou quando o investimento
+demora a dar retorno.
+
+## Primária e secundária
+
+| Oferta | Quem vende | Para onde vai o dinheiro | Ações novas? |
+| :-- | :-- | :-- | :-- |
+| Primária | a empresa | caixa da empresa | sim |
+| Secundária | um acionista | bolso do acionista | não |
+
+Um IPO pode ter as duas ao mesmo tempo. Ler o prospecto mostra quanto vai para cada lado. E quando você compra
+uma ação na bolsa num dia comum, paga a outro investidor: a empresa não recebe nada.
+
+<Fluxo
+  linhas={[
+    { de: 'Investidor', rotulo: 'primária: ações novas', para: 'Caixa da empresa' },
+    { de: 'Investidor', rotulo: 'secundária: ações que já existem', para: 'Bolso do acionista' },
+  ]}
+  legenda="Para onde vai o dinheiro."
+/>
+
+## A diluição é um prejuízo?
+
+A dona caiu de 100% para 80%, mas de uma empresa de R$ 8 milhões para uma de R$ 10 milhões, com o caixa novo.
+Continua com R$ 8 milhões.
+
+O prejuízo aparece quando as ações são vendidas abaixo do que valem. A R$ 6,40, seriam necessárias 312.500
+ações para levantar os mesmos R$ 2 milhões. Cada ação passaria a valer cerca de R$ 7,62, e a dona perderia
+valor para os novos sócios.
+
+Mude o preço e veja quem ganha:
+
+<Diluicao />
+
+Na lei brasileira, o acionista tem em regra direito de preferência para comprar as ações novas e manter sua
+fatia ([Lei 6.404/1976](https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm), art. 171). Mas o estatuto
+de uma companhia aberta pode tirar esse direito quando a venda é feita em bolsa ou por oferta pública
+(art. 172). Se você já é sócio, procure no prospecto se há prioridade para você.
+
+## A matemática
+
+Com $$V$$ o valor antes da oferta, $$N$$ o número de ações, $$C$$ o dinheiro levantado e $$p$$ o preço de
+emissão, o valor por ação depois é:
+
+$$
+\text{valor por ação depois} = \frac{V + C}{N + C / p}
+$$
+
+Se $$p = V/N$$, o preço não muda. Se $$p < V/N$$, ele cai. A fórmula supõe que o dinheiro entra valendo ele
+mesmo, sem contar o lucro que o investimento possa criar.
+
+<Grafico
+  dados={[
+    { x: precos, y: precos.map((p) => 10 / (1 + 2 / p)), type: 'scatter', mode: 'lines', name: 'valor por ação', hovertemplate: 'emissão a R$ %{x:.2f}<br>depois: R$ %{y:.2f}<extra></extra>' },
+    { x: [6.4, 8, 10], y: [7.62, 8, 8.33], type: 'scatter', mode: 'markers+text', text: ['6,40 → 7,62', '8 → 8', '10 → 8,33'], textposition: 'bottom right', marker: { size: 9 }, name: 'exemplos', hoverinfo: 'skip' },
+  ]}
+  layout={{
+    separators: ',.',
+    showlegend: false,
+    xaxis: { title: { text: 'preço de emissão p (R$)' } },
+    yaxis: { title: { text: 'valor por ação depois (R$)' } },
+    shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 8, y1: 8, line: { dash: 'dash', width: 1, color: '#8a8272' } }],
+  }}
+  legenda="V = R$ 8 milhões, N = 1 milhão de ações, C = R$ 2 milhões. A linha tracejada é o valor antes da oferta."
+  descricao="Curva que sobe com o preço de emissão e cruza R$ 8 quando a ação é vendida por R$ 8."
+/>
+
+## O que isso conecta
+
+- **Modigliani e Miller (1958):** num mercado sem impostos, sem custo de falência e com todos sabendo o mesmo,
+  trocar dívida por ações não muda o valor da empresa. O lucro por ação muda na tabela, mas o risco muda
+  junto. A escolha importa porque essas condições não valem.
+- **Myers e Majluf (1984):** a direção sabe mais que o mercado. Se ela vende ações, o investidor desconfia que
+  estão caras, e o preço tende a cair no anúncio.
+- **Loughran e Ritter (1995):** nos Estados Unidos, empresas que emitiram ações renderam, nos anos seguintes,
+  menos que empresas parecidas que não emitiram. Eckbo, Masulis e Norli (2000) respondem que a diferença se
+  explica pelo risco.
+- **Pagano, Panetta e Zingales (1998):** entre empresas italianas, abrir capital serviu mais para reorganizar as
+  contas depois de crescer do que para financiar crescimento novo.
+
+## Minha opinião
+
+*Opinião.* Diante de uma oferta, a primeira pergunta útil é "para onde vai o dinheiro?". Uma secundária grande
+não é prova de problema, mas pede saber por que quem conhece a empresa está vendendo.
+
+## Onde essa explicação falha
+
+Ela deixa de fora impostos, que favorecem a dívida no caso geral, custos da oferta, controle por classes de
+ações e o uso de ações para pagar aquisições e funcionários. O exemplo também supõe que alguém aceita comprar a
+R$ 8.
+
+## Teste de memória
+
+<details>
+<summary>Numa oferta secundária, quanto a empresa recebe?</summary>
+
+Nada. O dinheiro vai para quem vendeu.
+
+</details>
+
+<details>
+<summary>A Aurora vende ações a R$ 10, acima do que valem. Quem ganha?</summary>
+
+A dona. São 200 mil ações novas e cada uma passa a valer R$ 8,33.
+
+</details>
+
+<details>
+<summary>Por que a dívida rende mais por ação no cenário bom?</summary>
+
+Os juros são fixos, e o que sobra é dividido por menos ações.
+
+</details>
+
+## Próximo passo
+
+Como se calcula quanto uma empresa vale, para saber se R$ 8 é um preço justo.
+
+## Fontes
+
+- F. Modigliani e M. Miller (1958), ["The Cost of Capital, Corporation Finance and the Theory of
+  Investment"](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf), *American Economic Review*.
+- S. Myers e N. Majluf (1984), ["Corporate Financing and Investment Decisions When Firms Have Information That
+  Investors Do Not Have"](https://www.nber.org/papers/w1396), *Journal of Financial Economics*. O link leva à
+  versão de trabalho.
+- T. Loughran e J. Ritter (1995), ["The New Issues
+  Puzzle"](https://ideas.repec.org/a/bla/jfinan/v50y1995i1p23-51.html), *Journal of Finance*.
+- B. E. Eckbo, R. Masulis e Ø. Norli (2000), ["Seasoned public offerings: resolution of the 'new issues
+  puzzle'"](https://ideas.repec.org/a/eee/jfinec/v56y2000i2p251-291.html), *Journal of Financial Economics*.
+- M. Pagano, F. Panetta e L. Zingales (1998), ["Why Do Companies Go Public? An Empirical
+  Analysis"](https://ideas.repec.org/p/cpr/ceprdp/1332.html), *Journal of Finance*. O link leva à versão de
+  trabalho.
+- [Lei 6.404/1976](https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm), Lei das Sociedades por Ações.
+
+*Material educativo. Não é recomendação de investimento.*
