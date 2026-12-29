@@ -1,0 +1,140 @@
+---
+title: "Vamos financiar a Padaria Aurora"
+description: Uma planilha de dez linhas que compara vender ações com pegar um empréstimo.
+date: 2026-12-28
+assunto: Finanças
+tipo: aprender
+tags: [ações, dívida, planilha, diluição]
+antes: [o-que-e-uma-acao]
+depois: [para-onde-vai-o-dinheiro-de-uma-oferta, ofertas-de-acoes-termos-e-formulas]
+draft: true # rascunho: apague esta linha para publicar
+---
+
+Nesta página, vamos montar uma planilha para a Padaria Aurora, que é fictícia. Ela precisa de R$ 2 milhões para
+abrir duas lojas. Vamos calcular o que acontece com a dona se ela vender ações e se ela pegar um empréstimo.
+
+Abra uma planilha vazia no Google Planilhas, no Excel ou no LibreOffice. As fórmulas são as mesmas nos três.
+
+## 1. Os dados da padaria
+
+Na coluna A, escreva os nomes. Na coluna B, os números.
+
+| | A | B |
+| :-- | :-- | --: |
+| **1** | Valor da empresa | 8000000 |
+| **2** | Ações | 1000000 |
+| **3** | Dinheiro levantado | 2000000 |
+| **4** | Preço da ação nova | 8 |
+| **5** | Juros ao ano | 16% |
+
+Todas as ações são da dona.
+
+## 2. A venda de ações
+
+Quantas ações a padaria precisa criar para levantar R$ 2 milhões?
+
+| | A | B |
+| :-- | :-- | :-- |
+| **6** | Ações novas | `=B3/B4` |
+| **7** | Fatia da dona | `=B2/(B2+B6)` |
+
+B6 mostra **250000** e B7 mostra **0,8**. Com 250 mil ações novas, a dona fica com 80% da padaria.
+
+## 3. O empréstimo
+
+| | A | B |
+| :-- | :-- | :-- |
+| **8** | Juros por ano | `=B3*B5` |
+
+B8 mostra **320000**. São R$ 320 mil por ano, com as lojas indo bem ou mal.
+
+## 4. Três futuros para as lojas
+
+Ao lado, escreva três lucros possíveis, antes dos juros.
+
+| | D | E | F |
+| :-- | --: | :-- | :-- |
+| **1** | Lucro | Com ações | Com dívida |
+| **2** | 1100000 | | |
+| **3** | 1400000 | | |
+| **4** | 2000000 | | |
+
+Escreva uma fórmula em E2 e outra em F2.
+
+| Célula | Fórmula |
+| :-- | :-- |
+| E2 | `=D2/($B$2+$B$6)` |
+| F2 | `=(D2-$B$8)/$B$2` |
+
+Copie E2 e F2 e cole nas linhas 3 e 4. Os cifrões prendem a fórmula às células da coluna B, e só o lucro muda de
+linha para linha.
+
+A planilha mostra o lucro de cada ação:
+
+| Lucro | Com ações | Com dívida |
+| --: | --: | --: |
+| 1100000 | 0,88 | 0,78 |
+| 1400000 | 1,12 | 1,08 |
+| 2000000 | 1,6 | 1,68 |
+
+Compare as duas colunas. Nas duas primeiras linhas, vender ações deixa mais por ação. Na última, a dívida passa à
+frente.
+
+## 5. O empate
+
+Entre R$ 1,4 milhão e R$ 2 milhões há um lucro em que os dois caminhos empatam. Escreva 1600000 em D5 e cole as
+fórmulas em E5 e F5.
+
+As duas mostram **1,28**. Achamos o empate.
+
+Troque D5 por 1500000. A planilha mostra 1,20 com ações e 1,18 com dívida. Agora troque por 1700000: 1,36 e 1,38. A
+ordem se inverteu.
+
+## 6. O preço da ação nova
+
+Falta ver quanto vale a parte da dona depois da venda.
+
+| | A | B |
+| :-- | :-- | :-- |
+| **9** | Valor por ação depois | `=(B1+B3)/(B2+B6)` |
+| **10** | Parte da dona | `=B2*B9` |
+
+B9 mostra **8** e B10 mostra **8000000**. A dona tinha R$ 8 milhões e continua com R$ 8 milhões.
+
+Agora mude o preço em B4 para 6,4. Observe B6, B9 e B10. A sua planilha pode mostrar mais casas decimais.
+
+| Preço (B4) | Ações novas (B6) | Valor por ação (B9) | Parte da dona (B10) |
+| --: | --: | --: | --: |
+| 8 | 250000 | 8 | 8000000 |
+| 6,4 | 312500 | 7,62 | 7619048 |
+
+A padaria levantou os mesmos R$ 2 milhões, e a dona perdeu R$ 380.952. Eles passaram para os sócios novos, que
+pagaram R$ 6,40 por uma ação que vale R$ 7,62.
+
+Mude B4 para 10. A parte da dona sobe para **8333333**. Dessa vez quem perdeu foram os sócios novos.
+
+Volte B4 para 8. A planilha está pronta, e você pode trocar qualquer número da coluna B.
+
+## Se algum número não bater
+
+<details>
+<summary>Todas as fórmulas da planilha</summary>
+
+| Célula | Fórmula | Resultado com B4 = 8 |
+| :-- | :-- | --: |
+| B6 | `=B3/B4` | 250000 |
+| B7 | `=B2/(B2+B6)` | 0,8 |
+| B8 | `=B3*B5` | 320000 |
+| B9 | `=(B1+B3)/(B2+B6)` | 8 |
+| B10 | `=B2*B9` | 8000000 |
+| E2 | `=D2/($B$2+$B$6)` | 0,88 |
+| F2 | `=(D2-$B$8)/$B$2` | 0,78 |
+
+Se aparecer um erro em B6, o preço em B4 pode ter sido lido como texto. Numa planilha em português, o decimal leva
+vírgula: 6,4. Numa planilha em inglês, leva ponto: 6.4.
+
+</details>
+
+O porquê de cada resultado está em [Por que uma empresa vende ações?](/notas/por-que-vender-acoes/).
+
+*Material educativo. Não é recomendação de investimento.*

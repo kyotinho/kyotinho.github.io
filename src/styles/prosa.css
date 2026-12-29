@@ -218,6 +218,11 @@
   color: var(--ambar);
 }
 
+/* Fórmula em tabela fica numa linha só; se faltar espaço, a tabela rola. */
+.prosa td .katex {
+  white-space: nowrap;
+}
+
 /* Pergunta com a resposta escondida: <details><summary>pergunta</summary> resposta </details> */
 
 .prosa details {
