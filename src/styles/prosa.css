@@ -141,6 +141,11 @@
   font-size: inherit;
 }
 
+/* Espaço para o nome da linguagem, que ficava em cima da primeira linha do código. */
+.prosa pre[data-language] {
+  padding-top: 1.75rem;
+}
+
 .prosa pre[data-language]::before {
   content: attr(data-language);
   position: absolute;
