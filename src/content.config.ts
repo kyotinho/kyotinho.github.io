@@ -20,6 +20,8 @@ const notas = defineCollection({
     // Notas para ler antes e para continuar (nome do arquivo, sem .mdx).
     antes: z.array(z.string()).default([]),
     depois: z.array(z.string()).default([]),
+    // Como a IA foi usada. Aparece pequeno no rodapé da nota; sem isto, nada aparece.
+    ia: z.string().optional(),
     // Língua em que a nota foi escrita (o site mostra a nota com a interface do idioma do visitante).
     idioma: z.enum(IDIOMAS).default('pt'),
     // Fixa a nota no bloco de destaque da página inicial (senão, a mais nova fica em destaque).

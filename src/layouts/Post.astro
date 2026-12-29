@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { nota, headings, anterior, proxima, antes = [], depois = [], citada = [] } = Astro.props;
-const { title, description, date, updated, assunto, tags, idioma } = nota.data;
+const { title, description, date, updated, assunto, tags, ia, idioma } = nota.data;
 const lang = idiomaDe(Astro.url);
 const t = textos(lang);
 const tOriginal = textos(idioma);
@@ -97,6 +97,14 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
               </li>
             ))}
           </ul>
+        )
+      }
+
+      {
+        ia && (
+          <p class="ia">
+            {t.nota.usoDeIa}: <span lang={idioma}>{ia}</span>
+          </p>
         )
       }
 
@@ -378,6 +386,18 @@ const temSumario = sumario.filter((h) => h.depth === 2).length >= 2;
 
   .tags a:hover {
     color: var(--ambar);
+  }
+
+  .ia {
+    margin: 0 0 2rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+  }
+
+  .tags + .ia {
+    margin-top: -1.25rem;
   }
 
   .vizinhas {

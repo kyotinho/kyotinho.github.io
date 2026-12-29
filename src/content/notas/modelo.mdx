@@ -9,6 +9,7 @@ tipo: consultar     # entender, aprender, fazer ou consultar (opcional; não apa
 # antes: [outra-nota]    # notas para ler antes (nome do arquivo, sem .mdx)
 # depois: [outra-nota]   # notas para continuar
 tags: [modelo, mdx]
+ia: "revisar o texto e conferir as contas."   # como a IA foi usada (opcional; aparece pequeno no rodapé)
 draft: true # rascunho: não é publicado. Apague esta linha (ou use false) para publicar.
 ---
 
@@ -89,9 +90,9 @@ print(log.sum())  # ln(1.05)
 
 Notas de rodapé funcionam assim[^1].
 
-{/* Fim da nota. O bloco é opcional: apague tudo, só o texto ou só o ia="...". */}
+{/* Fim da nota. O bloco é opcional. */}
 
-<Autor ia="revisar o texto e conferir as contas.">
+<Autor>
 
 Só o que o autor escreve: opinião, dúvida, o que mudou de ideia. Aceita **Markdown** e $$\LaTeX$$.
 

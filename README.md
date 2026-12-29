@@ -18,6 +18,7 @@ tags: [python, backtest]
 # tipo: entender        # entender, aprender, fazer ou consultar (veja "Ligar as notas")
 # antes: [outra-nota]   # notas para ler antes
 # depois: [outra-nota]  # notas para continuar
+# ia: "revisar o texto." # como a IA foi usada (opcional; aparece pequeno no rodapé da nota)
 # destaque: true        # fixa a nota no bloco de destaque da página inicial (senão, vale a mais nova)
 # idioma: en            # se a nota for escrita em outra língua (padrão: pt)
 ---
@@ -91,18 +92,17 @@ Resposta.
 </details>
 ```
 
-**Notas do autor.** Bloco opcional para o fim da nota, só com o que você escreve. O `ia` conta como a IA foi
-usada e também é opcional. Sem o bloco, nada aparece no site.
+**Notas do autor.** Bloco opcional para o fim da nota, só com o que você escreve:
 
 ```mdx
-<Autor ia="revisar o texto e conferir as contas.">
+<Autor>
 
 Texto do autor.
 
 </Autor>
 ```
 
-Só o uso de IA, sem texto: `<Autor ia="revisar o texto." />`.
+**Uso de IA.** Também opcional. O campo `ia` do cabeçalho vira uma linha pequena no rodapé, perto das tags.
 
 **Sumário.** Notas com 2 ou mais seções `##` ganham sumário fixo ao lado, que marca a seção atual.
 
