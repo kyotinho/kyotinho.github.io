@@ -1,0 +1,134 @@
+---
+title: "Quanto vale uma empresa?"
+description: O dinheiro que os donos esperam receber dela, descontado pelo tempo e pelo risco.
+date: 2026-12-28
+assunto: Finanças
+tipo: entender
+tags: [valuation, ações, lucro, juros]
+antes: [o-que-e-uma-acao]
+---
+
+import Valor from '../../components/notas/Valor.astro';
+
+export const anos = Array.from({ length: 40 }, (_, i) => i + 1);
+
+Uma empresa vale o dinheiro que os donos esperam receber dela, descontado pelo tempo e pelo risco. Como ninguém sabe
+o lucro dos próximos anos, o resultado é uma estimativa.
+
+## R$ 8 é um preço justo?
+
+A Padaria Aurora é fictícia. Tem 1 milhão de ações, lucra R$ 1 milhão por ano e está à venda por R$ 8 cada ação.
+
+Cada ação dá R$ 1 de lucro por ano, então o preço é de oito vezes o lucro. No mercado, essa razão se chama P/L.
+Quem paga R$ 8 e recebe R$ 1 por ano tem 12,5% ao ano sobre o que pagou.
+
+Se 12,5% é pouco ou muito, depende de quanto o lucro vai crescer e de quanto renderia outro investimento com o mesmo
+risco.
+
+## Dinheiro no futuro vale menos
+
+O banco cobra 16% ao ano da Aurora. O sócio só recebe depois do banco, então pede mais. No exemplo, ele pede 17,5%.
+
+Quem exige 17,5% ao ano aceita R$ 851 mil hoje no lugar de R$ 1 milhão daqui a um ano, porque R$ 851 mil rendendo
+17,5% viram R$ 1 milhão. Se a espera for de dez anos, R$ 1 milhão vale R$ 199 mil hoje.
+
+Agora suponha que o lucro da padaria cresça 5% ao ano, com a inflação incluída, e que ele vá inteiro para os sócios.
+O gráfico mostra quanto vale hoje o lucro de cada ano.
+
+<Grafico
+  dados={[
+    { x: anos, y: anos.map((a) => 1.05 ** (a - 1) / 1.175 ** a), type: 'bar', name: 'valor hoje', hovertemplate: 'ano %{x}<br>R$ %{y:.2f} milhão<extra></extra>' },
+  ]}
+  layout={{
+    separators: ',.',
+    showlegend: false,
+    bargap: 0.25,
+    xaxis: { title: { text: 'ano em que o lucro chega' } },
+    yaxis: { title: { text: 'valor hoje (R$ milhões)' }, tickformat: '.1f' },
+  }}
+  legenda="Lucro de R$ 1 milhão no primeiro ano, crescendo 5% ao ano, para quem exige 17,5% ao ano."
+  descricao="Barras que diminuem a cada ano. A do primeiro ano vale 0,85 milhão, e a do décimo, 0,31 milhão."
+/>
+
+Somadas até o infinito, as barras dão R$ 8 milhões, que são os R$ 8 por ação. Os dez primeiros anos respondem por
+R$ 5,4 milhões, 68% do total.
+
+## A fórmula
+
+Ninguém precisa somar as barras. $$L$$ é o lucro do próximo ano, $$r$$ o retorno exigido e $$g$$ o crescimento.
+
+$$
+V = \frac{L}{r - g}
+$$
+
+Na Aurora, R$ 1 milhão dividido por 17,5% menos 5% dá R$ 8 milhões. A conta só funciona se $$g$$ for menor que
+$$r$$. Gordon e Shapiro publicaram essa ideia em 1956.
+
+Mude os dois números e veja o preço justo mudar:
+
+<Valor />
+
+## Por que duas pessoas chegam a valores diferentes
+
+A tabela mostra o valor de cada ação da Aurora com pequenas mudanças nas suposições.
+
+| Retorno exigido | Cresce 3% | Cresce 5% | Cresce 7% |
+| :-- | --: | --: | --: |
+| 15% | R$ 8,33 | R$ 10,00 | R$ 12,50 |
+| 17,5% | R$ 6,90 | R$ 8,00 | R$ 9,52 |
+| 20% | R$ 5,88 | R$ 6,67 | R$ 7,69 |
+
+O lucro de hoje é o mesmo nas nove contas, e o maior valor é mais que o dobro do menor. Quando duas pessoas
+discordam do preço de uma ação, costumam discordar do crescimento ou do risco.
+
+## As lojas novas valem a pena?
+
+A dona quer [levantar R$ 2 milhões para abrir duas lojas](/notas/por-que-vender-acoes/). Se elas somarem R$ 400 mil
+de lucro por ano, rendem 20% sobre o que custaram. É mais que os 17,5% exigidos, e o valor da
+padaria sobe mais que os R$ 2 milhões investidos.
+
+Se somarem R$ 100 mil, rendem 5%. A padaria cresce, lucra mais e cada ação passa a valer menos.
+
+## O atalho dos múltiplos
+
+Muita gente compara em vez de calcular. Se padarias parecidas são vendidas por dez vezes o lucro, a Aurora valeria
+R$ 10 milhões.
+
+O atalho supõe que as outras crescem no mesmo ritmo, correm o mesmo risco e estão com o preço certo. Pela fórmula, o
+P/L é $${1/(r - g)}$$. Uma empresa com P/L alto pode crescer mais, ter menos risco ou estar cara.
+
+## O que ficou de fora
+
+O lucro do balanço é diferente do dinheiro que sobra no caixa, e quem avalia empresas de verdade usa o caixa. Crescer
+também custa: parte do lucro fica na empresa para pagar o crescimento, e o exemplo ignora isso. A conta não trata de
+dívida nem de impostos, e nenhum lucro cresce no mesmo ritmo para sempre.
+
+## Teste de memória
+
+<details>
+<summary>A Aurora passa a crescer 7% ao ano em vez de 5%. O que acontece com o valor de cada ação?</summary>
+
+Sobe de R$ 8,00 para R$ 9,52.
+
+</details>
+
+<details>
+<summary>Duas empresas lucram o mesmo. Uma tem P/L 8 e a outra, P/L 20. O que pode explicar a diferença?</summary>
+
+O mercado espera que a segunda cresça mais ou vê menos risco nela. Ela também pode estar cara.
+
+</details>
+
+<details>
+<summary>As lojas novas dão lucro, e mesmo assim cada ação passa a valer menos. Como?</summary>
+
+Elas rendem menos do que os sócios exigem pelo risco.
+
+</details>
+
+## Fontes
+
+- M. Gordon e E. Shapiro (1956), ["Capital Equipment Analysis: The Required Rate of
+  Profit"](https://ideas.repec.org/a/inm/ormnsc/v3y1956i1p102-110.html), *Management Science*.
+
+*Material educativo. Não é recomendação de investimento.*

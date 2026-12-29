@@ -1,0 +1,77 @@
+---
+// Dois controles da nota "Quanto vale uma empresa?": retorno exigido e crescimento do lucro.
+// Quem lê muda os dois e vê o valor de cada ação da Aurora.
+import './painel.css';
+
+const AURORA = { lucro: 1e6, acoes: 1e6, preco: 8 };
+---
+
+<figure class="painel valor" data-valor={JSON.stringify(AURORA)}>
+  <label class="controle">
+    <span>Retorno exigido: <strong data-v="retorno">17,5%</strong> ao ano</span>
+    <input type="range" name="retorno" min="12" max="25" step="0.5" value="17.5" />
+    <span class="pontas" aria-hidden="true"><span>12%</span><span>25%</span></span>
+  </label>
+  <label class="controle">
+    <span>Crescimento do lucro: <strong data-v="crescimento">5,0%</strong> ao ano</span>
+    <input type="range" name="crescimento" min="0" max="8" step="0.5" value="5" />
+    <span class="pontas" aria-hidden="true"><span>0%</span><span>8%</span></span>
+  </label>
+
+  <dl>
+    <div><dt>Valor da empresa</dt><dd data-v="total">R$ 8,00 mi</dd></div>
+    <div><dt>Valor por ação</dt><dd data-v="porAcao">R$ 8,00</dd></div>
+    <div><dt>P/L justo</dt><dd data-v="pl">8,0</dd></div>
+  </dl>
+  <p class="saldo" data-v="saldo" aria-live="polite">A R$ 8, a ação está no preço justo.</p>
+  <figcaption>Padaria Aurora, com lucro de R$ 1 milhão no próximo ano e 1 milhão de ações.</figcaption>
+</figure>
+
+<script>
+  import { valorPerpetuo } from '../../lib/valor';
+
+  const num = (v: number, casas: number) =>
+    new Intl.NumberFormat('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(v);
+  const reais = (v: number) => `R$ ${num(v, 2)}`;
+
+  document.querySelectorAll<HTMLElement>('[data-valor]').forEach((fig) => {
+    const { lucro, acoes, preco } = JSON.parse(fig.dataset.valor!);
+    const controles = [...fig.querySelectorAll('input')];
+    const escrever = (nome: string, texto: string) => (fig.querySelector(`[data-v="${nome}"]`)!.textContent = texto);
+
+    const atualizar = () => {
+      const [retorno, crescimento] = controles.map((c) => Number(c.value));
+      const total = valorPerpetuo({ lucro, retorno: retorno / 100, crescimento: crescimento / 100 });
+      const porAcao = total / acoes;
+      const centavos = Math.round((porAcao - preco) * 100);
+      controles.forEach((c) => {
+        const texto = `${num(Number(c.value), 1)}%`;
+        c.setAttribute('aria-valuetext', `${texto} ao ano`);
+        escrever(c.name, texto);
+      });
+      escrever('total', `${reais(total / 1e6)} mi`);
+      escrever('porAcao', reais(porAcao));
+      escrever('pl', num(total / lucro, 1));
+      escrever(
+        'saldo',
+        centavos === 0
+          ? 'A R$ 8, a ação está no preço justo.'
+          : centavos > 0
+            ? `A R$ 8, a ação está ${reais(centavos / 100)} abaixo do que vale.`
+            : `A R$ 8, a ação está ${reais(-centavos / 100)} acima do que vale.`,
+      );
+    };
+    controles.forEach((c) => c.addEventListener('input', atualizar));
+    atualizar();
+  });
+</script>
+
+<style>
+  .controle + .controle {
+    margin-top: 0.9rem;
+  }
+
+  .valor dl {
+    margin-top: 1.1rem;
+  }
+</style>

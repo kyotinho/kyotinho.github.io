@@ -1,0 +1,227 @@
+---
+title: "Por que uma empresa vende ações?"
+description: Para levantar dinheiro que ela não precisa devolver. Em troca, os donos dividem o lucro e as decisões.
+date: 2026-12-28
+assunto: Finanças
+tipo: entender
+tags: [ações, dívida, ipo, diluição]
+antes: [o-que-e-uma-acao]
+depois: [padaria-aurora-passo-a-passo, para-onde-vai-o-dinheiro-de-uma-oferta, quanto-vale-uma-empresa]
+---
+
+import Diluicao from '../../components/notas/Diluicao.astro';
+
+export const lucros = [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2];
+// Ofertas de ações registradas ou dispensadas pela CVM, em R$ bilhões (dados abertos, 28/12/2026).
+export const anosOfertas = Array.from({ length: 18 }, (_, i) => 2004 + i);
+export const primaria = [4.52, 4.56, 16.58, 39.84, 33.03, 30, 145.38, 14.32, 12.04, 7.22, 15.1, 18.13, 6.01, 22.54, 4.72, 36.36, 61.51, 77.25];
+export const secundaria = [5.15, 10.45, 14.59, 35.66, 1.86, 17.14, 6.8, 4.85, 2.25, 16.68, 0.31, 0.6, 3.43, 15.38, 6.46, 50.43, 52.75, 41.43];
+export const precos = Array.from({ length: 49 }, (_, i) => 2 + i / 4);
+
+Uma ação é uma fração da empresa. Quando a empresa cria ações novas e vende, o comprador vira sócio e ela fica
+com o dinheiro. Às vezes quem vende é o próprio dono. Nesse caso, o dinheiro vai para ele.
+
+## A Padaria Aurora
+
+A Padaria Aurora é fictícia. Vale R$ 8 milhões, divididos em 1 milhão de ações de R$ 8, e lucra R$ 1 milhão por
+ano. A dona tem todas as ações.
+
+Ela quer abrir duas lojas, que custam R$ 2 milhões. Pode criar 250 mil ações e vendê-las a R$ 8, ou pegar o
+dinheiro emprestado a 16% ao ano.
+
+<Fluxo
+  linhas={[
+    { de: 'Vender ações', rotulo: '250 mil ações novas a R$ 8', para: 'Dona com 80%, sem parcela' },
+    { de: 'Pegar emprestado', rotulo: 'juros de 16% ao ano', para: 'Dona com 100%, R$ 320 mil por ano' },
+  ]}
+/>
+
+Com as ações, a empresa passa a ter 1,25 milhão delas e a dona fica com 80%. Com o empréstimo, ela mantém os
+100%, paga R$ 320 mil de juros por ano e ainda devolve os R$ 2 milhões.
+
+O lucro por ação depende de como as lojas forem. A tabela não conta impostos.
+
+| Lojas | Lucro antes dos juros | Com ações | Com dívida |
+| :-- | --: | --: | --: |
+| Vão mal | R$ 1,1 milhão | R$ 0,88 | R$ 0,78 |
+| Vão razoavelmente | R$ 1,4 milhão | R$ 1,12 | R$ 1,08 |
+| Vão muito bem | R$ 2,0 milhões | R$ 1,60 | R$ 1,68 |
+
+A [planilha passo a passo](/notas/padaria-aurora-passo-a-passo/) refaz essa conta.
+
+Os dois caminhos empatam num lucro de R$ 1,6 milhão. Abaixo disso, a dívida deixa menos por ação. Acima, deixa
+mais.
+
+<Grafico
+  dados={[
+    { x: lucros, y: lucros.map((l) => l / 1.25), type: 'scatter', mode: 'lines', name: 'com ações', hovertemplate: 'R$ %{y:.2f}' },
+    { x: lucros, y: lucros.map((l) => l - 0.32), type: 'scatter', mode: 'lines', name: 'com dívida', hovertemplate: 'R$ %{y:.2f}' },
+  ]}
+  layout={{
+    separators: ',.',
+    hovermode: 'x unified',
+    xaxis: { title: { text: 'lucro antes dos juros (R$ milhões)' }, tickformat: '.1f' },
+    yaxis: { title: { text: 'lucro por ação (R$)' }, tickformat: '.2f' },
+    legend: { orientation: 'h', x: 0, y: 1.12 },
+    annotations: [{ x: 1.6, y: 1.28, text: 'empate: R$ 1,6 milhão', ax: 60, ay: 45, showarrow: true, arrowcolor: '#8a8272' }],
+  }}
+  legenda="Lucro por ação nos dois caminhos, sem impostos."
+  descricao="Duas retas que se cruzam no lucro de 1,6 milhão. Antes dele, o lucro por ação é maior com ações; depois, é maior com dívida."
+/>
+
+## Sócio ou banco
+
+O banco cobra os R$ 320 mil mesmo num ano ruim. O sócio novo só ganha se a empresa ganhar, e fica com parte do
+lucro enquanto tiver a ação.
+
+As empresas costumam vender ações quando o resultado é incerto ou a dívida já é alta. Também vendem quando o
+investimento demora a dar retorno, porque as parcelas venceriam antes do lucro.
+
+## Quem recebe o dinheiro
+
+Numa oferta primária, a empresa cria ações e fica com o dinheiro. Numa secundária, um acionista vende ações que
+já tinha e o dinheiro é dele.
+
+<Fluxo
+  linhas={[
+    { de: 'Investidor', rotulo: 'primária: ações novas', para: 'Caixa da empresa' },
+    { de: 'Investidor', rotulo: 'secundária: ações que já existem', para: 'Bolso do acionista' },
+  ]}
+/>
+
+Um IPO pode ter as duas, e o prospecto diz quanto vai para cada lado. [Como descobrir para onde vai o dinheiro de
+uma oferta](/notas/para-onde-vai-o-dinheiro-de-uma-oferta/) mostra onde procurar.
+
+Na lista da CVM, as ofertas de ações feitas no Brasil entre 2004 e 2021 somam R$ 835 bilhões. As empresas ficaram com R$ 549 bilhões, e
+os acionistas que venderam, com R$ 286 bilhões. Em 2010, a Petrobras sozinha levantou R$ 120 bilhões.
+
+<Grafico
+  dados={[
+    { x: anosOfertas, y: primaria, type: 'bar', name: 'para as empresas', hovertemplate: 'R$ %{y:.1f} bi' },
+    { x: anosOfertas, y: secundaria, type: 'bar', name: 'para os acionistas', hovertemplate: 'R$ %{y:.1f} bi' },
+  ]}
+  layout={{
+    separators: ',.',
+    barmode: 'stack',
+    bargap: 0.25,
+    hovermode: 'x unified',
+    margin: { t: 60 },
+    xaxis: { dtick: 4, tick0: 2005 },
+    yaxis: { title: { text: 'R$ bilhões' } },
+    legend: { orientation: 'h', x: 0, y: 1.03, yanchor: 'bottom', traceorder: 'normal' },
+  }}
+  legenda="Ofertas de ações no Brasil, em valores da época. Dados da CVM, somados para esta nota."
+  descricao="Barras empilhadas de 2004 a 2021. O dinheiro para as empresas passa do dinheiro para os acionistas na maioria dos anos, com um pico em 2010."
+/>
+
+Quando você compra uma ação na bolsa num dia comum, paga a outro investidor. A empresa não recebe nada.
+
+## Quando a dona perde
+
+Depois da oferta a R$ 8, a dona tem 80% de uma empresa que vale R$ 10 milhões, contando o dinheiro que entrou.
+São os mesmos R$ 8 milhões de antes.
+
+Ela perde se a empresa vender as ações novas por menos do que valem. A R$ 6,40, é preciso criar 312.500 para
+levantar os R$ 2 milhões, e cada ação passa a valer cerca de R$ 7,62.
+
+<Diluicao />
+
+Pela lei brasileira, quem já é sócio tem preferência para comprar as ações novas e manter sua fatia
+([Lei 6.404/1976](https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-6404-15-dezembro-1976-368447-normaatualizada-pl.html), art. 171). O estatuto de uma
+companhia aberta pode tirar essa preferência quando a venda é em bolsa ou por oferta pública (art. 172). Se você
+já é sócio, procure no prospecto se há oferta prioritária.
+
+## A fórmula
+
+$$V$$ é o valor da empresa antes da oferta, $$N$$ o número de ações, $$C$$ o dinheiro levantado e $$p$$ o preço
+de cada ação nova.
+
+$$
+\text{valor por ação depois} = \frac{V + C}{N + C / p}
+$$
+
+Com $$p = V/N$$, o valor por ação não muda. Com $$p$$ menor, ele cai. A conta usa só o dinheiro que entrou, sem o
+lucro que o investimento possa dar. As outras fórmulas estão em [Ofertas de ações: termos e
+fórmulas](/notas/ofertas-de-acoes-termos-e-formulas/).
+
+<Grafico
+  dados={[
+    { x: precos, y: precos.map((p) => 10 / (1 + 2 / p)), type: 'scatter', mode: 'lines', name: 'valor por ação', hovertemplate: 'emissão a R$ %{x:.2f}<br>depois: R$ %{y:.2f}<extra></extra>' },
+    { x: [6.4, 8, 10], y: [7.62, 8, 8.33], type: 'scatter', mode: 'markers+text', text: ['6,40 → 7,62', '8 → 8', '10 → 8,33'], textposition: 'bottom right', marker: { size: 9 }, name: 'exemplos', hoverinfo: 'skip' },
+  ]}
+  layout={{
+    separators: ',.',
+    showlegend: false,
+    xaxis: { title: { text: 'preço de emissão p (R$)' } },
+    yaxis: { title: { text: 'valor por ação depois (R$)' } },
+    shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 8, y1: 8, line: { dash: 'dash', width: 1, color: '#8a8272' } }],
+  }}
+  legenda="V = R$ 8 milhões, N = 1 milhão, C = R$ 2 milhões. A linha tracejada é o valor antes da oferta."
+  descricao="Curva que sobe com o preço de emissão e cruza R$ 8 quando a ação é vendida por R$ 8."
+/>
+
+## O que dizem os estudos
+
+Modigliani e Miller (1958) mostraram que trocar dívida por ações não muda o valor da empresa se não houver
+impostos nem custo de falência e se todos souberem o mesmo. O lucro por ação da tabela muda, e o risco muda junto.
+No mundo real essas condições falham, e a escolha pesa.
+
+Myers e Majluf (1984) partem de uma direção que sabe mais que o mercado. Quando ela vende ações, o investidor
+desconfia que estão caras, e o preço tende a cair no anúncio.
+
+Loughran e Ritter (1995) acompanharam empresas dos Estados Unidos que emitiram ações entre 1970 e 1990. Nos cinco
+anos seguintes, elas renderam menos que empresas do mesmo tamanho que não emitiram. Eckbo, Masulis e Norli (2000)
+explicam a diferença pelo risco.
+
+Pagano, Panetta e Zingales (1998) estudaram empresas italianas. Elas abriram o capital depois de crescer e usaram
+o dinheiro para reduzir a dívida, sem aumentar o investimento.
+
+## O que ficou de fora
+
+O exemplo ignora os impostos, que costumam favorecer a dívida, e os custos da oferta. Também não trata de
+[ações com votos diferentes](/notas/o-que-e-uma-acao/) nem de ações usadas para pagar aquisições e funcionários. E
+supõe que R$ 8 seja um preço justo, conta que está em [Quanto vale uma
+empresa?](/notas/quanto-vale-uma-empresa/).
+
+## Teste de memória
+
+<details>
+<summary>Numa oferta secundária, quanto a empresa recebe?</summary>
+
+Nada. O dinheiro vai para quem vendeu.
+
+</details>
+
+<details>
+<summary>A Aurora vende ações a R$ 10, acima do que valem. Quem ganha?</summary>
+
+A dona. A empresa cria 200 mil ações, e cada uma passa a valer R$ 8,33.
+
+</details>
+
+<details>
+<summary>Por que a dívida rende mais por ação quando as lojas vão muito bem?</summary>
+
+Os juros são fixos, e o que sobra é dividido por menos ações.
+
+</details>
+
+## Fontes
+
+- F. Modigliani e M. Miller (1958), ["The Cost of Capital, Corporation Finance and the Theory of
+  Investment"](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf), *American Economic Review*.
+- S. Myers e N. Majluf (1984), ["Corporate Financing and Investment Decisions When Firms Have Information That
+  Investors Do Not Have"](https://www.nber.org/papers/w1396), *Journal of Financial Economics*. O link leva à
+  versão de trabalho.
+- T. Loughran e J. Ritter (1995), ["The New Issues
+  Puzzle"](https://ideas.repec.org/a/bla/jfinan/v50y1995i1p23-51.html), *Journal of Finance*.
+- B. E. Eckbo, R. Masulis e Ø. Norli (2000), ["Seasoned public offerings: resolution of the 'new issues
+  puzzle'"](https://ideas.repec.org/a/eee/jfinec/v56y2000i2p251-291.html), *Journal of Financial Economics*.
+- M. Pagano, F. Panetta e L. Zingales (1998), ["Why Do Companies Go Public? An Empirical
+  Analysis"](https://ideas.repec.org/p/cpr/ceprdp/1332.html), *Journal of Finance*. O link leva à versão de
+  trabalho.
+- [Lei 6.404/1976](https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-6404-15-dezembro-1976-368447-normaatualizada-pl.html), Lei das Sociedades por Ações.
+- CVM, [dados abertos de ofertas de distribuição](https://dados.cvm.gov.br/dataset/oferta-distrib), acesso em
+  28/12/2026.
+
+*Material educativo. Não é recomendação de investimento.*

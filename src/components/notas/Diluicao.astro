@@ -1,0 +1,124 @@
+---
+// Controle de preço da nota "Por que uma empresa vende ações?".
+// Quem lê muda o preço da ação nova e vê a fatia e o dinheiro da dona.
+import './painel.css';
+import { depoisDaOferta } from '../../lib/diluicao';
+
+const AURORA = { valor: 8e6, acoes: 1e6, levantado: 2e6 };
+const r = depoisDaOferta({ ...AURORA, preco: 8 });
+const antes = (AURORA.valor / (AURORA.valor + AURORA.levantado)) * 100;
+---
+
+<figure class="painel diluicao" data-diluicao={JSON.stringify(AURORA)}>
+  <label class="controle">
+    <span>Arraste para mudar o preço da ação nova: <strong data-v="preco">R$ 8,00</strong></span>
+    <input type="range" min="5" max="14" step="0.1" value="8" />
+    <span class="pontas" aria-hidden="true"><span>R$ 5</span><span>R$ 14</span></span>
+  </label>
+
+  <div class="barra" aria-hidden="true">
+    <div class="dona" data-dona style={`width: ${r.fatia * 100}%`}><span>dona</span></div>
+    <div class="novos"><span>novos</span></div>
+    <div class="marca" style={`left: ${antes}%`}></div>
+  </div>
+  <p class="escala">
+    A barra inteira são os R$ 10 milhões da empresa depois da oferta. O traço marca os R$ 8 milhões que a dona tinha antes.
+  </p>
+
+  <dl>
+    <div><dt>Ações novas</dt><dd data-v="novas">250.000</dd></div>
+    <div><dt>Fatia da dona</dt><dd data-v="fatia">80,0%</dd></div>
+    <div><dt>Valor por ação</dt><dd data-v="porAcao">R$ 8,00</dd></div>
+    <div><dt>Parte da dona</dt><dd data-v="parte">R$ 8,00 mi</dd></div>
+  </dl>
+  <p class="saldo" data-v="saldo" aria-live="polite">A dona não ganha nem perde.</p>
+  <figcaption>Não conta o lucro que as lojas possam dar.</figcaption>
+</figure>
+
+<script>
+  import { depoisDaOferta } from '../../lib/diluicao';
+
+  const num = (casas: number) =>
+    new Intl.NumberFormat('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  const reais = (v: number) => `R$ ${num(2).format(v)}`;
+
+  document.querySelectorAll<HTMLElement>('[data-diluicao]').forEach((fig) => {
+    const empresa = JSON.parse(fig.dataset.diluicao!);
+    const controle = fig.querySelector('input')!;
+    const dona = fig.querySelector<HTMLElement>('[data-dona]')!;
+    const escrever = (nome: string, texto: string) => (fig.querySelector(`[data-v="${nome}"]`)!.textContent = texto);
+
+    const atualizar = () => {
+      const preco = Number(controle.value);
+      const r = depoisDaOferta({ ...empresa, preco });
+      const mil = Math.round(Math.abs(r.diferenca) / 1000);
+      dona.style.width = `${r.fatia * 100}%`;
+      controle.setAttribute('aria-valuetext', reais(preco));
+      escrever('preco', reais(preco));
+      escrever('novas', num(0).format(r.novas));
+      escrever('fatia', `${num(1).format(r.fatia * 100)}%`);
+      escrever('porAcao', reais(r.porAcao));
+      escrever('parte', `${reais(r.parte / 1e6)} mi`);
+      escrever(
+        'saldo',
+        mil === 0
+          ? 'A dona não ganha nem perde.'
+          : r.diferenca < 0
+            ? `A dona perde R$ ${num(0).format(mil)} mil, que passam para os novos sócios.`
+            : `A dona ganha R$ ${num(0).format(mil)} mil, pagos pelos novos sócios.`,
+      );
+    };
+    controle.addEventListener('input', atualizar);
+    atualizar();
+  });
+</script>
+
+<style>
+  .barra {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: 2.75rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .barra span {
+    padding: 0 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .dona,
+  .novos {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--raio);
+  }
+
+  .dona {
+    flex: none;
+    color: var(--sobre-ambar);
+    background: var(--ambar);
+  }
+
+  .novos {
+    flex: 1;
+    justify-content: flex-end;
+    color: var(--texto);
+    background: color-mix(in srgb, var(--info) 30%, var(--superficie));
+  }
+
+  .marca {
+    position: absolute;
+    top: -0.4rem;
+    bottom: -0.4rem;
+    width: 2px;
+    background: var(--texto);
+  }
+
+  .diluicao .escala {
+    margin: 0 0 1rem;
+  }
+</style>
